@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+   
+  rel="stylesheet">
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    href="https://fonts.googleapis.com/css2?family=Boldonse&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Story+Script&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/Temp.css">
+  <link rel="stylesheet" href="css/Cards.css">
+  <link rel="stylesheet" href="css/sidePanel.css">
+  <title>Glass Task Manager</title>
+</head>
+
+<body>
+  <!-- Modern SaaS Glass Header - Centered -->
+  <div class="app-header">
+    <div class="header-glass">
+      <!-- Search Box -->
+      <div class="search-box">
+        <i class="fa-solid fa-search"></i>
+        <input type="text" placeholder="Search tasks...">
+      </div>
+
+      <!-- Divider -->
+      <div class="header-divider"></div>
+
+      <div class="dropdown-container filter-dropdown">
+        <button class="header-btn filter-btn" id="filterToggleBtn">
+          <i class="fa-solid fa-filter"></i>
+          <span>Filter</span>
+        </button>
+        <div class="glass-dropdown" id="filterDropdown">
+          <div class="dropdown-header">
+            <i class="fa-solid fa-filter"></i>
+            <span>Filter tasks</span>
+          </div>
+
+          <div class="filter-group">
+            <div class="filter-group-title">Priority</div>
+            <div class="filter-option priority-low" data-filter="priority:low">
+              <i class="fa-solid fa-flag"></i>
+              <span class="label">Low</span>
+              <span class="check-indicator"></span>
+            </div>
+            <div class="filter-option priority-medium" data-filter="priority:medium">
+              <i class="fa-solid fa-flag"></i>
+              <span class="label">Medium</span>
+              <span class="check-indicator"></span>
+            </div>
+            <div class="filter-option priority-high" data-filter="priority:high">
+              <i class="fa-solid fa-flag"></i>
+              <span class="label">High</span>
+              <span class="check-indicator"></span>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <div class="filter-group-title">Status</div>
+            <div class="filter-option status-done" data-filter="status:done">
+              <i class="fa-solid fa-circle-check"></i>
+              <span class="label">Done</span>
+              <span class="check-indicator"></span>
+            </div>
+            <div class="filter-option status-doing" data-filter="status:doing">
+              <i class="fa-solid fa-spinner"></i>
+              <span class="label">In progress</span>
+              <span class="check-indicator"></span>
+            </div>
+            <div class="filter-option status-hold" data-filter="status:hold">
+              <i class="fa-solid fa-pause"></i>
+              <span class="label">Hold</span>
+              <span class="check-indicator"></span>
+            </div>
+          </div>
+
+          <div class="dropdown-divider"></div>
+
+          <div class="dropdown-footer">
+            <button class="glass-ghost-btn" id="clearFiltersBtn">Clear</button>
+            <button class="glass-ghost-btn" id="applyFiltersBtn">Apply</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="dropdown-container sort-dropdown">
+        <button class="header-btn sort-btn" id="sortToggleBtn">
+          <i class="fa-solid fa-arrow-up-wide-short"></i>
+          <span>Sort</span>
+        </button>
+        <div class="glass-dropdown" id="sortDropdown">
+          <div class="dropdown-header">
+            <i class="fa-solid fa-arrow-up-wide-short"></i>
+            <span>Sort by</span>
+          </div>
+
+          <div class="sort-option" data-sort="dueDate:asc">
+            <i class="fa-regular fa-calendar"></i>
+            <span class="label">Due date (earliest)</span>
+            <span class="radio-indicator"></span>
+          </div>
+          <div class="sort-option" data-sort="dueDate:desc">
+            <i class="fa-regular fa-calendar"></i>
+            <span class="label">Due date (latest)</span>
+            <span class="radio-indicator"></span>
+          </div>
+          <div class="sort-option" data-sort="priority:highToLow">
+            <i class="fa-solid fa-arrow-down-wide-short"></i>
+            <span class="label">Priority (high → low)</span>
+            <span class="radio-indicator"></span>
+          </div>
+          <div class="sort-option" data-sort="priority:lowToHigh">
+            <i class="fa-solid fa-arrow-up-wide-short"></i>
+            <span class="label">Priority (low → high)</span>
+            <span class="radio-indicator"></span>
+          </div>
+          <div class="sort-option" data-sort="title:asc">
+            <i class="fa-solid fa-font"></i>
+            <span class="label">Title (A-Z)</span>
+            <span class="radio-indicator"></span>
+          </div>
+
+          <div class="dropdown-divider"></div>
+          <div class="dropdown-footer">
+            <button class="glass-ghost-btn" id="resetSortBtn">Reset</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Add Task Button - Prominent -->
+      <button class="plus-button">
+        <i class="fa-solid fa-plus"></i>
+        <span>Add Task</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div class="theMiddleOfTheScreen">
+    <div class="cardCenter"></div>
+  </div>
+
+  <!-- Columns Container -->
+  <div class="columns">
+    <!-- Done Column -->
+    <div class="column-Done" id="task-column">
+      <div class="column-header">
+        <div class="header-left">
+          <i class="fa-regular fa-circle-check"></i>
+          <h2>Done</h2>
+        </div>
+        <div class="column-count-badge">
+          <span class="column-count done-count">0</span>
+        </div>
+      </div>
+
+      <div class="cards-container" id="done-cards">
+        <div class="card readCard"></div>
+      </div>
+    </div>
+
+    <!-- In Progress Column -->
+    <div class="column-in-Progress" id="task-column">
+      <div class="column-header">
+        <div class="header-left">
+          <i class="fa-solid fa-spinner"></i>
+          <h2>Doing</h2>
+        </div>
+        <div class="column-count-badge">
+          <span class="column-count doing-count">0</span>
+        </div>
+      </div>
+
+      <div class="cards-container" id="progress-cards">
+        <div class="card readCard"></div>
+      </div>
+    </div>
+
+    <!-- Hold Column -->
+    <div class="column-Hold" id="task-column">
+      <div class="column-header">
+        <div class="header-left">
+          <i class="fa-regular fa-pause-circle"></i>
+          <h2>Hold</h2>
+        </div>
+        <div class="column-count-badge">
+          <span class="column-count hold-count">0</span>
+        </div>
+      </div>
+
+      <div class="cards-container" id="hold-cards">
+        <div class="card readCard"></div>
+      </div>
+    </div>
+  </div>
+  <!-- Side Panel Overlay -->
+<div class="overlay-blur" id="panelOverlay"></div>
+
+<!-- Task Details Side Panel -->
+<div class="detail-panel" id="taskDetailPanel">
+    
+    <div id="panelDynamicContent">
+    </div>
+</div>
+
+  <script type="module" src="main.js"></script>
+</body>
+
+</html>

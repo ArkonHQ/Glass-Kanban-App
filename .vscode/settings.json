@@ -1,0 +1,16 @@
+{
+  "folder-color.pathColors": [
+    {
+      "folderPath": "Glass-Kanban-Project-as-Pro\\app.js\\",
+      "color": "foldercolorizer.color_996633"
+    },
+    {
+      "folderPath": "Glass-Kanban-Project-as-Pro\\features\\filters\\filterState.js\\",
+      "color": "foldercolorizer.color_ffcccc"
+    },
+    {
+      "folderPath": "Glass-Kanban-Project-as-Pro\\features\\sort\\sortState.js\\",
+      "color": "foldercolorizer.color_0066cc"
+    }
+  ]
+}

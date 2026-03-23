@@ -1,0 +1,1177 @@
+/* =========================
+   READ CARD - Modern SaaS Glass Theme (No Priority Borders)
+   =========================
+*/
+
+:root {
+    --card-title: Playfair Display;
+    --card-date: Boldonse;
+    --page-font: Story Script;
+    --midnight: #05141f7a;
+    --carbon: #232323;
+    --lighter: #EAE6D2;
+    --dun: #FFFFFF;
+    --card-background: linear-gradient(120deg, #232323 0%, #EAE6D2 64%, #D8C7B5 100%);
+    --background: linear-gradient(180deg, #dee6ea 0%, #cbd2df 20%, #b8bfce 40%, #a5aebc 60%, #929eab 80%, #8090a1 100%);
+    --blur: rgba(204, 204, 204, 0.2);
+    --blur-filter: blur(10px);
+    
+    /* Priority colors (kept for icons only) */
+    --low-color: #63e6be;
+    --medium-color: #ffd966;
+    --high-color: #ff8a8a;
+    
+    /* Status colors */
+    --status-done: #40e0d0;
+    --status-doing: #a0d8ff;
+    --status-hold: #ffd700;
+}
+
+/* Base card styles - Modern SaaS Glass (NO priority borders) */
+.card {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+    background: rgba(20, 30, 40, 0.4);
+    backdrop-filter: blur(20px) saturate(200%);
+    -webkit-backdrop-filter: blur(20px) saturate(200%);
+    border-radius: 36px;
+    padding: 40px 28px 30px 28px;
+    box-shadow: 
+        0 30px 60px -15px rgba(0, 0, 0, 0.5),
+        0 0 0 1px rgba(255, 255, 255, 0.1) inset,
+        0 0 40px rgba(255, 255, 255, 0.03);
+    margin: 0 auto 20px auto;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    min-height: 520px;
+}
+
+/* REMOVED ALL PRIORITY BORDER STYLES - cards now have uniform appearance */
+/* The data-priority attributes no longer affect borders */
+
+.column-Done, .column-in-Progress, .column-Hold {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+/* Cards container inside columns */
+.cards-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    gap: 20px;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 
+        0 40px 70px -15px rgba(0, 0, 0, 0.6),
+        0 0 0 1px rgba(255, 255, 255, 0.2) inset,
+        0 0 50px rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.25);
+    background: rgba(25, 35, 45, 0.5);
+}
+
+/* =========================
+   Card Action Icons - Modern Glass
+   =========================
+*/
+
+/* Drag handle - left side */
+.drag-handle {
+    position: absolute;
+    left: 18px;
+    top: 18px;
+    cursor: grab;
+    z-index: 20;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1);
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 18px;
+    box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.4);
+}
+
+.drag-handle:hover {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    transform: scale(1.1) rotate(5deg);
+    border-color: rgba(255, 255, 255, 0.4);
+    box-shadow: 0 10px 25px -8px rgba(0, 0, 0, 0.5);
+}
+
+/* Options button - right side */
+/* =========================
+   OPTIONS DROPDOWN MENU
+   =========================
+*/
+
+.options-btn {
+    position: absolute;
+    right: 70px;
+    top: 18px;
+    cursor: pointer;
+    z-index: 20;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1);
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 18px;
+    box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.4);
+}
+
+.options-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    transform: scale(1.1) rotate(90deg);
+    border-color: rgba(255, 255, 255, 0.4);
+    box-shadow: 0 10px 25px -8px rgba(0, 0, 0, 0.5);
+}
+
+.options-btn.active {
+    background: rgba(255, 255, 255, 0.25);
+    color: white;
+    transform: scale(1.1);
+    border-color: rgba(99, 230, 190, 0.6);
+    box-shadow: 0 0 20px rgba(99, 230, 190, 0.4);
+}
+
+/* Options Dropdown Container */
+.options-dropdown {
+    position: absolute;
+    right: 70px;
+    top: 70px;
+    background: rgba(25, 35, 45, 0.95);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 24px;
+    padding: 8px;
+    min-width: 200px;
+    box-shadow: 
+        0 25px 50px -15px rgba(0, 0, 0, 0.6),
+        0 0 0 1px rgba(255, 255, 255, 0.1) inset;
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: all 0.3s cubic-bezier(0.2, 0.9, 0.3, 1);
+    pointer-events: none;
+}
+
+/* Show dropdown when active class is added */
+.options-dropdown.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    pointer-events: all;
+}
+
+/* Dropdown arrow */
+.options-dropdown::before {
+    content: '';
+    position: absolute;
+    top: -8px;
+    right: 20px;
+    width: 0;
+    height: 0;
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
+    border-bottom: 8px solid rgba(25, 35, 45, 0.95);
+    filter: drop-shadow(0 -2px 2px rgba(0,0,0,0.2));
+}
+
+/* Dropdown items */
+.options-dropdown .dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 18px;
+    border-radius: 18px;
+    color: white;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: 1px solid transparent;
+    margin: 4px 0;
+}
+
+.options-dropdown .dropdown-item:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.2);
+    transform: translateX(5px);
+    box-shadow: 0 5px 15px -5px rgba(0, 0, 0, 0.4);
+}
+
+.options-dropdown .dropdown-item i {
+    font-size: 1.2rem;
+    width: 24px;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* Different colors for each action on hover */
+.options-dropdown .dropdown-item[data-action="edit"]:hover i {
+    color: var(--low-color);
+    text-shadow: 0 0 10px var(--low-color);
+}
+
+.options-dropdown .dropdown-item[data-action="duplicate"]:hover i {
+    color: var(--medium-color);
+    text-shadow: 0 0 10px var(--medium-color);
+}
+
+.options-dropdown .dropdown-item[data-action="details"]:hover i {
+    color: var(--high-color);
+    text-shadow: 0 0 10px var(--high-color);
+}
+
+/* Divider between items (optional) */
+.options-dropdown .dropdown-item:not(:last-child) {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+
+/* Delete button - far right */
+.delBtn {
+    position: absolute;
+    right: 18px;
+    top: 18px;
+    cursor: pointer;
+    z-index: 20;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1);
+    box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.4);
+}
+
+.delBtn i {
+    font-size: 22px;
+    color: rgba(255, 120, 120, 0.9);
+    transition: all 0.3s ease;
+}
+
+.delBtn:hover {
+    transform: rotate(90deg) scale(1.1);
+    background: rgba(255, 80, 80, 0.25);
+    border-color: rgba(255, 80, 80, 0.5);
+    box-shadow: 0 10px 25px -5px rgba(255, 80, 80, 0.4);
+}
+
+.delBtn:hover i {
+    color: #ff8a8a;
+    transform: scale(1.1);
+    filter: drop-shadow(0 0 10px #ff8a8a);
+}
+
+/* =========================
+   Title Display - Modern Glass
+   =========================
+*/
+
+.title-display {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 28px;
+    padding: 22px 22px;
+    font-size: 1.4rem;
+    color: white;
+    font-weight: 600;
+    word-wrap: break-word;
+    line-height: 1.5;
+    box-shadow: 
+        inset 0 2px 6px rgba(255, 255, 255, 0.1),
+        0 15px 30px -15px rgba(0, 0, 0, 0.4);
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+    text-align: center;
+    letter-spacing: 0.3px;
+    margin-top: 45px;
+    transition: all 0.3s ease;
+}
+
+.card:hover .title-display {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.3);
+    box-shadow: 
+        inset 0 2px 8px rgba(255, 255, 255, 0.15),
+        0 20px 35px -15px rgba(0, 0, 0, 0.5);
+}
+
+/* =========================
+   Due Info Section - Modern Glass
+   =========================
+*/
+
+.due-info {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    background: rgba(0, 0, 0, 0.25);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-radius: 70px;
+    padding: 16px 28px;
+    width: fit-content;
+    max-width: 100%;
+    margin: 15px auto;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 
+        0 15px 30px -12px rgba(0, 0, 0, 0.5),
+        inset 0 1px 4px rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+    flex-wrap: wrap;
+}
+
+.card:hover .due-info {
+    background: rgba(0, 0, 0, 0.3);
+    border-color: rgba(255, 255, 255, 0.25);
+    box-shadow: 
+        0 20px 35px -12px rgba(0, 0, 0, 0.6),
+        inset 0 1px 5px rgba(255, 255, 255, 0.15);
+}
+
+.due-info i {
+    font-size: 1.5rem;
+    filter: drop-shadow(0 0 15px currentColor);
+    transition: transform 0.3s ease;
+}
+
+.card:hover .due-info i {
+    transform: scale(1.1);
+}
+
+.due-date {
+    font-weight: 600;
+    color: white;
+    font-size: 1.2rem;
+    letter-spacing: 0.3px;
+    background: rgba(255, 255, 255, 0.12);
+    padding: 8px 18px;
+    border-radius: 50px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.remaining {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: white;
+    background: rgba(0, 0, 0, 0.35);
+    padding: 8px 18px;
+    border-radius: 50px;
+    white-space: nowrap;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+/* =========================
+   Bottom Action Buttons - Modern Glass
+   =========================
+*/
+
+.card-actions {
+    display: flex;
+    gap: 18px;
+    justify-content: center;
+    margin-top: 20px;
+    flex-wrap: wrap;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    padding-top: 25px;
+    position: relative;
+}
+
+.card-actions::before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: 30%;
+    right: 30%;
+    height: 2px;
+    background: linear-gradient(90deg, 
+        transparent, 
+        rgba(255, 255, 255, 0.4), 
+        rgba(255, 255, 255, 0.6),
+        rgba(255, 255, 255, 0.4), 
+        transparent
+    );
+    border-radius: 100%;
+}
+
+/* Base action button style - Modern Glass */
+.action-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 60px;
+    padding: 16px 32px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: white;
+    box-shadow: 
+        inset 1px 1px 5px rgba(255, 255, 255, 0.1),
+        inset -1px -1px 8px rgba(0, 0, 0, 0.3),
+        0 15px 30px -12px rgba(0, 0, 0, 0.5);
+    transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1);
+    min-width: 170px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    flex: 1;
+    max-width: 220px;
+    letter-spacing: 0.3px;
+}
+
+/* Shimmer effect */
+.action-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -150%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, 
+        transparent, 
+        rgba(255, 255, 255, 0.2), 
+        rgba(255, 255, 255, 0.3),
+        rgba(255, 255, 255, 0.2), 
+        transparent
+    );
+    transition: left 0.7s ease;
+}
+
+.action-btn:hover {
+    transform: translateY(-4px) scale(1.02);
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.3);
+    box-shadow: 
+        0 20px 35px -12px rgba(0, 0, 0, 0.6),
+        0 0 20px rgba(255, 255, 255, 0.1);
+}
+
+.action-btn:hover::before {
+    left: 150%;
+}
+
+.action-btn:active {
+    transform: translateY(-1px) scale(0.99);
+    transition: 0.1s;
+}
+
+.action-btn i {
+    font-size: 1.4rem;
+    filter: drop-shadow(0 0 12px currentColor);
+    transition: transform 0.4s cubic-bezier(0.2, 0.9, 0.4, 1);
+}
+
+.action-btn:hover i {
+    transform: scale(1.2) rotate(5deg);
+}
+
+/* =========================
+   Status Button - Enhanced
+   =========================
+*/
+
+.status-btn {
+    border-left: 4px solid transparent;
+}
+
+.status-btn[data-status="done"] { 
+    background: linear-gradient(135deg, rgba(64, 224, 208, 0.2), rgba(64, 224, 208, 0.05));
+    border-left-color: var(--status-done);
+    box-shadow: 0 0 25px rgba(64, 224, 208, 0.2);
+}
+
+.status-btn[data-status="done"] i {
+    color: var(--status-done);
+    text-shadow: 0 0 15px var(--status-done);
+}
+
+.status-btn[data-status="doing"],
+.status-btn[data-status="in-progress"] { 
+    background: linear-gradient(135deg, rgba(160, 216, 255, 0.2), rgba(160, 216, 255, 0.05));
+    border-left-color: var(--status-doing);
+    box-shadow: 0 0 25px rgba(160, 216, 255, 0.2);
+}
+
+.status-btn[data-status="doing"] i,
+.status-btn[data-status="in-progress"] i {
+    color: var(--status-doing);
+    text-shadow: 0 0 15px var(--status-doing);
+}
+
+.status-btn[data-status="hold"] { 
+    background: linear-gradient(135deg, rgba(255, 215, 0, 0.2), rgba(255, 215, 0, 0.05));
+    border-left-color: var(--status-hold);
+    box-shadow: 0 0 25px rgba(255, 215, 0, 0.2);
+}
+
+.status-btn[data-status="hold"] i {
+    color: var(--status-hold);
+    text-shadow: 0 0 15px var(--status-hold);
+}
+
+/* =========================
+   Priority Button - Enhanced (Icons only, no borders)
+   =========================
+*/
+
+.priority-btn {
+    border-left: 4px solid transparent;
+}
+
+/* Priority button styles - now only affect the button itself, not the card */
+.priority-btn[data-priority="low"] i { 
+    color: var(--low-color);
+    text-shadow: 0 0 15px var(--low-color);
+}
+
+.priority-btn[data-priority="medium"] i { 
+    color: var(--medium-color);
+    text-shadow: 0 0 15px var(--medium-color);
+}
+
+.priority-btn[data-priority="high"] i { 
+    color: var(--high-color);
+    text-shadow: 0 0 15px var(--high-color);
+}
+/* =========================
+   STATUS DROPDOWN ONLY (Hover-based)
+   =========================
+*/
+
+/* Status dropdown container */
+.status-dropdown {
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%) translateY(10px);
+    background: rgba(25, 35, 45, 0.95);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 24px;
+    padding: 12px;
+    margin-bottom: 15px;
+    min-width: 200px;
+    box-shadow: 
+        0 25px 50px -15px rgba(0, 0, 0, 0.6),
+        0 0 0 1px rgba(255, 255, 255, 0.1) inset;
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s cubic-bezier(0.2, 0.9, 0.3, 1);
+    pointer-events: none;
+}
+
+/* Show status dropdown on hover */
+.dropdown-trigger:hover .status-dropdown,
+.status-dropdown:hover {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+    pointer-events: all;
+}
+
+/* Status dropdown arrow */
+.status-dropdown::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 10px solid transparent;
+    border-right: 10px solid transparent;
+    border-top: 10px solid rgba(25, 35, 45, 0.95);
+    filter: drop-shadow(0 2px 2px rgba(0,0,0,0.2));
+}
+.status-dropdown.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+    pointer-events: all;
+}
+
+/* Status dropdown items */
+.status-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 22px;
+    border-radius: 18px;
+    color: white;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: 1px solid transparent;
+    margin: 4px 0;
+}
+
+.status-item:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.2);
+    transform: translateX(5px);
+    box-shadow: 0 5px 15px -5px rgba(0, 0, 0, 0.4);
+}
+
+.status-item i {
+    font-size: 1.2rem;
+    width: 24px;
+}
+
+/* Status item colors */
+.status-item[data-value="done"] i { 
+    color: var(--status-done);
+    text-shadow: 0 0 10px var(--status-done);
+}
+
+.status-item[data-value="doing"] i { 
+    color: var(--status-doing);
+    text-shadow: 0 0 10px var(--status-doing);
+}
+
+.status-item[data-value="hold"] i { 
+    color: var(--status-hold);
+    text-shadow: 0 0 10px var(--status-hold);
+}
+
+/* =========================
+   PRIORITY DROPDOWN ONLY (Hover-based)
+   =========================
+*/
+
+/* Priority dropdown container */
+.priority-dropdown {
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%) translateY(10px);
+    background: rgba(25, 35, 45, 0.95);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 24px;
+    padding: 12px;
+    margin-bottom: 15px;
+    min-width: 200px;
+    box-shadow: 
+        0 25px 50px -15px rgba(0, 0, 0, 0.6),
+        0 0 0 1px rgba(255, 255, 255, 0.1) inset;
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s cubic-bezier(0.2, 0.9, 0.3, 1);
+    pointer-events: none;
+}
+
+/* Show priority dropdown on hover */
+.dropdown-trigger:hover .priority-dropdown,
+.priority-dropdown:hover {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+    pointer-events: all;
+}
+
+/* Priority dropdown arrow */
+.priority-dropdown::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 10px solid transparent;
+    border-right: 10px solid transparent;
+    border-top: 10px solid rgba(25, 35, 45, 0.95);
+    filter: drop-shadow(0 2px 2px rgba(0,0,0,0.2));
+}
+
+/* Priority dropdown - show with active class */
+.priority-dropdown.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+    pointer-events: all;
+}
+
+/* Priority dropdown items */
+.priority-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 22px;
+    border-radius: 18px;
+    color: white;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: 1px solid transparent;
+    margin: 4px 0;
+}
+
+.priority-item:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.2);
+    transform: translateX(5px);
+    box-shadow: 0 5px 15px -5px rgba(0, 0, 0, 0.4);
+}
+
+.priority-item i {
+    font-size: 1.2rem;
+    width: 24px;
+}
+
+/* Priority item colors */
+.priority-item[data-value="low"] i { 
+    color: var(--low-color);
+    text-shadow: 0 0 10px var(--low-color);
+}
+
+.priority-item[data-value="medium"] i { 
+    color: var(--medium-color);
+    text-shadow: 0 0 10px var(--medium-color);
+}
+
+.priority-item[data-value="high"] i { 
+    color: var(--high-color);
+    text-shadow: 0 0 10px var(--high-color);
+}
+
+/* Dropdown trigger wrapper */
+.dropdown-trigger {
+    position: relative;
+    display: inline-block;
+}
+/* =========================
+   Responsive Design - Modern SaaS
+   =========================
+*/
+
+/* Large Desktop */
+@media (min-width: 1600px) {
+    .card {
+        max-width: 520px;
+        min-height: 550px;
+        padding: 45px 32px 35px 32px;
+    }
+}
+
+/* Desktop */
+@media (max-width: 1400px) {
+    .card {
+        max-width: 450px;
+    }
+    
+    .due-info {
+        gap: 12px;
+        padding: 12px 20px;
+    }
+    
+    .due-info i {
+        font-size: 1.2rem;
+    }
+    
+    .due-date {
+        font-size: 1rem;
+        padding: 5px 14px;
+    }
+    
+    .remaining {
+        font-size: 0.95rem;
+        padding: 5px 14px;
+    }
+}
+
+@media (max-width: 1200px) {
+    .due-info {
+        gap: 12px;
+        padding: 12px 20px;
+    }
+    
+    .due-info i {
+        font-size: 1.2rem;
+    }
+    
+    .due-date {
+        font-size: 1rem;
+        padding: 5px 14px;
+    }
+    
+    .remaining {
+        font-size: 0.95rem;
+        padding: 5px 14px;
+    }
+}
+
+/* Tablet Landscape */
+@media (max-width: 1024px) {
+    .card {
+        max-width: 420px;
+    }
+    
+    .due-info {
+        gap: 10px;
+        padding: 12px 18px;
+    }
+    
+    .due-info i {
+        font-size: 1.1rem;
+    }
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+    .card {
+        max-width: 400px;
+        min-height: 500px;
+    }
+    
+    .action-btn {
+        padding: 14px 24px;
+        font-size: 1rem;
+        min-width: 150px;
+    }
+    
+    .due-info {
+        gap: 12px;
+        padding: 12px 20px;
+        width: auto;
+        min-width: 280px;
+    }
+    
+    .due-info i {
+        font-size: 1.2rem;
+    }
+    
+    .due-date {
+        font-size: 1rem;
+        padding: 5px 14px;
+    }
+    
+    .remaining {
+        font-size: 0.95rem;
+        padding: 5px 14px;
+    }
+}
+
+/* Mobile Landscape */
+@media (max-width: 768px) {
+    .status-dropdown,
+    .priority-dropdown {
+        min-width: 180px;
+        padding: 10px;
+    }
+    
+    .status-item,
+    .priority-item {
+        padding: 12px 18px;
+        font-size: 0.95rem;
+    }
+    
+    .card {
+        max-width: 400px;
+        min-height: 480px;
+        padding: 35px 22px 25px 22px;
+    }
+    
+    .title-display {
+        margin-top: 40px;
+        font-size: 1.2rem;
+        padding: 18px;
+    }
+    
+    .drag-handle,
+    .options-btn,
+    .delBtn {
+        width: 38px;
+        height: 38px;
+        font-size: 16px;
+    }
+    
+    .options-btn {
+        right: 60px;
+    }
+    
+    .due-info {
+        width: 100%;
+        justify-content: center;
+        gap: 15px;
+        padding: 14px 20px;
+        flex-wrap: wrap;
+    }
+    
+    .due-info i {
+        font-size: 1.3rem;
+    }
+    
+    .due-date,
+    .remaining {
+        font-size: 1rem;
+        padding: 6px 14px;
+    }
+    
+    .card-actions {
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+    }
+    
+    .action-btn {
+        width: 100%;
+        max-width: 280px;
+        padding: 14px 20px;
+    }
+}
+
+/* 600px and below */
+@media (max-width: 600px) {
+    .due-info {
+        gap: 10px;
+        padding: 12px 16px;
+    }
+    
+    .due-info i {
+        font-size: 1.2rem;
+    }
+    
+    .due-date {
+        font-size: 0.95rem;
+        padding: 5px 12px;
+    }
+    
+    .remaining {
+        font-size: 0.9rem;
+        padding: 5px 12px;
+    }
+}
+
+/* Mobile Portrait */
+@media (max-width: 480px) {
+    .card {
+        max-width: 380px;
+        min-height: 460px;
+        padding: 30px 18px 22px 18px;
+    }
+    
+    .title-display {
+        margin-top: 35px;
+        font-size: 1.1rem;
+        padding: 16px;
+    }
+    
+    .drag-handle,
+    .options-btn,
+    .delBtn {
+        width: 34px;
+        height: 34px;
+    }
+    
+    .options-btn {
+        right: 55px;
+    }
+    
+    .due-info {
+        width: 100%;
+        gap: 12px;
+        padding: 12px 15px;
+    }
+    
+    .due-info i {
+        font-size: 1.2rem;
+    }
+    
+    .due-date {
+        font-size: 0.95rem;
+        padding: 5px 12px;
+    }
+    
+    .remaining {
+        font-size: 0.9rem;
+        padding: 5px 12px;
+    }
+    
+    .status-dropdown,
+    .priority-dropdown {
+        min-width: 160px;
+        padding: 8px;
+    }
+    
+    .status-item,
+    .priority-item {
+        padding: 10px 15px;
+        font-size: 0.9rem;
+        gap: 10px;
+    }
+    
+    .action-btn {
+        padding: 12px 16px;
+        font-size: 0.95rem;
+        max-width: 240px;
+    }
+}
+
+/* Small Mobile */
+@media (max-width: 360px) {
+    .card {
+        max-width: 300px;
+        min-height: 440px;
+        padding: 28px 15px 20px 15px;
+    }
+    
+    .title-display {
+        font-size: 1rem;
+        padding: 14px;
+        margin-top: 30px;
+    }
+    
+    .drag-handle,
+    .options-btn,
+    .delBtn {
+        width: 30px;
+        height: 30px;
+    }
+    
+    .options-btn {
+        right: 50px;
+    }
+    
+    .due-info {
+        padding: 10px 12px;
+        gap: 8px;
+    }
+    
+    .due-info i {
+        font-size: 1.1rem;
+    }
+    
+    .due-date {
+        font-size: 0.85rem;
+        padding: 4px 10px;
+    }
+    
+    .remaining {
+        font-size: 0.8rem;
+        padding: 4px 10px;
+    }
+    
+    .action-btn {
+        padding: 10px 12px;
+        font-size: 0.85rem;
+        max-width: 220px;
+    }
+    
+    .action-btn i {
+        font-size: 1rem;
+    }
+}
+
+/* For very small screens, stack everything */
+@media (max-width: 320px) {
+    .due-info {
+        flex-direction: column;
+        gap: 5px;
+    }
+    
+    .due-info i {
+        margin-bottom: 0;
+    }
+}
+
+/* Touch Device Optimization */
+@media (hover: none) and (pointer: coarse) {
+    .card:hover {
+        transform: none;
+    }
+    
+    .drag-handle:hover,
+    .options-btn:hover,
+    .delBtn:hover,
+    .action-btn:hover {
+        transform: none;
+    }
+    
+    .drag-handle:active,
+    .options-btn:active,
+    .delBtn:active,
+    .action-btn:active {
+        transform: scale(0.97);
+    }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+    .card,
+    .card:hover,
+    .drag-handle,
+    .options-btn,
+    .delBtn,
+    .action-btn,
+    .action-btn::before,
+    .due-info,
+    .title-display,
+    .status-dropdown,
+    .priority-dropdown,
+    .status-item,
+    .priority-item {
+        animation: none;
+        transition: none;
+    }
+    
+    .card:hover {
+        transform: none;
+    }
+    
+    .action-btn:hover {
+        transform: none;
+    }
+    
+    .action-btn:hover i {
+        transform: none;
+    }
+}

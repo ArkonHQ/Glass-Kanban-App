@@ -1,0 +1,497 @@
+/* ===== SIDE PANEL CSS ONLY ===== */
+
+/* Overlay */
+.overlay-blur {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.25);
+    backdrop-filter: blur(5px);
+    z-index: 99999;
+    display: none;
+}
+
+.overlay-blur.active {
+    display: block;
+}
+
+/* Main Panel */
+.detail-panel {
+    position: fixed;
+    top: 0;
+    right: -620px;
+    width: 560px;
+    max-width: 92vw;
+    height: 100vh;
+    background: rgba(20, 30, 40, 0.75);
+    backdrop-filter: blur(40px) saturate(250%);
+    -webkit-backdrop-filter: blur(40px) saturate(250%);
+    border-left: 1px solid rgba(255, 255, 255, 0.25);
+    box-shadow: 
+        -30px 0 80px -20px rgba(0, 0, 0, 0.7),
+        0 0 0 1px rgba(255, 255, 255, 0.1) inset;
+    z-index: 100000;
+    transition: right 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+    padding: 3rem 2.2rem;
+    display: flex;
+    flex-direction: column;
+    color: white;
+    font-family: 'Inter', sans-serif;
+}
+
+.detail-panel.open {
+    right: 0;
+}
+
+/* Panel Header */
+.panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 2.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: 40px 40px 0 0;
+    padding: 0.8rem 1.2rem 0.8rem 2rem;
+}
+
+.panel-header h3 {
+    font-size: 2rem;
+    font-weight: 500;
+    background: linear-gradient(130deg, #ffffff, #c0e0ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-family: 'Playfair Display', serif;
+    letter-spacing: 0.5px;
+    margin: 0;
+}
+
+/* Close Button */
+.panel-close {
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.2rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: rgba(255, 255, 255, 0.8);
+    box-shadow: 0 10px 25px -10px black;
+}
+
+.panel-close:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: rotate(90deg);
+    border-color: rgba(255, 255, 255, 0.4);
+    color: white;
+}
+
+/* Panel Title */
+.panel-title {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 32px;
+    padding: 1.8rem 2rem;
+    font-size: 1.8rem;
+    color: white;
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 2rem;
+    box-shadow: inset 0 2px 6px rgba(255,255,255,0.1), 0 15px 30px -15px black;
+    font-family: 'Playfair Display', serif;
+    line-height: 1.4;
+    word-wrap: break-word;
+}
+
+/* Priority & Status Row */
+.ps-row {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    margin-bottom: 2.5rem;
+}
+
+.ps-badge {
+    flex: 1;
+    max-width: 190px;
+    padding: 1rem 0.8rem;
+    border-radius: 60px;
+    background: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    font-weight: 600;
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: 0 15px 30px -15px black;
+    transition: 0.2s;
+    color: white;
+}
+
+.ps-badge i {
+    font-size: 1.3rem;
+}
+
+/* Priority Colors */
+.priority-high i {
+    color: #ff8a8a;
+    text-shadow: 0 0 15px #ff8a8a;
+}
+
+.priority-medium i {
+    color: #ffd966;
+    text-shadow: 0 0 15px #ffd966;
+}
+
+.priority-low i {
+    color: #63e6be;
+    text-shadow: 0 0 15px #63e6be;
+}
+
+/* Status Colors */
+.status-done i {
+    color: #40e0d0;
+    text-shadow: 0 0 15px #40e0d0;
+}
+
+.status-doing i {
+    color: #a0d8ff;
+    text-shadow: 0 0 15px #a0d8ff;
+}
+
+.status-hold i {
+    color: #ffd700;
+    text-shadow: 0 0 15px #ffd700;
+}
+
+/* Detail Grid */
+.detail-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    flex: 1;
+}
+
+/* Detail Items */
+.detail-item {
+    background: rgba(0, 0, 0, 0.25);
+    backdrop-filter: blur(20px);
+    border-radius: 38px;
+    padding: 1.8rem 2.2rem;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    transition: all 0.25s ease;
+    box-shadow: 0 20px 35px -18px black, inset 0 1px 3px rgba(255,255,255,0.05);
+}
+
+.detail-item:hover {
+    border-color: rgba(255, 255, 255, 0.3);
+    background: rgba(25, 35, 45, 0.45);
+}
+
+.detail-label {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: rgba(210, 235, 255, 0.8);
+    margin-bottom: 0.8rem;
+    font-weight: 400;
+}
+
+.detail-label i {
+    font-size: 1.6rem;
+    color: #9ac7ff;
+    filter: drop-shadow(0 0 12px #5f9eff);
+    width: 32px;
+}
+
+.detail-content {
+    font-size: 1.4rem;
+    font-weight: 500;
+    padding-left: 2.8rem;
+    word-break: break-word;
+    color: white;
+    text-shadow: 0 2px 5px black;
+}
+
+/* Description with scroll */
+.detail-item.description .detail-content {
+    font-size: 1.3rem;
+    line-height: 1.6;
+    max-height: 180px;
+    overflow-y: auto;
+    padding-right: 0.5rem;
+    color: rgba(255,255,255,0.95);
+}
+
+/* Due Date Badge */
+.due-badge {
+    display: inline-block;
+    background: rgba(64, 224, 208, 0.1);
+    border-radius: 60px;
+    padding: 0.6rem 2rem;
+    border: 1px solid rgba(64, 224, 208, 0.5);
+    font-size: 1.5rem;
+    font-weight: 600;
+    backdrop-filter: blur(4px);
+    color: white;
+}
+
+.due-badge small {
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+/* Meta Row for Created/Updated */
+.meta-row {
+    display: flex;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+.meta-chip {
+    flex: 1;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 50px;
+    padding: 1rem 0.5rem;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(12px);
+}
+
+.meta-chip .label {
+    font-size: 0.85rem;
+    opacity: 0.7;
+    display: block;
+    margin-bottom: 0.3rem;
+    letter-spacing: 0.5px;
+    color: rgba(255,255,255,0.8);
+}
+
+.meta-chip .value {
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: white;
+}
+
+/* Responsive */
+@media (max-width: 700px) {
+    .detail-panel {
+        padding: 2rem 1.5rem;
+    }
+    
+    .panel-title {
+        font-size: 1.6rem;
+        padding: 1.5rem;
+    }
+    
+    .ps-row {
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+    }
+    
+    .ps-badge {
+        max-width: 220px;
+        width: 100%;
+    }
+    
+    .detail-item {
+        padding: 1.5rem;
+    }
+    
+    .detail-content {
+        font-size: 1.2rem;
+        padding-left: 2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .detail-panel {
+        padding: 1.5rem 1rem;
+    }
+    
+    .panel-header h3 {
+        font-size: 1.6rem;
+    }
+    
+    .panel-close {
+        width: 44px;
+        height: 44px;
+        font-size: 1.8rem;
+    }
+    
+    .panel-title {
+        font-size: 1.4rem;
+        padding: 1.2rem;
+    }
+    
+    .detail-label {
+        font-size: 0.9rem;
+    }
+    
+    .detail-label i {
+        font-size: 1.4rem;
+    }
+    
+    .meta-row {
+        flex-direction: column;
+        gap: 1rem;
+    }
+}
+/* ========================================
+   APPLY CHANGES BUTTON - Modern Glass Style
+   ======================================== */
+
+.apply-changes-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 30px;
+  margin-bottom: 20px;
+  width: 100%;
+}
+
+.apply-changes-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: linear-gradient(135deg, rgba(99, 230, 190, 0.25), rgba(64, 224, 208, 0.15));
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(99, 230, 190, 0.4);
+  border-radius: 60px;
+  padding: 16px 40px;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: white;
+  box-shadow: 
+    inset 1px 1px 5px rgba(255, 255, 255, 0.1),
+    inset -1px -1px 8px rgba(0, 0, 0, 0.3),
+    0 15px 30px -12px rgba(0, 0, 0, 0.5);
+  transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  min-width: 220px;
+  letter-spacing: 0.5px;
+  border-left: 4px solid var(--low-color, #63e6be);
+}
+
+/* Shimmer effect */
+.apply-changes-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -150%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, 
+      transparent, 
+      rgba(255, 255, 255, 0.2), 
+      rgba(255, 255, 255, 0.3),
+      rgba(255, 255, 255, 0.2), 
+      transparent
+  );
+  transition: left 0.7s ease;
+}
+
+.apply-changes-btn:hover {
+  transform: translateY(-4px) scale(1.02);
+  background: linear-gradient(135deg, rgba(99, 230, 190, 0.35), rgba(64, 224, 208, 0.25));
+  border-color: rgba(99, 230, 190, 0.6);
+  box-shadow: 
+      0 20px 35px -12px rgba(0, 0, 0, 0.6),
+      0 0 20px rgba(99, 230, 190, 0.3);
+}
+
+.apply-changes-btn:hover::before {
+  left: 150%;
+}
+
+.apply-changes-btn:active {
+  transform: translateY(-2px) scale(0.98);
+  transition: 0.1s;
+}
+
+.apply-changes-btn i {
+  font-size: 1.5rem;
+  color: var(--low-color, #63e6be);
+  filter: drop-shadow(0 0 12px var(--low-color, #63e6be));
+  transition: transform 0.4s ease;
+}
+
+.apply-changes-btn:hover i {
+  transform: scale(1.2) rotate(5deg);
+}
+
+.apply-changes-btn span {
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+/* Success state (can be added with JavaScript) */
+.apply-changes-btn.success {
+  background: linear-gradient(135deg, rgba(64, 224, 208, 0.3), rgba(64, 224, 208, 0.2));
+  border-color: rgba(64, 224, 208, 0.6);
+  border-left-color: var(--status-done, #40e0d0);
+}
+
+.apply-changes-btn.success i {
+  color: var(--status-done, #40e0d0);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .apply-changes-btn {
+    padding: 14px 30px;
+    font-size: 1.1rem;
+    min-width: 200px;
+  }
+  
+  .apply-changes-btn i {
+    font-size: 1.3rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .apply-changes-container {
+    margin-top: 25px;
+  }
+  
+  .apply-changes-btn {
+    padding: 12px 25px;
+    font-size: 1rem;
+    min-width: 180px;
+    gap: 8px;
+  }
+  
+  .apply-changes-btn i {
+    font-size: 1.2rem;
+  }
+}
+.apply-changes-btn.style2 {
+  background: linear-gradient(135deg, rgba(160, 140, 255, 0.25), rgba(120, 100, 255, 0.15));
+  border-color: rgba(160, 140, 255, 0.4);
+  border-left-color: #a08cff;
+}
+
+.apply-changes-btn.style2 i {
+  color: #a08cff;
+}
