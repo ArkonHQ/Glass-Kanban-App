@@ -1,0 +1,18 @@
+import { showAddTaskForm } from "../components/Board/addTaskModal.js";
+import { hideModal, showModal, setFormValues } from "../components/Board/modalUI.js";
+
+
+export function initKeyboardShortcuts() {
+
+  document.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key === 'j') {
+      e.preventDefault()
+      setFormValues ('doing', 'low')
+      showModal()
+    }
+    if (e.key === 'Escape'){
+      e.preventDefault()
+      hideModal ()
+    }
+  });
+}

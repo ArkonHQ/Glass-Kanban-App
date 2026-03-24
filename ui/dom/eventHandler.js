@@ -6,7 +6,6 @@ const actions = {
   'add-task': (status) => {
     showAddTaskForm(status);
   },
-
   delete: (id) => {
     TaskFeatures.deleteTask(id)
   },
