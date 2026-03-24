@@ -4,17 +4,22 @@ import { setupModalHandler } from "./ui/dom/modalHandler.js"
 import { showAddTaskForm as formHtml } from "./ui/components/Board/addTaskForm.js"
 import { initKeyboardShortcuts } from "./ui/dom/keyboardShortcuts.js"
 import { showModal, hideModal, setFormValues  } from "./ui/components/Board/modalUI.js"
+import { initDatePicker } from "./ui/components/datePicker.js"
+import { initDropdowns } from "./ui/dom/dropDownManger.js"
+import { initFilterSort } from "./ui/dom/filterSortHandler.js"
 
 document.addEventListener('DOMContentLoaded', () => {
   renderBoard();
   setupEventDelegation();
+  initDropdowns ()
 
   const modal = document.querySelector('.theMiddleOfTheScreen')
   if (modal) {
     modal.innerHTML = formHtml()
+    initDatePicker(modal)
+    setupModalHandler ()
+    initFilterSort()
   }
-
-  setupModalHandler()
 
   const addTaskBtn = document.querySelector('.plus-button')
   if (addTaskBtn) {
@@ -24,7 +29,6 @@ document.addEventListener('DOMContentLoaded', () => {
       showModal ()
     });
   }
-
 
   initKeyboardShortcuts();
 });

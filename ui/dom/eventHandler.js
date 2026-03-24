@@ -8,6 +8,7 @@ const actions = {
   },
   delete: (id) => {
     TaskFeatures.deleteTask(id)
+    renderBoard ()
   },
   status: (id, newStatus) => {
     TaskFeatures.updateTask(id, { status :newStatus})
@@ -27,7 +28,7 @@ const actions = {
 }
 
 export function setupEventDelegation() {
-  const container = document.querySelector('#board-container')
+  const container = document.querySelector('.columns')
   if (!container) return 
 
   container.addEventListener('click', (e) => {

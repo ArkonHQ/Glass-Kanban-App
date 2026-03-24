@@ -77,7 +77,7 @@ export function renderTaskCardHtml(task) {
           <button class="action-btn priority-btn" data-priority="${escapedPriorityLower}">
             <i class="fa-solid fa-flag" style="color: ${priorityColor}"></i>
             <span>${escapedPriorityDisplay}</span>
-            <i class="fa-solid fa-chevron-down" style="font-size: 0.8rem; opacity: 0.7;"></i>
+            <i class="fa-solid fa-chevron-down" style="font-size: 0.8rem; opacity: 0.7; "></i>
           </button>
           <div class="dropdown priority-dropdown">
             <div class="dropdown-item priority-item" data-action="priority" data-value="low">

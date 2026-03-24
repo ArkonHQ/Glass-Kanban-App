@@ -28,14 +28,12 @@ const TasksStore = {
     return {...updatedTask}
   },
 
-  delete (id) {
-    const index = this._tasks.findIndex (task => task.id === id)
-    if(index === -1) return null
-
-    const [deletedTask] = this._tasks.splice(index,1)
-    return {...deletedTask}
+  delete(id) {
+    const index = this._tasks.findIndex(task => task.id === id);
+    if (index === -1) return null;
+    const [deletedTask] = this._tasks.splice(index, 1);
+    return {...deletedTask};
   },
-
   duplicate (id) {
     const task = this._tasks.find(t => t.id === id)
     if (!task) return null

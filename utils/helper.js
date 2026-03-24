@@ -1,3 +1,15 @@
+import { COLORS, STATUS_MAP,} from "./constants.js"
+
+export function getPriorityIconColor (priority) {
+  const key = (priority || '').toLowerCase()
+  return COLORS.priority[key] || COLORS.priority.low
+}
+
+export function getStatusIconColor (status) {
+  const mapped = STATUS_MAP [(status || '').toLowerCase()] || 'doing'
+  return COLORS.status[mapped] || COLORS.status.doing
+}
+
 export function getStatusDisplay (status) {
   const map ={
     doing: 'Doing',
@@ -5,15 +17,6 @@ export function getStatusDisplay (status) {
     hold: 'Hold',
   }
   return map[status] || status
-}
-
-export function getStatusIconColor (status) {
-  switch (status) {
-    case 'done' : return '#40e0d0'
-    case 'doing': return '#a0d8ff'
-    case 'hold' : return '#ffd700'
-    default: return '#a0d8ff'
-    }
 }
 
 export function getPriorityDisplay (priority) {
@@ -25,14 +28,6 @@ export function getPriorityDisplay (priority) {
   return map[priority] || priority
 }
 
-export function getPriorityIconColor (priority) {
-  switch (priority){
-  case 'low' : return '#63e6be'
-  case 'medium': return '#ffd966'
-  case 'high': return '#ff8a8a'
-  default: return '#ffd966'
-  }
-}
 
 export function formatDueInfo (dueDate) {
   if(!dueDate) return {dueText: '', dueColor: '#6c757d'}
@@ -42,13 +37,13 @@ export function formatDueInfo (dueDate) {
   const diffDays = Math.ceil((due - today) / (1000 * 60 * 60 * 24))
 
   if (diffDays < 0) {
-    return {dueText: 'Overdue', dueColor: '#dc3545'}  // fixed typo
+    return {dueText: 'Overdue', dueColor: '#dc3545'} 
   }else if (diffDays === 0){
-    return {dueText: 'Today', dueColor:'rgb(255, 138, 138)'}
+    return {dueText: 'Today', dueColor: COLORS.remainDate.today ||'rgb(255, 138, 138)'}
   }else if (diffDays === 1){
-    return {dueText: 'Tomorrow', dueColor: '#ddc477'}
+    return {dueText: 'Tomorrow', dueColor: COLORS.remainDate.tomorrow||'#ddc477'}
   }else {
-    return {dueText: `${diffDays} days left`, dueColor: '#6c757d'}
+    return {dueText: `${diffDays} days left`, dueColor: COLORS.remainDate.overdue ||'#6c757d'}
   }
 }
 

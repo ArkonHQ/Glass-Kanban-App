@@ -6,21 +6,21 @@ export async function createTaskFromModal () {
   const modal = document.querySelector('.theMiddleOfTheScreen')
   if (!modal) return
 
-  const titel = document.querySelector('.input-glass').vlaue.trim()
-  if(!titel){
+  const title = document.querySelector('.input-glass').value.trim()
+  if(!title){
     alert ('Write anything you want to achieve')
     return false
   }
 
-  const dueDate = modal.querySelector('.date').vlaue
-  let status = modal.querySelector('input[name="status"]:checked')?.vlaue
-  let priority = modal.querySelector('input[name="priority"]:checked')?.vlaue
+  const dueDate = modal.querySelector('.date').value
+  let status = modal.querySelector('input[name="status"]:checked')?.value
+  let priority = modal.querySelector('input[name="priority"]:checked')?.value
 
   const statusMap = {'InProgress': 'doing', 'Done': 'done', 'Hold': 'hold'}
-  status = statusMap[status]
+  status = statusMap[status] || 'doing  '
 
   try {
-    await TaskFeatures.addTask({titel, dueDate, priority, status})
+    await TaskFeatures.addTask({title, dueDate, priority, status})
     renderBoard ()
     return true
   }catch (error) {

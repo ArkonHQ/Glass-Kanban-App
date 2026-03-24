@@ -1,5 +1,7 @@
 import { getModal, hideModal } from '../components/Board/modalUI.js';
 import { createTaskFromModal } from '../../services/taskCreationService.js';
+import TaskFeatures from '../../features/tasks/tasks.js';
+import TasksStore from '../../core/store/taskStore.js';
 
 export function setupModalHandler() {
   const modal = getModal();

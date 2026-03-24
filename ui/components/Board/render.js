@@ -1,30 +1,7 @@
 import TaskFeatures from "../../../features/tasks/tasks.js";
+import { COLUMNS_CONFIG } from "../../../utils/constants.js";
 import { escapeHtml } from '../../../utils/helper.js';
 import { renderTaskCardHtml } from './cardRerender.js';
-
-const COLUMNS_CONFIG = [
-  {
-    status: 'doing',
-    cssClass: 'column-in-Progress',
-    icon: 'fa-solid fa-spinner',
-    displayName: 'Doing',
-    countClass: 'doing-count',
-  },
-  {
-    status: 'done',
-    cssClass: 'column-Done',
-    icon: 'fa-regular fa-circle-check',
-    displayName: 'Done',
-    countClass: 'done-count',
-  },
-  {
-    status: 'hold',
-    cssClass: 'column-Hold',
-    icon: 'fa-regular fa-pause-circle',
-    displayName: 'Hold',
-    countClass: 'hold-count',
-  },
-];
 
 function renderColumn(config, tasks) {
   const cardsHtml = tasks.map(renderTaskCardHtml).join('');
