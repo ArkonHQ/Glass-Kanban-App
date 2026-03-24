@@ -136,7 +136,7 @@
       </div>
 
       <!-- Add Task Button - Prominent -->
-      <button class="plus-button">
+      <button class="plus-button" data-action="add-task" data-status="doing">
         <i class="fa-solid fa-plus"></i>
         <span>Add Task</span>
       </button>
@@ -146,10 +146,11 @@
   <!-- Modal -->
   <div class="theMiddleOfTheScreen">
     <div class="cardCenter"></div>
+    <button class="done-btn"></button>
   </div>
 
   <!-- Columns Container -->
-  <div class="columns">
+  <div class="columns" id="board-container">
     <!-- Done Column -->
     <div class="column-Done" id="task-column">
       <div class="column-header">

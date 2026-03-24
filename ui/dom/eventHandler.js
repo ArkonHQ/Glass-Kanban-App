@@ -1,0 +1,58 @@
+import TaskFeatures from '../../features/tasks/tasks.js';
+import { showAddTaskForm } from '../components/Board/addTaskModal.js';
+import { renderBoard } from '../../ui/components/Board/render.js';
+
+const actions = {
+  'add-task': (status) => {
+    showAddTaskForm(status);
+  },
+
+  delete: (id) => {
+    TaskFeatures.deleteTask(id)
+  },
+  status: (id, newStatus) => {
+    TaskFeatures.updateTask(id, { status :newStatus})
+  },
+  priority: (id, newPriority) => {
+    TaskFeatures.updateTask(id, {priority: newPriority})
+  },
+  edit: (id) => {
+    TaskFeatures.edit(id)
+  },
+  duplicate: (id) => {
+    TaskFeatures.duplicate(id)
+  },
+  details: (id) => {
+    TaskFeatures.details(id)
+  },
+}
+
+export function setupEventDelegation() {
+  const container = document.querySelector('#board-container')
+  if (!container) return 
+
+  container.addEventListener('click', (e) => {
+    const actionElement = e.target.closest ('[data-action]')
+     if(!actionElement) return
+
+     const actionName = actionElement.dataset.action
+     const card = actionElement.closest ('.card')
+     const taskId = card ? parseInt(card.dataset.id) : null
+     const extraValue = actionElement.dataset.value
+
+     const action = actions[actionName] 
+     if (action) {
+      if (extraValue !== undefined) {
+        action (taskId, extraValue)
+      }else if (taskId !== null) {
+        action (taskId)
+      }else if (actionName === 'add-task'){
+        const status = actionElement.dataset.status
+        action(status)
+      }else{
+        return;
+      }
+     }
+  })
+
+}

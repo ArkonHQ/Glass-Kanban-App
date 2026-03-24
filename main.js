@@ -1,20 +1,19 @@
-import App from "./app";
+import { showAddTaskForm as formHtml } from "./ui/components/Board/addTaskForm.js";
+import { renderBoard } from "./ui/components/Board/render.js";
+import { setupEventDelegation } from "./ui/dom/eventHandler.js";
+import { showAddTaskForm } from "./ui/components/Board/addTaskModal.js";
+import { setupModalHandler } from "./ui/dom/modalHandler.js";
 
 document.addEventListener('DOMContentLoaded', () =>{
-  renderBoard()
-  setupAddTask()
-  setupDelete ()
-  setupDragAndDrop ()
-});
+  renderBoard ()
+  setupEventDelegation ()
+  setupModalHandler ()
 
-function renderBoard () {
-  const board = document.querySelector('#task-column')
-  if (!board) return;
-
-  const columns = App.columns
-  const columnNames = ['doing', 'done', 'hold'];
-  const columnTitles = {doing: 'Doing', done:'Done', hold:'Hold'}
-  
-  board.innerHTML = columnNames.map (status => `
-    <div `) 
-}
+  const addTaskBtn = document.querySelector('.plus-button')
+    if (addTaskBtn) {
+      addTaskBtn.addEventListener('click', () => {
+        const status = addTaskBtn.dataset.status || 'doing'
+        showAddTaskForm (status)
+      })
+    }
+})

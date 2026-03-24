@@ -2,7 +2,7 @@ const TasksStore = {
   _tasks: [],
 
   getAll () {
-    return {...this._tasks};
+    return [...this._tasks];
   },
 
   getById (id){
@@ -23,21 +23,35 @@ const TasksStore = {
     const index = this._tasks.findIndex (f => f.id === id)
     if (index === -1) return null
 
-    updatedTask = {...this._tasks[index], ...updates};
+    const updatedTask = {...this._tasks[index], ...updates};
     this._tasks[index] = updatedTask
     return {...updatedTask}
   },
 
   delete (id) {
-    const index = this._tasks.findIndex (d => d.id === id)
+    const index = this._tasks.findIndex (task => task.id === id)
     if(index === -1) return null
 
     const [deletedTask] = this._tasks.splice(index,1)
     return {...deletedTask}
   },
 
+  duplicate (id) {
+    const task = this._tasks.find(t => t.id === id)
+    if (!task) return null
+    const newTask = {...task, id: undefined, title:`${task.title} (copy)`}
+    this._tasks.add(newTask)
+    return newTask
+  },
+
+  details (id) {
+    const task = this._tasks.find (t => t.id === id)
+    if (!task) return null
+    return this
+  },
+
   replaceAll (tasks) {
-    this._tasks = {...tasks}
+    this._tasks = [...tasks]
     return this
   },
 
