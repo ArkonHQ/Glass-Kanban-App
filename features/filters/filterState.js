@@ -38,6 +38,11 @@ const FilterState = {
     return filtered
   },
 
+  replaceState (activeFilter) {
+    this.active = activeFilter
+    return this
+  },
+
   get active() {
     return {
       priority: this.priority,

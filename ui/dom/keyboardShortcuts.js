@@ -5,7 +5,7 @@ import { hideModal, showModal, setFormValues } from "../components/Board/modalUI
 export function initKeyboardShortcuts() {
 
   document.addEventListener('keydown', (e) => {
-    if ((e.ctrlKey || e.metaKey) && e.key === 'j') {
+    if ((e.ctrlKey || e.metaKey) && e.key === 'j' || e.key === 'J') {
       e.preventDefault()
       setFormValues ('doing', 'low')
       showModal()

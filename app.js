@@ -1,25 +1,77 @@
 import DragDropState from './features/dragDropState/dragDropState.js'
 import TaskFeatures from './features/tasks/tasks.js'
+import * as storage from './services/storageServices.js'
+import FilterState from './features/filters/filterState.js'
+import SortState from './features/sort/sortState.js'
+import TasksStore from './core/store/taskStore.js'
 
 const App = {
   tasks: TaskFeatures,
   dragDrop:DragDropState,
+  filters: FilterState,
+  sorts: SortState,
 
-  addTask(taskData) {
-    return this.tasks.addTask(taskData)
+ addTask (taskData) {
+    const newTask = TasksStore.add({
+      ...taskData,
+      id: Date.now(),
+      status: taskData.status || 'doing',
+      priority: taskData.priority || 'low'
+    })
+    this.saveToStorage()
+    return newTask
   },
 
   updateTask (id, updates) {
-    return this.tasks.updateTask(id, updates)
+    const result = this.tasks.updateTask(id, updates)
+    this.saveToStorage ()
+    return result
   },
 
   deleteTask (id) {
-    return this.tasks.deleteTask(id)
+    const result = this.tasks.deleteTask(id)
+    this.saveToStorage()
+    return result
   },
 
   moveTask(taskId, targetIndex, targetStatus){
-    return this.tasks.moveTask(taskId, targetIndex, targetStatus)
+    const result = this.tasks.moveTask(taskId, targetIndex, targetStatus)
+    this.saveToStorage()
+    return result
   },
+
+  saveToStorage () {
+    return storage.save(this.state)
+  },
+
+    setFilter (filterString) {
+    const result = this._currentFilter = filterString
+    this.saveToStorage()
+    return result
+  },
+
+  setSort (sortString) {
+    const result = this._currentSort = sortString
+    this.saveToStorage () 
+    return result
+  },
+
+  loadFromStorage () {
+    const savedState = storage.load()
+    if (!savedState) return false
+
+    if (savedState.tasks) {
+      this.tasks.replaceAll(savedState.tasks)
+    }
+    if (savedState.filter) {
+      this.filters.replaceState(savedState.filters)
+    }
+    if (savedState.sorts) {
+      this.sorts.replaceState(savedState.sorts)
+    }
+    return true
+  },
+
 
 // ================= //
   // Derived DATA //

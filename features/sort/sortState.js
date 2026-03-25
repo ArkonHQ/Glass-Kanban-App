@@ -42,6 +42,12 @@ const SortState = {
     this._currentSort = []
     return this
   },
+
+  replaceState (sortCriteria) {
+    this.criteria = sortCriteria
+    return this
+  },
+
   get current () {
     return [...this._currentSort]
   },

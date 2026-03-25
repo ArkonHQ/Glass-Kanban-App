@@ -1,6 +1,7 @@
 import TaskFeatures from '../../features/tasks/tasks.js';
 import { showAddTaskForm } from '../components/Board/addTaskModal.js';
 import { renderBoard } from '../../ui/components/Board/render.js';
+import { openSidePanel } from '../panel/sidePanel.js';
 
 const actions = {
   'add-task': (status) => {
@@ -22,9 +23,9 @@ const actions = {
   duplicate: (id) => {
     TaskFeatures.duplicate(id)
   },
-  details: (id) => {
-    TaskFeatures.details(id)
-  },
+  'details': (taskId) =>{
+  openSidePanel(taskId)
+  }
 }
 
 export function setupEventDelegation() {

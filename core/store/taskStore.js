@@ -34,23 +34,23 @@ const TasksStore = {
     const [deletedTask] = this._tasks.splice(index, 1);
     return {...deletedTask};
   },
-  duplicate (id) {
-    const task = this._tasks.find(t => t.id === id)
-    if (!task) return null
-    const newTask = {...task, id: undefined, title:`${task.title} (copy)`}
-    this._tasks.add(newTask)
-    return newTask
+
+  duplicate(id) {
+    const task = this._tasks.find(t => t.id === id);
+    if (!task) return null;
+    const newTask = { ...task, id: crypto.randomUUID(), title: `${task.title} (copy)` };
+    this._tasks.push(newTask);
+    return { ...newTask };
   },
 
-  details (id) {
-    const task = this._tasks.find (t => t.id === id)
-    if (!task) return null
-    return this
+  details(id) {
+    const task = this._tasks.find(t => t.id === id);
+    return task ? { ...task } : null;
   },
 
-  replaceAll (tasks) {
-    this._tasks = [...tasks]
-    return this
+  replaceAll(tasks) {
+    this._tasks = tasks.map(task => ({ ...task }));
+    return this;
   },
 
   clear () {

@@ -2,17 +2,8 @@ import TasksStore from "../../core/store/taskStore.js"
 
 const TaskFeatures = {
   constructor () {
-    this._tasks = [],
     this._currentFilter = null,
     this._currentSort = null
-  },
-
-  setFilter (filterString) {
-    this._currentFilter = filterString
-  },
-
-  setSort (sortString) {
-    this._currentSort = sortString
   },
 
   _getFilteredTasks () {
@@ -24,47 +15,45 @@ const TaskFeatures = {
     }
     return tasks
   },
-
+  
   _getSortedTasks() {
-  let tasks = [...this.raw];
-  const priorityOrder = { 'low': 1, 'medium': 2, 'high': 3 };
+    let tasks = [...this.raw];
+    if (!this._currentSort) return tasks;
 
-  if (this._currentSort) {
     const [field, order] = this._currentSort.split(':');
-    const sortOrder = order === 'asc' ? 1 : -1;
+    const direction = order === 'asc' ? 1 : -1;
+
+    const comparators = {
+      dueDate: (aVal, bVal, dir) => {
+        const aTime = new Date(aVal || 0).getTime();
+        const bTime = new Date(bVal || 0).getTime();
+        return (aTime - bTime) * dir;
+      },
+      title: (aVal, bVal, dir) => aVal.localeCompare(bVal) * dir,
+      priority: (aVal, bVal, dir) => {
+        const priorityOrder = { low: 1, medium: 2, high: 3 };
+        const aRank = priorityOrder[aVal] ?? 0;
+        const bRank = priorityOrder[bVal] ?? 0;
+        return (aRank - bRank) * dir;
+      }
+    };
+
+    const comparator = comparators[field] || ((aVal, bVal, dir) => {
+      if (aVal < bVal) return -1 * dir;
+      if (aVal > bVal) return 1 * dir;
+      return 0;
+    });
 
     tasks.sort((a, b) => {
       let aVal = a[field];
       let bVal = b[field];
-
-      if (aVal === undefined || aVal === null) aVal = '';
-      if (bVal === undefined || bVal === null) bVal = '';
-
-      if (field === 'dueDate') {
-        const aTime = new Date(aVal || 0).getTime();
-        const bTime = new Date(bVal || 0).getTime();
-        return (aTime - bTime) * sortOrder;
-      }
-
-      if (field === 'title') {
-        const result = aVal.localeCompare(bVal);
-        return result * sortOrder;
-      }
-
-      if (field === 'priority') {
-        const aPriority = priorityOrder[aVal] ?? 0;
-        const bPriority = priorityOrder[bVal] ?? 0;
-        return (aPriority - bPriority) * sortOrder;
-      }
-
-      if (aVal < bVal) return -1 * sortOrder;
-      if (aVal > bVal) return 1 * sortOrder;
-      return 0;
+      if (aVal == null) aVal = '';
+      if (bVal == null) bVal = '';
+      return comparator(aVal, bVal, direction);
     });
-  }
 
-  return tasks;
-},
+    return tasks;
+  },
 
   get raw () {
     return TasksStore.getAll ()
@@ -80,14 +69,9 @@ const TaskFeatures = {
     }
   },
 
-  addTask (taskData) {
-    const newTask = TasksStore.add({
-      ...taskData,
-      id: Date.now(),
-      status: taskData.status || 'doing',
-      priority: taskData.priority || 'low'
-    })
-    return newTask
+  replaceAll(tasks) {
+    TasksStore.replaceAll(tasks)
+    return this
   },
 
   updateTask (id, updates) {
@@ -115,7 +99,7 @@ const TaskFeatures = {
   },
 
   moveTask (taskId, targetIndex, targetStatus) {
-    const tasks = this.raw
+    const tasks = TasksStore.getAll()
     const oldIndex = tasks.findIndex(t => t.id === taskId)
     if (oldIndex === -1) return null
 
@@ -142,7 +126,8 @@ const TaskFeatures = {
   },
 
   get columns() {
-    const tasks = this._getFilteredTasks ()
+    const filtered = this._getFilteredTasks ()
+    const tasks = this._getFilteredTasks (filtered)
     return {
       doing: tasks.filter(t => t.status === 'doing'),
       done: tasks.filter(t => t.status === 'done'),

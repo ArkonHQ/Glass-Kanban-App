@@ -7,8 +7,11 @@ import { showModal, hideModal, setFormValues  } from "./ui/components/Board/moda
 import { initDatePicker } from "./ui/components/datePicker.js"
 import { initDropdowns } from "./ui/dom/dropDownManger.js"
 import { initFilterSort } from "./ui/dom/filterSortHandler.js"
+import App from "./app.js"
+
 
 document.addEventListener('DOMContentLoaded', () => {
+  App.loadFromStorage ()
   renderBoard();
   setupEventDelegation();
   initDropdowns ()

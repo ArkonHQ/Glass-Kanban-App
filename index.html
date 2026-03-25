@@ -7,13 +7,13 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
-   
-  rel="stylesheet">
-  
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
     href="https://fonts.googleapis.com/css2?family=Boldonse&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Story+Script&display=swap"
     rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/Temp.css">
   <link rel="stylesheet" href="css/Cards.css">
   <link rel="stylesheet" href="css/sidePanel.css">
@@ -86,7 +86,6 @@
 
           <div class="dropdown-footer">
             <button class="glass-ghost-btn" id="clearFiltersBtn">Clear</button>
-            <button class="glass-ghost-btn" id="applyFiltersBtn">Apply</button>
           </div>
         </div>
       </div>
@@ -202,15 +201,14 @@
       </div>
     </div>
   </div>
-  <!-- Side Panel Overlay -->
-<div class="overlay-blur" id="panelOverlay"></div>
-
-<!-- Task Details Side Panel -->
-<div class="detail-panel" id="taskDetailPanel">
-    
-    <div id="panelDynamicContent">
-    </div>
+<div id="taskDetailPanel" class="detail-panel">
+  <div class="panel-header">
+    <h3><i class="fas fa-memo"></i> Task Details</h3>
+    <div class="panel-close"><i class="fas fa-xmark"></i></div>
+  </div>
+  <div id="panelDynamicContent"></div>
 </div>
+<div id="overlay" class="overlay-blur"></div>
 
   <script type="module" src="main.js"></script>
 </body>

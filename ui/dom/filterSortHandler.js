@@ -1,4 +1,5 @@
 import TaskFeatures from "../../features/tasks/tasks.js";
+import App from "../../app.js";
 import { renderBoard } from "../components/Board/render.js";
 
 export function initFilterSort() {
@@ -8,7 +9,7 @@ export function initFilterSort() {
       e.preventDefault ()
       const filterValue = filterOption.dataset.filter 
       if (filterValue){
-        TaskFeatures.setFilter(filterValue)
+        App.setFilter(filterValue)
         renderBoard ()
       
       
@@ -25,7 +26,7 @@ export function initFilterSort() {
     e.preventDefault()
     const sortValue = sortOption.dataset.sort
     if (sortValue){
-      TaskFeatures.setSort (sortValue)
+      App.setSort (sortValue)
       renderBoard ()
 
       document.querySelectorAll('.sort-option').forEach(opt => opt.classList.remove ('active'))

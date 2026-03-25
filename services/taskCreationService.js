@@ -1,6 +1,7 @@
 
 import TaskFeatures from "../features/tasks/tasks.js";
 import { renderBoard } from "../ui/components/Board/render.js";
+import App from "../app.js";
 
 export async function createTaskFromModal () {
   const modal = document.querySelector('.theMiddleOfTheScreen')
@@ -20,7 +21,7 @@ export async function createTaskFromModal () {
   status = statusMap[status] || 'doing  '
 
   try {
-    await TaskFeatures.addTask({title, dueDate, priority, status})
+    await App.addTask({title, dueDate, priority, status})
     renderBoard ()
     return true
   }catch (error) {

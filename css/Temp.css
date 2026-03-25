@@ -1604,17 +1604,6 @@ body.modal-open {
   border-color: rgba(255, 255, 255, 0.1);
 }
 
-#applyFiltersBtn {
-  background: linear-gradient(135deg, rgba(99, 230, 190, 0.15), rgba(64, 224, 208, 0.1));
-  border-color: rgba(99, 230, 190, 0.3);
-}
-
-#applyFiltersBtn:hover {
-  background: linear-gradient(135deg, rgba(99, 230, 190, 0.25), rgba(64, 224, 208, 0.2));
-  border-color: rgba(99, 230, 190, 0.5);
-  box-shadow: 0 0 20px rgba(99, 230, 190, 0.3);
-}
-
 /* Force header and its children to not clip dropdown */
 .app-header {
   overflow: visible !important;
