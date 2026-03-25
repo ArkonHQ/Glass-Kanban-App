@@ -48,6 +48,30 @@ export function formatDueInfo (dueDate) {
   }
 }
 
+export function formatAgoInfo (createdAt) {
+  if (!createdAt) return {agoText: '', agoColor: '#6c757d'}
+
+  const now = new Date ()
+  const past = new Date (createdAt)
+
+  const nowDate = new Date(now.getFullYear(), now.getMonth(), now.getDate())
+  const pastDate = new Date(past.getFullYear(), past.getMonth(), past.getDate())
+
+  const diffDays = Math.floor((nowDate - pastDate) / (1000 * 60 * 60 * 24))
+
+  if (diffDays === 0) {
+    return { agoText: 'Today', agoColor: '#bdd3ee' };
+  } else if (diffDays === 1) {
+    return { agoText: 'Yesterday', agoColor: '#9ac7ff' };
+  } else if (diffDays <= 7) {
+    return { agoText: `${diffDays} days ago`, agoColor: 'rgba(168, 182, 211, 0.96)' };
+  } else if (diffDays <= 30) {
+    return { agoText: `${diffDays} days ago`, agoColor: 'rgb(255, 138, 138)' };
+  } else {
+    return { agoText: `Over ${Math.floor(diffDays / 30)} months ago`, agoColor: '#f44336' };
+  }
+}
+
 export function escapeHtml(str) {
   if (!str) return ''
   return str 

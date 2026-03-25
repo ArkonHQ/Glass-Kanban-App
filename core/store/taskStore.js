@@ -13,7 +13,7 @@ const TasksStore = {
   add(taskData) {
     const newTask = {
       id: crypto.randomUUID ? crypto.randomUUID() : Date.now ().toString(),
-      ...taskData
+      ...taskData,
     }
     this._tasks.push (newTask)
     return {...newTask}

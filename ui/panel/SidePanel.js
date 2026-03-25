@@ -2,12 +2,12 @@ import App from "../../app.js"
 import { renderBoard } from "../components/Board/render.js" 
 import {
   escapeHtml,
-  getPriorityIconColor,
-  getStatusIconColor,
   getStatusDisplay,
   getPriorityDisplay,
-  formatDueInfo
+  formatDueInfo,
+  formatAgoInfo,
 } from "../../utils/helper.js" 
+import TasksStore from "../../core/store/taskStore.js"
 
 let currentTaskId = null 
 let isOpen = false 
@@ -28,8 +28,8 @@ export function closeSidePanel() {
 }
 
 function render() {
-  const panel = document.getElementById("taskDetailPanel") 
-  const contentContainer = document.getElementById("panelDynamicContent") 
+  const panel = document.querySelector("#taskDetailPanel") 
+  const contentContainer = document.querySelector("#panelDynamicContent") 
 
   if (!panel || !contentContainer) return 
 
@@ -75,9 +75,11 @@ function render() {
 
   const { dueText, dueColor } = formatDueInfo(task.dueDate)
   const escapedDueText = escapeHtml(dueText || "No due date") 
+  const escapedDueDate = escapeHtml(task.dueDate || '');
 
-  const escapedCreated = escapeHtml(task.createdAt || "—") 
-  const escapedUpdated = escapeHtml(task.updatedAt || task.createdAt || "—") 
+  const createdAtInfo = formatAgoInfo(task.createdAt)
+
+  const lastUpdated = formatAgoInfo(task.lastUpdated) 
 
   const escapedDescription = escapeHtml(task.description || "No description provided.") 
 
@@ -98,17 +100,17 @@ function render() {
     <div class="detail-grid">
       <div class="detail-item">
         <div class="detail-label"><i class="fas fa-calendar-alt"></i> Due Date</div>
-        <div class="detail-content" style="color: ${dueColor}">${escapedDueText}</div>
+        <div class="detail-content" style="color: ${dueColor}">${escapedDueText}:  ${escapedDueDate}</div>
       </div>
 
       <div class="meta-row">
         <div class="meta-chip">
           <span class="label"><i class="far fa-calendar-plus"></i> Created</span>
-          <span class="value">${escapedCreated}</span>
+          <span class="value" style="color: ${createdAtInfo.agoColor}">${(createdAtInfo.agoText)}</span>
         </div>
         <div class="meta-chip">
           <span class="label"><i class="fas fa-sync-alt"></i> Last Updated</span>
-          <span class="value">${escapedUpdated}</span>
+          <span class="value" style="color: ${lastUpdated.agoColor}">${lastUpdated.agoText}</span>
         </div>
       </div>
 
@@ -137,8 +139,12 @@ function render() {
 
 function attachEvents() {
   const closeBtn = document.querySelector("#taskDetailPanel .panel-close") 
-  const deleteBtn = document.getElementById("deleteTaskBtn") 
-
+  const deleteBtn = document.querySelector("#deleteTaskBtn") 
+  const outside = document.querySelector('#overlay')
+  
+  if (outside) {
+    outside.addEventListener('click', closeSidePanel)
+  }
   if (closeBtn) {
     closeBtn.addEventListener("click", closeSidePanel) 
   }

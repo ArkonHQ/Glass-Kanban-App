@@ -16,7 +16,10 @@ const App = {
       ...taskData,
       id: Date.now(),
       status: taskData.status || 'doing',
-      priority: taskData.priority || 'low'
+      priority: taskData.priority || 'low',
+      description: taskData.description || '',
+      createdAt: new Date().toISOString(),
+      lastUpdated: new Date().toISOString()
     })
     this.saveToStorage()
     return newTask
