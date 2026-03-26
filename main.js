@@ -15,13 +15,27 @@ document.addEventListener('DOMContentLoaded', () => {
   renderBoard();
   setupEventDelegation();
   initDropdowns ()
-
+  
   const modal = document.querySelector('.theMiddleOfTheScreen')
   if (modal) {
     modal.innerHTML = formHtml()
     initDatePicker(modal)
     setupModalHandler ()
     initFilterSort()
+    const tx = document.querySelector('.input-glass');
+    tx.addEventListener('input', function () {
+      this.style.height = 'auto';
+      this.style.height = (this.scrollHeight) + 'px';
+    });
+  }
+
+  const searchInput = document.querySelector('.search-box')
+  if (searchInput) {
+    searchInput.addEventListener('input', (e) => {
+      const query = e.target.value || '';
+      App.setFilter('search:' + query);
+      renderBoard();
+    });
   }
 
   const addTaskBtn = document.querySelector('.plus-button')
@@ -32,6 +46,5 @@ document.addEventListener('DOMContentLoaded', () => {
       showModal ()
     });
   }
-
   initKeyboardShortcuts();
 });

@@ -1,4 +1,4 @@
-import TaskFeatures from "../../../features/tasks/tasks.js";
+import App from "../../../app.js";
 import { COLUMNS_CONFIG } from "../../../utils/constants.js";
 import { escapeHtml } from '../../../utils/helper.js';
 import { renderTaskCardHtml } from './cardRerender.js';
@@ -27,11 +27,18 @@ export function renderBoard() {
   const container = document.querySelector('#board-container');
   if (!container) return;
 
-  const columnsData = TaskFeatures.columns;
+  const allTasks = App.filteredTasks;
+
+  const grouped = {};
+  for (const task of allTasks) {
+    const status = task.status;
+    if (!grouped[status]) grouped[status] = [];
+    grouped[status].push(task);
+  }
 
   const columnsHtml = COLUMNS_CONFIG.map(config => {
-    const tasks = columnsData[config.status] || [];
-    return renderColumn(config, tasks);
+    const tasksForColumn = grouped[config.status] || [];
+    return renderColumn(config, tasksForColumn);
   }).join('');
 
   container.innerHTML = columnsHtml;

@@ -14,7 +14,7 @@ const FilterState = {
   },
 
   setSearch(query) {
-    this.search = query.toLowerCase()
+    this.search = (query || '').toLowerCase()
     return this
   },
 
@@ -38,6 +38,12 @@ const FilterState = {
     return filtered
   },
 
+  set active ({priority, status, search}) {
+    this.priority = priority ?? null
+    this.status = status ?? null
+    this.search = search?.toLowerCase() ?? ''
+  },
+
   replaceState (activeFilter) {
     this.active = activeFilter
     return this
@@ -59,7 +65,6 @@ const FilterState = {
     this.priority = null
     this.status = null
     this.search = ''
-    console.log('Filter cleaned')
     return this 
   }
 }

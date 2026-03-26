@@ -1,5 +1,6 @@
 import { showAddTaskForm } from "../components/Board/addTaskModal.js";
 import { hideModal, showModal, setFormValues } from "../components/Board/modalUI.js";
+import { closeSidePanel } from "../panel/sidePanel.js";
 
 
 export function initKeyboardShortcuts() {
@@ -13,6 +14,10 @@ export function initKeyboardShortcuts() {
     if (e.key === 'Escape'){
       e.preventDefault()
       hideModal ()
+    }
+    if (e.key === 'Escape') {
+      e.preventDefault ()
+      closeSidePanel ()
     }
   });
 }

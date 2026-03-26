@@ -13,7 +13,6 @@ export function setupModalHandler() {
   doneBtn.addEventListener('click', async () => {
     const success = await createTaskFromModal();
     if (success) {
-      new Date () 
       hideModal()
     }
   });

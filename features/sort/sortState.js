@@ -7,8 +7,8 @@ const SortState = {
   },
 
   strategies :{
-    'priority:desc': (a,b) =>this._weight[b.priority] - this._weight[a.priority],
-    'priority:asc': (a,b) => this._weight[a.priority] - this._weight[b.priority],
+    'priority:desc': (a, b) => SortState._weight[b.priority] - SortState._weight[a.priority],
+    'priority:asc':  (a, b) => SortState._weight[a.priority] - SortState._weight[b.priority],
     'date:asc': (a,b) => new Date(a.date) - new Date(b.date),
     'date:desc': (a,b) => new Date (b.date) - new Date(a.date),
     'title:asc': (a,b) => a.title?.localeCompare(b.title) || 0,
@@ -44,7 +44,7 @@ const SortState = {
   },
 
   replaceState (sortCriteria) {
-    this.criteria = sortCriteria
+    this._currentSort = sortCriteria
     return this
   },
 
@@ -58,7 +58,7 @@ const SortState = {
 
       const fns = this._currentSort
       .map (key => this.strategies[key]).
-      filter(boolean)
+      filter(Boolean)
 
       return [...tasks].sort(this.compose(...fns))
   },

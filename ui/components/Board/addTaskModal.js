@@ -24,4 +24,6 @@ export function showAddTaskForm (defaultStatus = 'doing') {
   if (statusRadio) statusRadio.checked = true;
 
   modal.style.display = 'flex'
+
+
 }

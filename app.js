@@ -12,14 +12,15 @@ const App = {
   sorts: SortState,
 
  addTask (taskData) {
+    const now = new Date ().toISOString () 
     const newTask = TasksStore.add({
       ...taskData,
       id: Date.now(),
       status: taskData.status || 'doing',
       priority: taskData.priority || 'low',
       description: taskData.description || '',
-      createdAt: new Date().toISOString(),
-      lastUpdated: new Date().toISOString()
+      createdAt: now,
+      lastUpdated: now,
     })
     this.saveToStorage()
     return newTask
@@ -47,33 +48,38 @@ const App = {
     return storage.save(this.state)
   },
 
-    setFilter (filterString) {
-    const result = this._currentFilter = filterString
-    this.saveToStorage()
-    return result
+  setFilter (filterString) {
+    const [type, value] = filterString.split(':')
+    const cleanValue = value !== undefined ? value : ''
+    
+    const filterActions = {
+      priority: this.filters.setPriority.bind(this.filters),
+      status: this.filters.setStatus.bind(this.filters),
+      search: this.filters.setSearch.bind(this.filters),
+    }
+
+    if (filterActions[type]){
+      filterActions[type] (cleanValue)
+    }else{
+      console.warn(`Unkown filter type: ${type}`)
+    }
+    return filterActions
   },
 
   setSort (sortString) {
-    const result = this._currentSort = sortString
-    this.saveToStorage () 
-    return result
+   this.sorts.setSort(sortString)
+    return this
   },
 
-  loadFromStorage () {
-    const savedState = storage.load()
-    if (!savedState) return false
+  loadFromStorage() {
+  const savedState = storage.load();
+  if (!savedState) return false;
 
-    if (savedState.tasks) {
-      this.tasks.replaceAll(savedState.tasks)
-    }
-    if (savedState.filter) {
-      this.filters.replaceState(savedState.filters)
-    }
-    if (savedState.sorts) {
-      this.sorts.replaceState(savedState.sorts)
-    }
-    return true
-  },
+  if (savedState.tasks) {
+    this.tasks.replaceAll(savedState.tasks);
+  }
+  return true;
+},
 
 
 // ================= //
@@ -83,6 +89,11 @@ const App = {
   get columns (){
     return this.tasks.columns
   },
+
+  get filteredTasks() {
+    const filtered = this.filters.apply(this.rawTasks);
+    return this.sorts.apply(filtered);
+  },
   
   get rawTasks() {
     return this.tasks.raw
@@ -91,6 +102,8 @@ const App = {
   get state () {
     return {
       tasks: this.tasks.raw,
+      filters:this.filters.active,
+      sorts: this.sorts.current,
       dragDrop: {
         isDragging: this.dragDrop.isDragging,
         draggedItem: this.dragDrop.draggedItem,
