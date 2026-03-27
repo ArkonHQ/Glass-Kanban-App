@@ -2,6 +2,8 @@ import TaskFeatures from '../../features/tasks/tasks.js';
 import { showAddTaskForm } from '../components/Board/addTaskModal.js';
 import { renderBoard } from '../../ui/components/Board/render.js';
 import { openSidePanel } from '../panel/sidePanel.js';
+import { openEditPanel } from '../edit/EditPanel.js';
+import App from '../../app.js';
 
 const actions = {
   'add-task': (status) => {
@@ -17,10 +19,10 @@ const actions = {
   priority: (id, newPriority) => {
     TaskFeatures.updateTask(id, {priority: newPriority})
   },
-  edit: (id) => {
-    TaskFeatures.edit(id)
+  'edit': (taskId) => {
+    openEditPanel(taskId)
   },
-  duplicate: (id) => {
+  'duplicate': (id) => {
     TaskFeatures.duplicate(id)
   },
   'details': (taskId) =>{

@@ -17,6 +17,8 @@
   <link rel="stylesheet" href="css/Temp.css">
   <link rel="stylesheet" href="css/Cards.css">
   <link rel="stylesheet" href="css/sidePanel.css">
+  <link rel="stylesheet" href="css/editPanel.css">
+  
   <title>Glass Task Manager</title>
 </head>
 
@@ -201,14 +203,23 @@
       </div>
     </div>
   </div>
-<div id="taskDetailPanel" class="detail-panel">
-  <div class="panel-header">
+<div id="taskDetailPanel" class="sidepanel-detail-panel">
+  <div class="sidepanel-panel-header">
     <h3><i class="fas fa-memo"></i> Task Details</h3>
-    <div class="panel-close"><i class="fas fa-xmark"></i></div>
+    <div class="sidepanel-panel-close"><i class="fas fa-xmark"></i></div>
   </div>
-  <div id="panelDynamicContent" class=".panelDynamic"></div>
+  <div id="panelDynamicContent" class="sidepanel-panel-dynamic"></div>
 </div>
-<div id="overlay" class="overlay-blur"></div>
+<div id="overlay" class="sidepanel-overlay-blur"></div>
+         <!--EDIT PANEL-->
+<div id="editTaskPanel" class="editpanel-panel">
+  <div class="editpanel-panel-header">
+    <h3><i class="fas fa-pencil-alt"></i> Edit Task</h3>
+    <div class="editpanel-panel-close"><i class="fas fa-xmark"></i></div>
+  </div>
+  <div id="editDynamicContent" class="editpanel-panel-dynamic-content"></div>
+</div>
+<div id="overlay" class="editpanel-overlay-blur"></div>
 
   <script type="module" src="main.js"></script>
 </body>

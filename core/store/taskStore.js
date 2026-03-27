@@ -15,7 +15,7 @@ const TasksStore = {
       id: crypto.randomUUID ? crypto.randomUUID() : Date.now ().toString(),
       ...taskData,
     }
-    this._tasks.unshift (newTask)
+    this._tasks.unshift  (newTask)
     return {...newTask}
   },
 
