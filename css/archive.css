@@ -1,245 +1,318 @@
-/* ===== ARCHIVE SECTION – GLASS STYLES (integrated) ===== */
+/* ===== ARCHIVE SECTION – REFINED GLASS STYLES ===== */
+/* (Uses your existing CSS variables, only adds/overrides for polish) */
 
-/* Use existing variables, add missing ones if needed */
+/* Ensure body background and glass context are consistent */
 :root {
-  /* if any of these are missing in your original root, uncomment:
-  --glass-bg: rgba(28, 30, 36, 0.68);
-  --glass-bg-strong: rgba(20, 22, 28, 0.82);
-  --glass-border: rgba(255, 255, 255, 0.18);
-  --glass-border-light: rgba(255, 255, 255, 0.35);
-  --text-primary: #ffffff;
-  --text-secondary: rgba(255, 255, 255, 0.7);
-  --text-dim: rgba(255, 255, 255, 0.6);
-  --high-color: #ffaa9a;
-  --medium-color: #ffdd88;
-  --low-color: #7ef0c0;
-  */
+  --glass-blur: 24px;
+  --card-transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1);
 }
 
-.archive-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 2rem;
-  flex-wrap: wrap;
-  gap: 1rem;
-}
-
+/* ----- HEADER & TITLE (keep gradient but enhance) ----- */
 .archive-title h1 {
-  font-size: 2.5rem;
-  font-weight: 600;
-  background: linear-gradient(135deg, #ffffff, #e0d8ff);
+  background: linear-gradient(135deg, #fff, rgba(255, 255, 255, 0.8));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  margin: 0;
+  letter-spacing: -0.3px;
+  transition: opacity 0.3s;
+}
+.archive-title h1 i {
+  background: none;
+  -webkit-background-clip: unset;
+  color: var(--low-color);
+  margin-right: 0.5rem;
 }
 
-.archive-title p {
-  color: var(--text-secondary);
-  font-size: 1rem;
-  margin: 0.25rem 0 0;
-}
-
-.batch-actions {
-  display: flex;
-  gap: 1rem;
-}
-
-.batch-actions button {
+/* ----- SEARCH BOX (if not already styled) ----- */
+.search-box {
   background: rgba(255, 255, 255, 0.08);
-  border: 0.5px solid var(--glass-border);
+  backdrop-filter: blur(12px);
   border-radius: 60px;
-  padding: 0.7rem 1.5rem;
-  color: var(--text-primary);
-  cursor: pointer;
+  padding: 0.6rem 1.2rem;
   transition: all 0.3s;
-  backdrop-filter: blur(8px);
-  font-weight: 500;
+}
+.search-box:focus-within {
+  background: rgba(255, 255, 255, 0.15);
+  transform: translateY(-1px);
+}
+.search-box input {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  width: 200px;
+}
+.search-box input::placeholder {
+  color: var(--text-dim);
 }
 
-.batch-actions button:hover {
-  background: rgba(255, 255, 255, 0.18);
-  transform: translateY(-2px);
-}
-
-/* Custom Priority Dropdown (Glass) */
+/* ----- DROPDOWN (Priority Filter) – enhanced ----- */
 .custom-dropdown {
   position: relative;
   display: inline-block;
   margin-bottom: 1.5rem;
+  z-index: 100;
 }
-
 .dropdown-trigger {
   background: rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(16px);
+  backdrop-filter: blur(12px);
   border: 0.5px solid var(--glass-border);
   border-radius: 60px;
-  padding: 0.6rem 1.5rem;
+  padding: 0.7rem 1.5rem;
   display: flex;
   align-items: center;
   gap: 0.8rem;
   cursor: pointer;
   transition: all 0.2s;
   color: var(--text-primary);
-}
-
-.dropdown-trigger i:first-child {
-  font-size: 1rem;
-}
-
-.dropdown-trigger span {
   font-weight: 500;
+  user-select: none;
 }
-
-.dropdown-trigger i:last-child {
-  font-size: 0.8rem;
-  opacity: 0.7;
-  transition: transform 0.2s;
-}
-
 .dropdown-trigger:hover {
-  background: rgba(255, 255, 255, 0.15);
-  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.18);
+  transform: translateY(-2px);
 }
-
+.dropdown-trigger i:last-child {
+  transition: transform 0.3s;
+}
+.dropdown-trigger.open i:last-child {
+  transform: rotate(180deg);
+}
 .dropdown-menu {
   position: absolute;
   top: calc(100% + 12px);
   left: 0;
-  min-width: 180px;
-  background: rgba(20, 30, 40, 0.95);
+  min-width: 200px;
+  background: rgba(20, 30, 40, 0.96);
   backdrop-filter: blur(24px);
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  border: 0.5px solid rgba(255, 255, 255, 0.2);
   border-radius: 32px;
-  padding: 0.5rem;
-  z-index: 100;
+  padding: 8px;
+  z-index: 1000;
   opacity: 0;
   visibility: hidden;
   transform: translateY(-10px);
-  transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1);
-  box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.5);
+  transition: all 0.25s ease;
+  box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.4);
 }
-
 .dropdown-menu.open {
   opacity: 1;
   visibility: visible;
   transform: translateY(0);
 }
-
 .dropdown-item {
   display: flex;
   align-items: center;
-  gap: 0.8rem;
-  padding: 0.8rem 1rem;
+  gap: 12px;
+  padding: 10px 16px;
   border-radius: 28px;
   cursor: pointer;
   transition: all 0.2s;
-  color: white;
   font-size: 0.9rem;
   font-weight: 500;
+  color: var(--text-primary);
 }
-
-.dropdown-item i {
-  width: 24px;
-  font-size: 1rem;
-}
-
 .dropdown-item:hover {
   background: rgba(255, 255, 255, 0.12);
   transform: translateX(5px);
 }
-
 .dropdown-item.selected {
   background: rgba(99, 230, 190, 0.2);
   color: var(--low-color);
 }
+.dropdown-item i {
+  width: 24px;
+  font-size: 1rem;
+}
+/* color coding stays as before – keep existing rules */
+.dropdown-item[data-priority="high"] i { color: var(--high-color); }
+.dropdown-item[data-priority="medium"] i { color: var(--medium-color); }
+.dropdown-item[data-priority="low"] i { color: var(--low-color); }
+.dropdown-item[data-priority="all"] i { color: var(--text-dim); }
 
-.dropdown-item[data-priority="high"] i {
-  color: var(--high-color);
+/* ----- BATCH ACTIONS BUTTONS (already fine, but ensure centering) ----- */
+/* ===== BATCH ACTIONS – equal width & polished animations ===== */
+.batch-actions {
+  display: flex;
+  gap: 1.2rem;
+  justify-content: end;
+  flex-wrap: wrap;
+  margin: 1.5rem 0;
 }
-.dropdown-item[data-priority="medium"] i {
-  color: var(--medium-color);
+
+/* Buttons share equal width inside the container */
+.batch-actions .action-btn {
+  flex: 1;
+  min-width: 180px;          /* prevents them from becoming too narrow on mobile */
+  max-width: 240px;          /* optional: keeps them from growing too large */
+  width: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 0.8rem 1.2rem;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+  border: 0.5px solid rgba(255, 255, 255, 0.2);
+  border-radius: 60px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+  position: relative;
+  overflow: hidden;          /* needed for ripple effect */
 }
-.dropdown-item[data-priority="low"] i {
+.delete-btn {
+  margin: 4px 0px;
+}
+/* Restore button specific */
+.batch-actions .restore-btn {
+  background: linear-gradient(135deg, rgba(99, 230, 190, 0.12), rgba(64, 224, 208, 0.08));
+  border-left: 3px solid var(--low-color);
+}
+.batch-actions .restore-btn:hover {
+  background: linear-gradient(135deg, rgba(99, 230, 190, 0.25), rgba(64, 224, 208, 0.18));
+  border-color: rgba(99, 230, 190, 0.6);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 25px -10px rgba(99, 230, 190, 0.4);
+}
+.batch-actions .restore-btn:hover i {
+  transform: scale(1.1) rotate(-15deg);
   color: var(--low-color);
 }
-.dropdown-item[data-priority="all"] i {
-  color: var(--text-dim);
+
+/* Delete button specific */
+.batch-actions .delete-btn {
+  background: linear-gradient(135deg, rgba(255, 138, 138, 0.12), rgba(255, 100, 100, 0.08));
+  border-left: 3px solid var(--high-color);
+}
+.batch-actions .delete-btn:hover {
+  background: linear-gradient(135deg, rgba(255, 138, 138, 0.25), rgba(255, 100, 100, 0.18));
+  border-color: rgba(255, 138, 138, 0.6);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 25px -10px rgba(255, 138, 138, 0.4);
+}
+.batch-actions .delete-btn:hover i {
+  transform: scale(1.1);
+  color: var(--high-color);
 }
 
-/* Archive grid */
+/* Icons inside buttons */
+.batch-actions .action-btn i {
+  font-size: 1rem;
+  transition: transform 0.25s ease;
+}
+
+/* Active / click effect */
+.batch-actions .action-btn:active {
+  transform: translateY(0) scale(0.98);
+  transition: transform 0.1s;
+}
+
+/* Ripple effect (on click) */
+.batch-actions .action-btn::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.4);
+  transform: translate(-50%, -50%);
+  transition: width 0.4s ease-out, height 0.4s ease-out, opacity 0.4s;
+  pointer-events: none;
+  opacity: 0;
+}
+.batch-actions .action-btn:active::after {
+  width: 90%;
+  height: 200px;
+  opacity: 0.4;
+  transition: 0s;
+}
+
+/* Light theme adjustments */
+body.light .batch-actions .action-btn {
+  background: rgba(0, 0, 0, 0.04);
+  border-color: rgba(0, 0, 0, 0.12);
+  color: #1c1c1e;
+}
+body.light .batch-actions .restore-btn {
+  background: linear-gradient(135deg, rgba(99, 230, 190, 0.15), rgba(64, 224, 208, 0.1));
+  border-left-color: #63e6be;
+}
+body.light .batch-actions .delete-btn {
+  background: linear-gradient(135deg, rgba(255, 138, 138, 0.15), rgba(255, 100, 100, 0.1));
+  border-left-color: #ff8a8a;
+}
+body.light .batch-actions .restore-btn:hover {
+  background: linear-gradient(135deg, rgba(99, 230, 190, 0.25), rgba(64, 224, 208, 0.2));
+}
+body.light .batch-actions .delete-btn:hover {
+  background: linear-gradient(135deg, rgba(255, 138, 138, 0.25), rgba(255, 100, 100, 0.2));
+}
+
+/* ----- CARD STYLES (archive-card) – refined animations & glass ----- */
 .archive-list {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-  gap: 1.5rem;
-  margin-top: 1rem;
+  gap: 1.8rem;
+  margin-top: 1.5rem;
 }
-
 .archive-card {
   background: var(--glass-bg);
   backdrop-filter: blur(24px);
-  border-radius: 32px; /* match your card radius */
+  border-radius: 36px;
   border: 0.5px solid var(--glass-border);
-  padding: 1.5rem;
-  transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+  padding: 1.6rem;
+  transition: var(--card-transition);
   position: relative;
-  animation: cardFadeIn 0.4s ease backwards;
+  animation: cardFadeIn 0.5s cubic-bezier(0.2, 0.9, 0.4, 1) backwards;
 }
-
 @keyframes cardFadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(20px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
 }
-
 .archive-card:hover {
   transform: translateY(-6px) scale(1.01);
   background: var(--glass-bg-strong);
   border-color: var(--glass-border-light);
-  box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 25px 40px -16px rgba(0, 0, 0, 0.4);
 }
-
 .archive-checkbox {
   position: absolute;
-  top: 1.2rem;
-  right: 1.2rem;
+  top: 1.4rem;
+  right: 1.4rem;
   width: 22px;
   height: 22px;
   cursor: pointer;
   accent-color: var(--low-color);
   opacity: 0.7;
-  transition: 0.2s;
+  transition: all 0.2s;
 }
-
 .archive-checkbox:hover {
   opacity: 1;
   transform: scale(1.05);
 }
-
-.archive-card .archive-title {
-  font-size: 1.4rem;
+.archive-title {
+  font-size: 1.5rem;
   font-weight: 700;
   margin-bottom: 0.5rem;
   padding-right: 2rem;
-  background: linear-gradient(135deg, var(--text-primary), rgba(255, 255, 255, 0.8));
+  background: linear-gradient(135deg, var(--text-primary), rgba(255, 255, 255, 0.85));
   background-clip: text;
   -webkit-background-clip: text;
   color: transparent;
+  line-height: 1.3;
 }
-
 .archive-desc {
   font-size: 0.9rem;
   color: var(--text-secondary);
-  margin-bottom: 1rem;
-  line-height: 1.4;
+  margin-bottom: 1.2rem;
+  line-height: 1.5;
 }
-
 .archive-meta {
   display: flex;
   justify-content: space-between;
@@ -248,51 +321,45 @@
   flex-wrap: wrap;
   gap: 0.5rem;
 }
-
 .priority-badge {
-  padding: 0.2rem 0.8rem;
+  padding: 0.25rem 0.9rem;
   border-radius: 30px;
   font-size: 0.75rem;
   font-weight: 600;
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(4px);
   transition: 0.2s;
 }
-
 .priority-high {
   background: rgba(255, 138, 138, 0.2);
   color: var(--high-color);
 }
-
 .priority-medium {
   background: rgba(255, 217, 102, 0.2);
   color: var(--medium-color);
 }
-
 .priority-low {
   background: rgba(99, 230, 190, 0.2);
   color: var(--low-color);
 }
-
 .archive-date {
   font-size: 0.8rem;
   color: var(--text-dim);
 }
-
 .card-actions {
   display: flex;
   gap: 0.8rem;
   margin-top: 0.5rem;
 }
-
 .icon-btn {
   flex: 1;
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.06);
   border: 0.5px solid var(--glass-border);
   border-radius: 40px;
   padding: 0.6rem;
   font-size: 0.85rem;
   font-weight: 500;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
@@ -300,64 +367,130 @@
   transition: all 0.2s;
   color: var(--text-primary);
 }
-
 .icon-btn:hover {
-  background: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.18);
   transform: translateY(-2px);
 }
-
 .icon-btn:active {
   transform: translateY(0);
 }
-
 .icon-btn.restore i {
   color: var(--low-color);
 }
-
 .icon-btn.delete i {
   color: var(--high-color);
 }
+.icon-btn.restore:hover i {
+  transform: rotate(-10deg) scale(1.1);
+}
+.icon-btn.delete:hover i {
+  transform: scale(1.1);
+}
 
-/* Empty state */
+/* ----- EMPTY STATE – refined ----- */
 .empty-archive-tasks {
   text-align: center;
-  padding: 4rem;
+  padding: 4rem 2rem;
   background: var(--glass-bg);
   border-radius: 48px;
   backdrop-filter: blur(24px);
   border: 0.5px solid var(--glass-border);
-  animation: fadeInUp 0.5s ease;
+  margin: 2rem 0;
 }
-
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
 .empty-archive-tasks i {
   font-size: 4rem;
   margin-bottom: 1rem;
   color: var(--text-dim);
+  opacity: 0.7;
+}
+.empty-archive-tasks p {
+  font-size: 1rem;
+  color: var(--text-secondary);
 }
 
-/* Responsive */
+/* ----- LIGHT THEME ADAPTATIONS ----- */
+body.light .archive-card {
+  background: rgba(245, 247, 252, 0.75);
+  border-color: rgba(0, 0, 0, 0.12);
+}
+body.light .archive-card:hover {
+  background: rgba(240, 242, 250, 0.9);
+}
+body.light .priority-badge {
+  background: rgba(0, 0, 0, 0.05);
+}
+body.light .icon-btn {
+  background: rgba(0, 0, 0, 0.04);
+  border-color: rgba(0, 0, 0, 0.12);
+  color: #1c1c1e;
+}
+body.light .icon-btn:hover {
+  background: rgba(0, 0, 0, 0.08);
+}
+body.light .dropdown-trigger,
+body.light .search-box {
+  background: rgba(0, 0, 0, 0.04);
+  border-color: rgba(0, 0, 0, 0.1);
+  color: #1c1c1e;
+}
+body.light .dropdown-menu {
+  background: rgba(240, 242, 250, 0.98);
+  border-color: rgba(0, 0, 0, 0.1);
+}
+body.light .dropdown-item {
+  color: #1c1c1e;
+}
+body.light .dropdown-item:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+body.light .action-btn {
+  background: rgba(0, 0, 0, 0.04);
+  border-color: rgba(0, 0, 0, 0.12);
+  color: #1c1c1e;
+}
+body.light .restore-btn {
+  background: linear-gradient(135deg, rgba(99, 230, 190, 0.15), rgba(64, 224, 208, 0.1));
+  border-left-color: #63e6be;
+}
+body.light .delete-btn {
+  background: linear-gradient(135deg, rgba(255, 138, 138, 0.15), rgba(255, 100, 100, 0.1));
+  border-left-color: #ff8a8a;
+}
+body.light .restore-btn:hover {
+  background: linear-gradient(135deg, rgba(99, 230, 190, 0.25), rgba(64, 224, 208, 0.2));
+}
+body.light .delete-btn:hover {
+  background: linear-gradient(135deg, rgba(255, 138, 138, 0.25), rgba(255, 100, 100, 0.2));
+}
+
+/* ----- RESPONSIVE ADJUSTMENTS ----- */
 @media (max-width: 768px) {
   .archive-header {
     flex-direction: column;
     align-items: flex-start;
+    gap: 1rem;
   }
-
   .batch-actions {
+    justify-content: center;
     width: 100%;
   }
-
   .archive-list {
     grid-template-columns: 1fr;
+    gap: 1.2rem;
+  }
+  .search-box input {
+    width: 160px;
+  }
+  .custom-dropdown {
+    width: 100%;
+  }
+  .dropdown-trigger {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .dropdown-menu {
+    width: 100%;
+    left: 0;
+    right: 0;
   }
 }

@@ -1,6 +1,7 @@
 import { renderBoard } from "../components/Board/render.js";
 import { archiveRender, initArchiveEvents } from "../pages/ArchivePage.js";
 import App from "../../app.js";
+import { saveSidebarStatee, loadSidebarState } from "../../services/storageServices.js";
 
 export function initNavigation() {
   const sidebarItems = document.querySelectorAll('.sidebar-item[data-page]');
@@ -34,10 +35,12 @@ export function initNavigation() {
       if (archiveContainer) archiveContainer.style.display = 'none';
       if (boardContainer) boardContainer.style.display = boardOriginalDisplay;
       if (typeof renderBoard === 'function') renderBoard();
+      saveSidebarStatee ()
     } else if (view === 'archive') {
       if (boardContainer) boardContainer.style.display = 'none';
       if (archiveContainer) archiveContainer.style.display = archiveOriginalDisplay;
       if (typeof archiveRender === 'function') archiveRender();
+      saveSidebarStatee ()
     }
   }
 

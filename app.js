@@ -125,7 +125,7 @@ setFilter (filterString) {
   selectedTask(id) {
     this._archiveSelected.add(id)
   },
-  deselecteedTask(id) {
+  deselectTask(id) {           // renamed from deselecteedTask
     this._archiveSelected.delete(id)
   },
   get selectedArchive () {

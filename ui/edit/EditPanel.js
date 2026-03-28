@@ -122,11 +122,11 @@ function render() {
           <div class="editpanel-detail-label"><i class="fas fa-flag"></i> Priority</div>
           <div class="editpanel-priority-selector">
             <input type="radio" name="edit-priority" id="edit-priority-low" value="low" ${task.priority === 'low' ? 'checked' : ''}>
-            <label for="edit-priority-low" class="editpanel-priority-option"><i class="fas fa-arrow-down"></i> Low</label>
+            <label for="edit-priority-low" class="editpanel-priority-option"><i class="fas fa-leaf"></i> Low</label>
             <input type="radio" name="edit-priority" id="edit-priority-medium" value="medium" ${task.priority === 'medium' ? 'checked' : ''}>
-            <label for="edit-priority-medium" class="editpanel-priority-option"><i class="fas fa-equals"></i> Medium</label>
+            <label for="edit-priority-medium" class="editpanel-priority-option"><i class="fas fa-chart-line"></i> Medium</label>
             <input type="radio" name="edit-priority" id="edit-priority-high" value="high" ${task.priority === 'high' ? 'checked' : ''}>
-            <label for="edit-priority-high" class="editpanel-priority-option"><i class="fas fa-arrow-up"></i> High</label>
+            <label for="edit-priority-high" class="editpanel-priority-option"><i class="fas fa-bolt"></i> High</label>
             <div class="editpanel-priority-glider"></div>
           </div>
         </div>
