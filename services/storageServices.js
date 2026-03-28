@@ -42,3 +42,23 @@ export function clear () {
     return false
   }
 }
+
+export function saveSidebarStatee (isCollapased) {
+  try {
+    localStorage.setItem('sidebarCollapased', JSON.stringify(isCollapased))
+    return true
+  }catch (error) {
+    console.error('Failed to save sidebar:', error)
+    return false
+  }
+}
+
+export function loadSidebarState () {
+  try {
+    const raw = localStorage.getItem('sidebarCollapased')
+    return raw ? JSON.parse(raw) : null
+  }catch (error) {
+    console.error ('Failed to load sidebar:', error)
+    return null
+  }
+}

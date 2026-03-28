@@ -17,11 +17,11 @@ export function renderTaskCardHtml(task) {
   const priorityDisplay = getPriorityDisplay(task.priority);
   const escapedPriorityDisplay = escapeHtml(priorityDisplay);
   const priorityColor = getPriorityIconColor(task.priority);
-  const escapedDescription = escapeHtml(task.description || "No description provided.") 
+  const escapedDescription = escapeHtml(task.description || "...") 
   const escapedPriority = escapeHtml(task.priority || 'medium');
   const escapedPriorityLower = escapeHtml((task.priority || 'medium').toLowerCase());
 
-  return `<div class="card" data-id="${task.id}" data-status="${escapedStatus}" data-priority="${escapedPriorityLower}">
+  return ` <div class="card" data-id="${(task.id)}" data-status="${escapedStatus}" data-priority="${escapedPriorityLower}">
   <div class="drag-handle" title="drag to reorder">
     <i class="fa-solid fa-grip-lines"></i>
   </div>
@@ -53,8 +53,8 @@ export function renderTaskCardHtml(task) {
   </div>
   <div class="due-info">
     <i class="fa-regular fa-calendar" style="color: ${dueColor}"></i>
-    <span class="due-date" style="color: ${dueColor}">${escapedDueDate}</span>
-    <span class="remaining" style="color: ${dueColor}">${escapedDueText}</span>
+    <span class="due-date" style="color: ${dueColor}">Due ${escapedDueDate}</span>
+    <span class="remaining ${dueInfo.dueClass || ''}" style="color: ${dueColor}">${escapedDueText}</span>
   </div>
   <div class="card-actions">
     <div class="action-wrapper" tabindex="0">

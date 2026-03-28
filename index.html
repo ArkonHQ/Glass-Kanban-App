@@ -18,11 +18,32 @@
   <link rel="stylesheet" href="css/Cards.css">
   <link rel="stylesheet" href="css/sidePanel.css">
   <link rel="stylesheet" href="css/editPanel.css">
+  <link rel="stylesheet" href="css/inputcard.css">
+  <link rel="stylesheet" href="css/sideBar.css">
   
   <title>Glass Task Manager</title>
 </head>
 
+
+  
 <body>
+        <!-- SideBar -->
+  <aside class="sidebar" id="sidebar">
+  <div class="sidebar-toggle" id="sidebarToggle"><i class="fas fa-bars"></i></div>
+  <div class="sidebar-nav">
+    <div class="sidebar-item active" data-page="board"><i class="fas fa-square"></i><span>Board</span></div>
+    <div class="sidebar-item" data-page="analytics"><i class="fas fa-chart-line"></i><span>Analytics</span></div>
+    <div class="sidebar-item" data-page="schedule"><i class="fas fa-calendar-alt"></i><span>Schedule</span></div>
+    <div class="sidebar-item" data-page="archive"><i class="fas fa-archive"></i><span>Archive</span></div>
+  </div>
+  <div class="sidebar-settings">
+    <div class="setting-item" id="themeToggleSidebar"><i class="fas fa-moon"></i><span>Appearance</span></div>
+    <div class="setting-item"><i class="fas fa-user"></i><span>Profile</span></div>
+  </div>
+  <div class="theme-toggle-item" id="themeToggleCompact"><span>Theme</span><div class="theme-switch"></div></div>
+</aside>
+
+  <main>
   <!-- Modern SaaS Glass Header - Centered -->
   <div class="app-header">
     <div class="header-glass">
@@ -200,7 +221,7 @@
 
       <div class="cards-container" id="hold-cards">
         <div class="card readCard"></div>
-      </div>
+      </div>  
     </div>
   </div>
 <div id="taskDetailPanel" class="sidepanel-detail-panel">
@@ -220,6 +241,8 @@
   <div id="editDynamicContent" class="editpanel-panel-dynamic-content"></div>
 </div>
 <div id="overlay" class="editpanel-overlay-blur"></div>
+
+</main>
 
   <script type="module" src="main.js"></script>
 </body>

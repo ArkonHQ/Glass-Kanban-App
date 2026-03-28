@@ -35,13 +35,7 @@ const TasksStore = {
     return {...deletedTask};
   },
 
-  duplicate(id) {
-    const task = this._tasks.find(t => t.id === id);
-    if (!task) return null;
-    const newTask = { ...task, id: crypto.randomUUID(), title: `${task.title} (copy)` };
-    this._tasks.push(newTask);
-    return { ...newTask };
-  },
+
 
   details(id) {
     const task = this._tasks.find(t => t.id === id);

@@ -14,8 +14,8 @@ export function initFilterSort() {
         App.setFilter(filterValue);
         renderBoard();
 
-        document.querySelectorAll('.filter-option').forEach(opt => opt.classList.remove('active'));
-        filterOption.classList.add('active');
+        document.querySelectorAll('.filter-option').forEach(opt => opt.classList.remove('selected'));
+        filterOption.classList.add('selected');
 
         const dropdown = document.querySelector('#filterDropdown');
         if (dropdown) dropdown.classList.remove('show');
@@ -28,7 +28,7 @@ export function initFilterSort() {
       const searchInput = document.querySelector('search-box')
       if (searchInput) searchInput.value = ''
       renderBoard()
-      document.querySelectorAll('.filter-option').forEach(opt => opt.classList.remove ('active'))
+      document.querySelectorAll('.filter-option').forEach(opt => opt.classList.remove ('selected'))
       })
     }
     }
@@ -41,8 +41,8 @@ export function initFilterSort() {
         App.setSort(sortValue);
         renderBoard();
 
-        document.querySelectorAll('.sort-option').forEach(opt => opt.classList.remove('active'));
-        sortOption.classList.add('active');
+        document.querySelectorAll('.sort-option').forEach(opt => opt.classList.remove('selected'));
+        sortOption.classList.add('selected');
 
         const dropdown = document.querySelector('#sortDropdown');
         if (dropdown) dropdown.classList.remove('show');
@@ -53,7 +53,7 @@ export function initFilterSort() {
           e.preventDefault()
           App.sorts.clear()
           renderBoard()
-          document.querySelectorAll('.sort-option').forEach(opt => opt.classList.remove('active'))
+          document.querySelectorAll('.sort-option').forEach(opt => opt.classList.remove('selected'))
         })
       }
     }

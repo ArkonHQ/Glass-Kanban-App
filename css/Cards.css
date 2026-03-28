@@ -1,1032 +1,434 @@
-/* =========================
-   CARD COMPONENT – scoped to .card
-   No global selectors
-   =========================
-*/
+/* ========== CARDS – Enhanced Responsive ========== */
 
 :root {
-    /* Priority & status colors */
-    --low-color: #63e6be;
-    --medium-color: #ffd966;
-    --high-color: #ff8a8a;
-    --status-done: #40e0d0;
-    --status-doing: #a0d8ff;
-    --status-hold: #ffd700;
-
-    /* Glass variables */
-    --glass-bg: rgba(30, 32, 38, 0.58);
-    --glass-border: rgba(255, 255, 255, 0.22);
-    --glass-border-light: rgba(255, 255, 255, 0.35);
-    --card-radius: 36px;
-    --text-primary: #ffffff;
-    --text-secondary: rgba(255, 255, 255, 0.78);
-    --text-dim: rgba(255, 255, 255, 0.55);
+  /* Text */
+  --text-dim: rgba(255, 255, 255, 0.6);
+  /* Spacing */
+  --icon-gap: 12px;
+  /* Color */
+  --low-color: #7ef0c0;
+  --medium-color: #ffdd88;
+  --high-color: #ffaa9a;
+  --status-done: #5ee0b0;
+  --status-doing: #a0d8ff;
+  --status-hold: #ffd966;
+  --text-primary: #ffffff;
+  --text-secondary: rgba(255, 255, 255, 0.7);
+  --icon-size: 36px;
+  --glass-bg: rgba(28, 30, 36, 0.68);
+  --glass-bg-strong: rgba(20, 22, 28, 0.82);
+  --glass-border: rgba(255, 255, 255, 0.18);
+  --glass-border-light: rgba(255, 255, 255, 0.35);
+  --card-radius: 32px;
+  --card-padding: 28px;
+  --shadow-sm: 0 8px 20px -6px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 15px 35px -12px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 30px 55px -15px rgba(0, 0, 0, 0.4);
+  --transition-bezier: cubic-bezier(0.23, 1, 0.32, 1);
+  --glass-bg-hover: rgba(32, 34, 42, 0.78);
+  --glass-border-hover: rgba(255, 255, 255, 0.35);
 }
 
-[data-theme="light"] {
-    --glass-bg: rgba(245, 245, 250, 0.65);
-    --glass-border: rgba(0, 0, 0, 0.12);
-    --text-primary: #1c1c1e;
-    --text-secondary: rgba(28, 28, 30, 0.78);
-    --text-dim: rgba(28, 28, 30, 0.55);
+body {
+  background: #0c0e14;
+  font-family: -apple-system, 'Inter', system-ui, 'Helvetica Neue', sans-serif;
+  display: flex;
 }
 
-/* =========================
-   Base Card
-   =========================
-*/
+/* Card container */
 .card {
-    position: relative;
-    width: 100%;
-    max-width: 100%;
-    background: rgba(20, 30, 40, 0.4);
-    backdrop-filter: blur(20px) saturate(200%);
-    -webkit-backdrop-filter: blur(20px) saturate(200%);
-    border-radius: 36px;
-    padding: 40px 28px 30px 28px;
-    box-shadow: 
-        0 30px 60px -15px rgba(0, 0, 0, 0.5),
-        0 0 0 1px rgba(255, 255, 255, 0.1) inset,
-        0 0 40px rgba(255, 255, 255, 0.03);
-    margin: 0 auto 20px auto;
-    display: flex;
-    flex-direction: column;
-    gap: 22px;
-    transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    min-height: auto;
+  position: relative;
+  background: var(--glass-bg);
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  border-radius: var(--card-radius);
+  padding: var(--card-padding);
+  border: 0.8px solid var(--glass-border);
+  transition: all 0.45s var(--transition-bezier);
+  box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.2), 0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+  overflow: hidden;
+  cursor: pointer;
+  margin-bottom: 20px;
+  will-change: transform, background, border-color, box-shadow;
 }
 
 .card:hover {
-    transform: translateY(-6px);
-    box-shadow: 
-        0 40px 70px -15px rgba(0, 0, 0, 0.6),
-        0 0 0 1px rgba(255, 255, 255, 0.2) inset,
-        0 0 50px rgba(255, 255, 255, 0.08);
-    border-color: rgba(255, 255, 255, 0.25);
-    background: rgba(25, 35, 45, 0.5);
-}
-
-/* =========================
-   Drag handle (inside .card)
-   =========================
-*/
-.card .drag-handle {
-    position: absolute;
-    left: 18px;
-    top: 18px;
-    cursor: grab;
-    z-index: 20;
-    width: 42px;
-    height: 42px;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.08);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1);
-    color: rgba(255, 255, 255, 0.8);
-    font-size: 18px;
-    box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.4);
-}
-
-.card .drag-handle:hover {
-    background: rgba(255, 255, 255, 0.2);
-    color: white;
-    transform: scale(1.1) rotate(5deg);
-    border-color: rgba(255, 255, 255, 0.4);
-    box-shadow: 0 10px 25px -8px rgba(0, 0, 0, 0.5);
-}
-
-/* =========================
-   Options button (inside .card)
-   =========================
-*/
-.card .options-btn {
-    position: absolute;
-    right: 70px;
-    top: 18px;
-    cursor: pointer;
-    z-index: 20;
-    width: 42px;
-    height: 42px;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.08);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1);
-    color: rgba(255, 255, 255, 0.8);
-    font-size: 18px;
-    box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.4);
-}
-
-.card .options-btn:hover {
-    background: rgba(255, 255, 255, 0.2);
-    color: white;
-    transform: scale(1.1) rotate(90deg);
-    border-color: rgba(255, 255, 255, 0.4);
-    box-shadow: 0 10px 25px -8px rgba(0, 0, 0, 0.5);
-}
-
-.card .options-btn.active {
-    background: rgba(255, 255, 255, 0.25);
-    color: white;
-    transform: scale(1.1);
-    border-color: rgba(99, 230, 190, 0.6);
-    box-shadow: 0 0 20px rgba(99, 230, 190, 0.4);
-}
-
-.card .options-dropdown {
-    position: absolute;
-    right: 70px;
-    top: 70px;
-    background: rgba(25, 35, 45, 0.95);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    border-radius: 24px;
-    padding: 8px;
-    min-width: 200px;
-    box-shadow: 
-        0 25px 50px -15px rgba(0, 0, 0, 0.6),
-        0 0 0 1px rgba(255, 255, 255, 0.1) inset;
-    z-index: 1000;
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(-10px);
-    transition: all 0.3s cubic-bezier(0.2, 0.9, 0.3, 1);
-    pointer-events: none;
-}
-
-.card .options-dropdown.show {
-    opacity: 1;
-    visibility: visible;
-    transform: translateY(0);
-    pointer-events: all;
-}
-
-.card .options-dropdown::before {
-    content: '';
-    position: absolute;
-    top: -8px;
-    right: 20px;
-    width: 0;
-    height: 0;
-    border-left: 8px solid transparent;
-    border-right: 8px solid transparent;
-    border-bottom: 8px solid rgba(25, 35, 45, 0.95);
-    filter: drop-shadow(0 -2px 2px rgba(0,0,0,0.2));
-}
-
-.card .options-dropdown .dropdown-item {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 14px 18px;
-    border-radius: 18px;
-    color: white;
-    font-size: 1rem;
-    font-weight: 500;
-    cursor: pointer;
-    transition: all 0.2s ease;
-    border: 1px solid transparent;
-    margin: 4px 0;
-}
-
-.card .options-dropdown .dropdown-item:hover {
-    background: rgba(255, 255, 255, 0.12);
-    border-color: rgba(255, 255, 255, 0.2);
-    transform: translateX(5px);
-    box-shadow: 0 5px 15px -5px rgba(0, 0, 0, 0.4);
-}
-
-.card .options-dropdown .dropdown-item i {
-    font-size: 1.2rem;
-    width: 24px;
-    color: rgba(255, 255, 255, 0.8);
-}
-
-.card .options-dropdown .dropdown-item[data-action="edit"]:hover i {
-    color: var(--low-color);
-    text-shadow: 0 0 10px var(--low-color);
-}
-
-.card .options-dropdown .dropdown-item[data-action="duplicate"]:hover i {
-    color: var(--medium-color);
-    text-shadow: 0 0 10px var(--medium-color);
-}
-
-.card .options-dropdown .dropdown-item[data-action="details"]:hover i {
-    color: var(--high-color);
-    text-shadow: 0 0 10px var(--high-color);
-}
-
-.card .options-dropdown .dropdown-item:not(:last-child) {
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-/* =========================
-   Delete button
-   =========================
-*/
-.card .delBtn {
-    position: absolute;
-    right: 18px;
-    top: 18px;
-    cursor: pointer;
-    z-index: 20;
-    width: 42px;
-    height: 42px;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.08);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1);
-    box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.4);
-}
-
-.card .delBtn i {
-    font-size: 22px;
-    color: rgba(255, 120, 120, 0.9);
-    transition: all 0.3s ease;
-}
-
-.card .delBtn:hover {
-    transform: rotate(90deg) scale(1.1);
-    background: rgba(255, 80, 80, 0.25);
-    border-color: rgba(255, 80, 80, 0.5);
-    box-shadow: 0 10px 25px -5px rgba(255, 80, 80, 0.4);
-}
-
-.card .delBtn:hover i {
-    color: #ff8a8a;
-    transform: scale(1.1);
-    filter: drop-shadow(0 0 10px #ff8a8a);
-}
-
-/* =========================
-   Title
-   =========================
-*/
-.card .title-display {
-    width: 100%;
-    background: rgba(255, 255, 255, 0.08);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    border-radius: 28px;
-    padding: 22px 22px;
-    font-size: 1.4rem;
-    color: white;
-    font-weight: 600;
-    word-wrap: break-word;
-    line-height: 1.5;
-    box-shadow: 
-        inset 0 2px 6px rgba(255, 255, 255, 0.1),
-        0 15px 30px -15px rgba(0, 0, 0, 0.4);
-    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
-    text-align: center;
-    letter-spacing: 0.3px;
-    margin-top: 45px;
-    transition: all 0.3s ease;
-}
-
-.card:hover .title-display {
-    background: rgba(255, 255, 255, 0.1);
-    border-color: rgba(255, 255, 255, 0.3);
-    box-shadow: 
-        inset 0 2px 8px rgba(255, 255, 255, 0.15),
-        0 20px 35px -15px rgba(0, 0, 0, 0.5);
-}
-
-/* =========================
-   Description
-   =========================
-*/
-.card .card-description {
-    font-size: 0.92rem;
-    line-height: 1.45;
-    color: var(--text-secondary);
-    margin-bottom: 0.2rem;
-    word-break: break-word;
-    background: rgba(0, 0, 0, 0.2);
-    border-radius: 24px;
-    padding: 12px 16px;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-/* =========================
-   Due Info
-   =========================
-*/
-.card .due-info {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 18px;
-    background: rgba(0, 0, 0, 0.25);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border-radius: 70px;
-    padding: 16px 28px;
-    width: fit-content;
-    max-width: 100%;
-    margin: 15px auto;
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    box-shadow: 
-        0 15px 30px -12px rgba(0, 0, 0, 0.5),
-        inset 0 1px 4px rgba(255, 255, 255, 0.1);
-    transition: all 0.3s ease;
-    flex-wrap: wrap;
-}
-
-.card:hover .due-info {
-    background: rgba(0, 0, 0, 0.3);
-    border-color: rgba(255, 255, 255, 0.25);
-    box-shadow: 
-        0 20px 35px -12px rgba(0, 0, 0, 0.6),
-        inset 0 1px 5px rgba(255, 255, 255, 0.15);
-}
-
-.card .due-info i {
-    font-size: 1.5rem;
-    filter: drop-shadow(0 0 15px currentColor);
-    transition: transform 0.3s ease;
-}
-
-.card:hover .due-info i {
-    transform: scale(1.1);
-}
-
-.card .due-date {
-    font-weight: 600;
-    color: white;
-    font-size: 1.2rem;
-    letter-spacing: 0.3px;
-    background: rgba(255, 255, 255, 0.12);
-    padding: 8px 18px;
-    border-radius: 50px;
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.2);
-}
-
-.card .remaining {
-    font-size: 1.1rem;
-    font-weight: 600;
-    color: white;
-    background: rgba(0, 0, 0, 0.35);
-    padding: 8px 18px;
-    border-radius: 50px;
-    white-space: nowrap;
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.2);
-}
-
-.card .remaining.overdue { color: var(--high-color); }
-.card .remaining.today { color: var(--low-color); }
-.card .remaining.soon { color: var(--medium-color); }
-
-/* =========================
-   Action Buttons
-   =========================
-*/
-.card .card-actions {
-    display: flex;
-    gap: 18px;
-    justify-content: center;
-    margin-top: 20px;
-    flex-wrap: wrap;
-    border-top: 1px solid rgba(255, 255, 255, 0.15);
-    padding-top: 25px;
-    position: relative;
-}
-
-.card .card-actions::before {
-    content: '';
-    position: absolute;
-    top: -1px;
-    left: 30%;
-    right: 30%;
-    height: 2px;
-    background: linear-gradient(90deg, 
-        transparent, 
-        rgba(255, 255, 255, 0.4), 
-        rgba(255, 255, 255, 0.6),
-        rgba(255, 255, 255, 0.4), 
-        transparent
-    );
-    border-radius: 100%;
-}
-
-.card .action-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    background: rgba(255, 255, 255, 0.06);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    border-radius: 60px;
-    padding: 16px 32px;
-    font-size: 1.1rem;
-    font-weight: 600;
-    color: white;
-    box-shadow: 
-        inset 1px 1px 5px rgba(255, 255, 255, 0.1),
-        inset -1px -1px 8px rgba(0, 0, 0, 0.3),
-        0 15px 30px -12px rgba(0, 0, 0, 0.5);
-    transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1);
-    min-width: 170px;
-    cursor: pointer;
-    position: relative;
-    overflow: hidden;
-    flex: 1;
-    max-width: 220px;
-    letter-spacing: 0.3px;
-}
-
-.card .action-btn::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -150%;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(90deg, 
-        transparent, 
-        rgba(255, 255, 255, 0.2), 
-        rgba(255, 255, 255, 0.3),
-        rgba(255, 255, 255, 0.2), 
-        transparent
-    );
-    transition: left 0.7s ease;
-}
-
-.card .action-btn:hover {
-    transform: translateY(-4px) scale(1.02);
-    background: rgba(255, 255, 255, 0.12);
-    border-color: rgba(255, 255, 255, 0.3);
-    box-shadow: 
-        0 20px 35px -12px rgba(0, 0, 0, 0.6),
-        0 0 20px rgba(255, 255, 255, 0.1);
-}
-
-.card .action-btn:hover::before {
-    left: 150%;
-}
-
-.card .action-btn:active {
-    transform: translateY(-1px) scale(0.99);
-    transition: 0.1s;
-}
-
-.card .action-btn i {
-    font-size: 1.4rem;
-    filter: drop-shadow(0 0 12px currentColor);
-    transition: transform 0.4s cubic-bezier(0.2, 0.9, 0.4, 1);
-}
-
-.card .action-btn:hover i {
-    transform: scale(1.2) rotate(5deg);
-}
-
-/* Status button */
-.card .status-btn {
-    border-left: 4px solid transparent;
-}
-
-.card .status-btn[data-status="done"] { 
-    background: linear-gradient(135deg, rgba(64, 224, 208, 0.2), rgba(64, 224, 208, 0.05));
-    border-left-color: var(--status-done);
-    box-shadow: 0 0 25px rgba(64, 224, 208, 0.2);
-}
-
-.card .status-btn[data-status="done"] i {
-    color: var(--status-done);
-    text-shadow: 0 0 15px var(--status-done);
-}
-
-.card .status-btn[data-status="doing"],
-.card .status-btn[data-status="in-progress"] { 
-    background: linear-gradient(135deg, rgba(160, 216, 255, 0.2), rgba(160, 216, 255, 0.05));
-    border-left-color: var(--status-doing);
-    box-shadow: 0 0 25px rgba(160, 216, 255, 0.2);
-}
-
-.card .status-btn[data-status="doing"] i,
-.card .status-btn[data-status="in-progress"] i {
-    color: var(--status-doing);
-    text-shadow: 0 0 15px var(--status-doing);
-}
-
-.card .status-btn[data-status="hold"] { 
-    background: linear-gradient(135deg, rgba(255, 215, 0, 0.2), rgba(255, 215, 0, 0.05));
-    border-left-color: var(--status-hold);
-    box-shadow: 0 0 25px rgba(255, 215, 0, 0.2);
-}
-
-.card .status-btn[data-status="hold"] i {
-    color: var(--status-hold);
-    text-shadow: 0 0 15px var(--status-hold);
-}
-
-/* Priority button */
-.card .priority-btn {
-    border-left: 4px solid transparent;
-}
-
-.card .priority-btn[data-priority="low"] i { 
-    color: var(--low-color);
-    text-shadow: 0 0 15px var(--low-color);
-}
-
-.card .priority-btn[data-priority="medium"] i { 
-    color: var(--medium-color);
-    text-shadow: 0 0 15px var(--medium-color);
-}
-
-.card .priority-btn[data-priority="high"] i { 
-    color: var(--high-color);
-    text-shadow: 0 0 15px var(--high-color);
-}
-
-/* =========================
-   Dropdowns (inside .card)
-   =========================
-*/
-.card .status-dropdown {
-    position: absolute;
-    bottom: 100%;
-    left: 50%;
-    transform: translateX(-50%) translateY(10px);
-    background: rgba(25, 35, 45, 0.95);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    border-radius: 24px;
-    padding: 12px;
-    margin-bottom: 15px;
-    min-width: 200px;
-    box-shadow: 
-        0 25px 50px -15px rgba(0, 0, 0, 0.6),
-        0 0 0 1px rgba(255, 255, 255, 0.1) inset;
-    z-index: 1000;
-    opacity: 0;
-    visibility: hidden;
-    transition: all 0.3s cubic-bezier(0.2, 0.9, 0.3, 1);
-    pointer-events: none;
-}
-
-.card .dropdown-trigger:hover .status-dropdown,
-.card .status-dropdown:hover {
-    opacity: 1;
-    visibility: visible;
-    transform: translateX(-50%) translateY(0);
-    pointer-events: all;
-}
-
-.card .status-dropdown::after {
-    content: '';
-    position: absolute;
-    top: 100%;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 0;
-    height: 0;
-    border-left: 10px solid transparent;
-    border-right: 10px solid transparent;
-    border-top: 10px solid rgba(25, 35, 45, 0.95);
-    filter: drop-shadow(0 2px 2px rgba(0,0,0,0.2));
-}
-
-.card .status-dropdown.active {
-    opacity: 1;
-    visibility: visible;
-    transform: translateX(-50%) translateY(0);
-    pointer-events: all;
-}
-
-.card .status-item {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    padding: 14px 22px;
-    border-radius: 18px;
-    color: white;
-    font-size: 1rem;
-    font-weight: 500;
-    cursor: pointer;
-    transition: all 0.2s ease;
-    border: 1px solid transparent;
-    margin: 4px 0;
-}
-
-.card .status-item:hover {
-    background: rgba(255, 255, 255, 0.12);
-    border-color: rgba(255, 255, 255, 0.2);
-    transform: translateX(5px);
-    box-shadow: 0 5px 15px -5px rgba(0, 0, 0, 0.4);
-}
-
-.card .status-item i {
-    font-size: 1.2rem;
-    width: 24px;
-}
-
-.card .status-item[data-value="done"] i { 
-    color: var(--status-done);
-    text-shadow: 0 0 10px var(--status-done);
-}
-
-.card .status-item[data-value="doing"] i { 
-    color: var(--status-doing);
-    text-shadow: 0 0 10px var(--status-doing);
-}
-
-.card .status-item[data-value="hold"] i { 
-    color: var(--status-hold);
-    text-shadow: 0 0 10px var(--status-hold);
-}
-
-.card .priority-dropdown {
-    position: absolute;
-    bottom: 100%;
-    left: 50%;
-    transform: translateX(-50%) translateY(10px);
-    background: rgba(25, 35, 45, 0.95);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    border-radius: 24px;
-    padding: 12px;
-    margin-bottom: 15px;
-    min-width: 200px;
-    box-shadow: 
-        0 25px 50px -15px rgba(0, 0, 0, 0.6),
-        0 0 0 1px rgba(255, 255, 255, 0.1) inset;
-    z-index: 1000;
-    opacity: 0;
-    visibility: hidden;
-    transition: all 0.3s cubic-bezier(0.2, 0.9, 0.3, 1);
-    pointer-events: none;
-}
-
-.card .dropdown-trigger:hover .priority-dropdown,
-.card .priority-dropdown:hover {
-    opacity: 1;
-    visibility: visible;
-    transform: translateX(-50%) translateY(0);
-    pointer-events: all;
-}
-
-.card .priority-dropdown::after {
-    content: '';
-    position: absolute;
-    top: 100%;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 0;
-    height: 0;
-    border-left: 10px solid transparent;
-    border-right: 10px solid transparent;
-    border-top: 10px solid rgba(25, 35, 45, 0.95);
-    filter: drop-shadow(0 2px 2px rgba(0,0,0,0.2));
-}
-
-.card .priority-dropdown.active {
-    opacity: 1;
-    visibility: visible;
-    transform: translateX(-50%) translateY(0);
-    pointer-events: all;
-}
-
-.card .priority-item {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    padding: 14px 22px;
-    border-radius: 18px;
-    color: white;
-    font-size: 1rem;
-    font-weight: 500;
-    cursor: pointer;
-    transition: all 0.2s ease;
-    border: 1px solid transparent;
-    margin: 4px 0;
-}
-
-.card .priority-item:hover {
-    background: rgba(255, 255, 255, 0.12);
-    border-color: rgba(255, 255, 255, 0.2);
-    transform: translateX(5px);
-    box-shadow: 0 5px 15px -5px rgba(0, 0, 0, 0.4);
-}
-
-.card .priority-item i {
-    font-size: 1.2rem;
-    width: 24px;
-}
-
-.card .priority-item[data-value="low"] i { 
-    color: var(--low-color);
-    text-shadow: 0 0 10px var(--low-color);
-}
-
-.card .priority-item[data-value="medium"] i { 
-    color: var(--medium-color);
-    text-shadow: 0 0 10px var(--medium-color);
-}
-
-.card .priority-item[data-value="high"] i { 
-    color: var(--high-color);
-    text-shadow: 0 0 10px var(--high-color);
-}
-
-.card .dropdown-trigger {
-    position: relative;
-    display: inline-block;
-}
-
-/* =========================
-   Responsive (scoped)
-   =========================
-*/
-@media (max-width: 1024px) {
-    .card {
-        padding: 35px 25px 28px 25px;
-    }
-    .card .due-info {
-        gap: 10px;
-        padding: 12px 18px;
-    }
-    .card .due-info i {
-        font-size: 1.1rem;
-    }
-}
-
-@media (max-width: 900px) {
-    .card {
-        padding: 32px 22px 25px 22px;
-    }
-    .card .action-btn {
-        padding: 14px 24px;
-        font-size: 1rem;
-        min-width: 150px;
-    }
-    .card .due-info {
-        gap: 12px;
-        padding: 12px 20px;
-        width: auto;
-        min-width: 280px;
-    }
-    .card .due-info i {
-        font-size: 1.2rem;
-    }
-    .card .due-date {
-        font-size: 1rem;
-        padding: 5px 14px;
-    }
-    .card .remaining {
-        font-size: 0.95rem;
-        padding: 5px 14px;
-    }
-}
-
+  transform: translateY(-6px) scale(1.01);
+  background: var(--glass-bg-hover);
+  backdrop-filter: blur(20px) saturate(190%);
+  border-color: var(--glass-border-hover);
+  box-shadow: 0 25px 45px -14px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.12) inset;
+}
+
+.card * {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.08),
+    rgba(255, 255, 255, 0.15),
+    rgba(255, 255, 255, 0.08),
+    transparent
+  );
+  transition: left 0.7s var(--transition-bezier);
+  pointer-events: none;
+  border-radius: var(--card-radius);
+}
+
+.card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--card-radius);
+  background: radial-gradient(circle at 30% 20%, rgba(200, 220, 255, 0.15) 0%, rgba(255, 255, 255, 0) 80%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.card:hover::before {
+  left: 100%;
+}
+
+.card:hover::after {
+  opacity: 0.5;
+}
+
+.cards-container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* ========== TOP ACTION ICONS ========== */
+.drag-handle,
+.options-btn,
+.delBtn {
+  position: absolute;
+  top: var(--card-padding);
+  width: var(--icon-size);
+  height: var(--icon-size);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(8px);
+  border: 0.5px solid rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  color: rgba(255, 255, 255, 0.75);
+  z-index: 10;
+  font-size: 1.1rem;
+}
+
+.drag-handle {
+  left: var(--card-padding);
+  cursor: grab;
+}
+.options-btn {
+  right: calc(var(--card-padding) + var(--icon-size) + 8px);
+}
+.delBtn {
+  right: var(--card-padding);
+}
+
+.drag-handle:hover,
+.options-btn:hover,
+.delBtn:hover {
+  background: rgba(255, 255, 255, 0.18);
+  transform: scale(1.05);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+.delBtn:hover i { color: var(--high-color); text-shadow: 0 0 6px var(--high-color); }
+
+/* ========== TITLE ========== */
+.title-display {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin: calc(var(--icon-size) + 12px) 0 8px 0;
+  background: linear-gradient(135deg, #fff, rgba(255, 255, 255, 0.85));
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  letter-spacing: -0.3px;
+  line-height: 1.3;
+  word-break: break-word;
+}
+
+/* ========== DESCRIPTION ========== */
+.card-description {
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+  margin: 8px 0 12px 0;
+  padding-right: 20px;
+  transition: all 0.2s;
+  margin-bottom: 1.5rem;
+}
+.description-content {
+  display: inline;
+}
+.description-more {
+  color: var(--low-color);
+  cursor: pointer;
+  font-weight: 500;
+  margin-left: 4px;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  transition: opacity 0.2s;
+}
+.description-more:hover {
+  opacity: 0.8;
+}
+.card:hover .card-description {
+  color: var(--text-primary);
+}
+
+/* ========== DUE INFO – Sleek Capsule ========== */
+.due-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(12px);
+  border-radius: 60px;
+  padding: 8px 20px;
+  margin-bottom: 24px;
+  gap: 16px;
+  flex-wrap: wrap;
+  border: 0.5px solid rgba(255, 255, 255, 0.15);
+}
+
+.due-date,
+.remaining {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--text-primary);
+}
+.due-date i,
+.remaining i {
+  font-size: 1rem;
+  filter: drop-shadow(0 0 2px currentColor);
+}
+
+.remaining.overdue { color: var(--high-color); }
+.remaining.today   { color: var(--low-color); }
+.remaining.soon    { color: var(--medium-color); }
+
+/* ========== ACTION BUTTONS ROW ========== */
+.card-actions {
+  display: flex;
+  gap: 16px;
+  margin-top: 8px;
+  position: relative;
+}
+
+.action-wrapper {
+  position: relative;
+  flex: 1;
+}
+
+.action-btn {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(8px);
+  border: 0.5px solid rgba(255, 255, 255, 0.2);
+  border-radius: 48px;
+  padding: 12px 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  color: var(--text-primary);
+}
+.action-btn:hover {
+  background: rgba(255, 255, 255, 0.18);
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.35);
+  box-shadow: 0 6px 14px -6px rgba(0, 0, 0, 0.3);
+}
+.action-btn i {
+  font-size: 1rem;
+  transition: transform 0.2s;
+}
+.action-btn:hover i {
+  transform: scale(1.1);
+}
+
+/* Status button icons */
+.status-btn[data-status="done"] i { color: var(--status-done); text-shadow: 0 0 5px rgba(64,224,208,0.5); }
+.status-btn[data-status="doing"] i { color: var(--status-doing); text-shadow: 0 0 5px rgba(160,216,255,0.5); }
+.status-btn[data-status="hold"] i { color: var(--status-hold); text-shadow: 0 0 5px rgba(255,215,0,0.5); }
+
+/* Priority button icons */
+.priority-btn[data-priority="low"] i { color: var(--low-color); text-shadow: 0 0 5px rgba(99,230,190,0.5); }
+.priority-btn[data-priority="medium"] i { color: var(--medium-color); text-shadow: 0 0 5px rgba(255,217,102,0.5); }
+.priority-btn[data-priority="high"] i { color: var(--high-color); text-shadow: 0 0 5px rgba(255,138,138,0.5); }
+
+/* ========== DROPDOWNS ========== */
+.status-dropdown,
+.priority-dropdown,
+.options-dropdown {
+  position: absolute;
+  background: rgba(18, 24, 32, 0.98);
+  backdrop-filter: blur(28px);
+  border: 0.5px solid rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+  padding: 8px;
+  min-width: 160px;
+  z-index: 200;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  transition: all 0.25s ease;
+  pointer-events: none;
+  box-shadow: 0 15px 30px -10px rgba(0,0,0,0.5);
+}
+.options-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: rotate(90deg);
+}
+.status-dropdown,
+.priority-dropdown {
+  bottom: calc(100% + 8px);
+  left: 0;
+  right: 0;
+}
+.options-dropdown {
+  right: calc(var(--card-padding) + var(--icon-size) + 8px);
+  top: calc(var(--card-padding) + var(--icon-size) + 8px);
+}
+.status-dropdown.show,
+.priority-dropdown.show,
+.options-dropdown.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  color: white;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin: 2px 0;
+}
+.dropdown-item:hover {
+  background: rgba(255, 255, 255, 0.12);
+  transform: translateX(4px);
+}
+.dropdown-item i {
+  width: 24px;
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.7);
+  transition: color 0.2s;
+}
+
+.dropdown-item[data-value="done"]:hover i { color: var(--status-done); }
+.dropdown-item[data-value="doing"]:hover i { color: var(--status-doing); }
+.dropdown-item[data-value="hold"]:hover i { color: var(--status-hold); }
+.dropdown-item[data-value="low"]:hover i { color: var(--low-color); }
+.dropdown-item[data-value="medium"]:hover i { color: var(--medium-color); }
+.dropdown-item[data-value="high"]:hover i { color: var(--high-color); }
+.options-dropdown .dropdown-item[data-action="edit"]:hover i { color: var(--low-color); }
+.options-dropdown .dropdown-item[data-action="duplicate"]:hover i { color: var(--medium-color); }
+.options-dropdown .dropdown-item[data-action="details"]:hover i { color: var(--high-color); }
+
+
+/* ========== ANIMATIONS ========== */
+@keyframes cardGlide {
+  0% { opacity: 0; transform: translateY(30px) scale(0.97); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes cardSettle {
+  0% { transform: scale(0.98); opacity: 0.8; }
+  70% { transform: scale(1.02); }
+  100% { transform: scale(1); opacity: 1; }
+}
+.card.card-settle {
+  animation: cardSettle 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1) forwards;
+}
+
+/* ========== RESPONSIVE ========== */
 @media (max-width: 768px) {
-    .card .status-dropdown,
-    .card .priority-dropdown {
-        min-width: 180px;
-        padding: 10px;
-    }
-    .card .status-item,
-    .card .priority-item {
-        padding: 12px 18px;
-        font-size: 0.95rem;
-    }
-    .card {
-        padding: 35px 22px 25px 22px;
-    }
-    .card .title-display {
-        margin-top: 40px;
-        font-size: 1.2rem;
-        padding: 18px;
-    }
-    .card .drag-handle,
-    .card .options-btn,
-    .card .delBtn {
-        width: 38px;
-        height: 38px;
-        font-size: 16px;
-    }
-    .card .options-btn {
-        right: 60px;
-    }
-    .card .due-info {
-        width: 100%;
-        justify-content: center;
-        gap: 15px;
-        padding: 14px 20px;
-        flex-wrap: wrap;
-    }
-    .card .due-info i {
-        font-size: 1.3rem;
-    }
-    .card .due-date,
-    .card .remaining {
-        font-size: 1rem;
-        padding: 6px 14px;
-    }
-    .card .card-actions {
-        flex-direction: column;
-        align-items: center;
-        gap: 12px;
-    }
-    .card .action-btn {
-        width: 100%;
-        max-width: 280px;
-        padding: 14px 20px;
-    }
-}
-
-@media (max-width: 600px) {
-    .card .due-info {
-        gap: 10px;
-        padding: 12px 16px;
-    }
-    .card .due-info i {
-        font-size: 1.2rem;
-    }
-    .card .due-date {
-        font-size: 0.95rem;
-        padding: 5px 12px;
-    }
-    .card .remaining {
-        font-size: 0.9rem;
-        padding: 5px 12px;
-    }
+  :root {
+    --card-padding: 20px;
+    --icon-size: 32px;
+  }
+  .title-display {
+    font-size: 1.4rem;
+    margin-top: 8px;
+  }
+  .due-info {
+    flex-direction: column;
+    text-align: center;
+    gap: 8px;
+  }
+  .card-actions {
+    flex-direction: column;
+    gap: 12px;
+  }
+  .action-btn {
+    padding: 14px 8px;
+  }
+  .options-btn {
+    right: calc(var(--card-padding) + var(--icon-size) + 8px);
+  }
+  .options-dropdown {
+    right: calc(var(--card-padding) + var(--icon-size) + 8px);
+    top: auto;
+    bottom: calc(100% + 8px);
+  }
+  .status-dropdown,
+  .priority-dropdown {
+    bottom: auto;
+    top: calc(100% + 8px);
+  }
 }
 
 @media (max-width: 480px) {
-    .card {
-        padding: 30px 18px 22px 18px;
-    }
-    .card .title-display {
-        margin-top: 35px;
-        font-size: 1.1rem;
-        padding: 16px;
-    }
-    .card .drag-handle,
-    .card .options-btn,
-    .card .delBtn {
-        width: 34px;
-        height: 34px;
-    }
-    .card .options-btn {
-        right: 55px;
-    }
-    .card .due-info {
-        width: 100%;
-        gap: 12px;
-        padding: 12px 15px;
-    }
-    .card .due-info i {
-        font-size: 1.2rem;
-    }
-    .card .due-date {
-        font-size: 0.95rem;
-        padding: 5px 12px;
-    }
-    .card .remaining {
-        font-size: 0.9rem;
-        padding: 5px 12px;
-    }
-    .card .status-dropdown,
-    .card .priority-dropdown {
-        min-width: 160px;
-        padding: 8px;
-    }
-    .card .status-item,
-    .card .priority-item {
-        padding: 10px 15px;
-        font-size: 0.9rem;
-        gap: 10px;
-    }
-    .card .action-btn {
-        padding: 12px 16px;
-        font-size: 0.95rem;
-        max-width: 240px;
-    }
-}
-
-@media (max-width: 360px) {
-    .card {
-        padding: 28px 15px 20px 15px;
-    }
-    .card .title-display {
-        font-size: 1rem;
-        padding: 14px;
-        margin-top: 30px;
-    }
-    .card .drag-handle,
-    .card .options-btn,
-    .card .delBtn {
-        width: 30px;
-        height: 30px;
-    }
-    .card .options-btn {
-        right: 50px;
-    }
-    .card .due-info {
-        padding: 10px 12px;
-        gap: 8px;
-    }
-    .card .due-info i {
-        font-size: 1.1rem;
-    }
-    .card .due-date {
-        font-size: 0.85rem;
-        padding: 4px 10px;
-    }
-    .card .remaining {
-        font-size: 0.8rem;
-        padding: 4px 10px;
-    }
-    .card .action-btn {
-        padding: 10px 12px;
-        font-size: 0.85rem;
-        max-width: 220px;
-    }
-    .card .action-btn i {
-        font-size: 1rem;
-    }
-}
-
-@media (max-width: 320px) {
-    .card .due-info {
-        flex-direction: column;
-        gap: 5px;
-    }
-    .card .due-info i {
-        margin-bottom: 0;
-    }
-}
-
-/* Touch device */
-@media (hover: none) and (pointer: coarse) {
-    .card:hover {
-        transform: none;
-    }
-    .card .drag-handle:hover,
-    .card .options-btn:hover,
-    .card .delBtn:hover,
-    .card .action-btn:hover {
-        transform: none;
-    }
-    .card .drag-handle:active,
-    .card .options-btn:active,
-    .card .delBtn:active,
-    .card .action-btn:active {
-        transform: scale(0.97);
-    }
-}
-
-/* Reduced motion */
-@media (prefers-reduced-motion: reduce) {
-    .card,
-    .card:hover,
-    .card .drag-handle,
-    .card .options-btn,
-    .card .delBtn,
-    .card .action-btn,
-    .card .action-btn::before,
-    .card .due-info,
-    .card .title-display,
-    .card .status-dropdown,
-    .card .priority-dropdown,
-    .card .status-item,
-    .card .priority-item {
-        animation: none;
-        transition: none;
-    }
-    .card:hover {
-        transform: none;
-    }
-    .card .action-btn:hover {
-        transform: none;
-    }
-    .card .action-btn:hover i {
-        transform: none;
-    }
+  :root {
+    --card-padding: 16px;
+    --icon-size: 28px;
+  }
+  .title-display {
+    font-size: 1.2rem;
+  }
+  .due-date, .remaining {
+    font-size: 0.8rem;
+  }
+  .action-btn {
+    font-size: 0.8rem;
+    padding: 12px 8px;
+  }
+  .dropdown-item {
+    padding: 12px 14px;
+  }
 }

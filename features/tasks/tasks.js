@@ -82,8 +82,8 @@ const TaskFeatures = {
     return TasksStore.delete(id)
   },
 
-  duplicate (id) {
-    return TasksStore.duplicate(id)
+  duplicate (taskId) {
+    return TasksStore.duplicate(taskId)
   },
 
   details (id) {

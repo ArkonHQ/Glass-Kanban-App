@@ -10,6 +10,7 @@ const App = {
   dragDrop:DragDropState,
   filters: FilterState,
   sorts: SortState,
+  store: TasksStore,
 
  addTask (taskData) {
     const now = new Date ().toISOString () 
@@ -44,8 +45,26 @@ const App = {
     return result
   },
 
+   duplicate(taskId) {
+    const original = this.rawTasks.find(t => t.id === taskId)
+    if (!original) return null
+
+    const newTask = {
+      ...original,
+      id: crypto.randomUUID(),
+      title: original.title + '(copy)',
+      createdAt: new Date ().toISOString,
+      lastUpdated: new Date().toISOString(),
+    }
+    delete (newTask.id)
+    this.saveToStorage ()
+    return this.addTask(newTask)
+  },
+  
+
   saveToStorage () {
     return storage.save(this.state)
+    
   },
 
   setFilter (filterString) {
@@ -78,6 +97,7 @@ const App = {
   if (savedState.tasks) {
     this.tasks.replaceAll(savedState.tasks);
   }
+
   return true;
 },
 
@@ -111,6 +131,5 @@ const App = {
       },
     };
   },
-} 
-
+}
 export default App

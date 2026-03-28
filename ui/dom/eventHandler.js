@@ -10,7 +10,7 @@ const actions = {
     showAddTaskForm(status);
   },
   delete: (id) => {
-    TaskFeatures.deleteTask(id)
+    App.deleteTask(id)
     renderBoard ()
   },
   status: (id, newStatus) => {
@@ -22,8 +22,9 @@ const actions = {
   'edit': (taskId) => {
     openEditPanel(taskId)
   },
-  'duplicate': (id) => {
-    TaskFeatures.duplicate(id)
+  'duplicate': (taskId) => {
+    App.duplicate(taskId)
+    renderBoard ()
   },
   'details': (taskId) =>{
   openSidePanel(taskId)

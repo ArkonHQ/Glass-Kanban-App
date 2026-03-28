@@ -8,7 +8,10 @@ import { initDatePicker } from "./ui/components/datePicker.js"
 import { initDropdowns } from "./ui/dom/dropDownManger.js"
 import { initFilterSort } from "./ui/dom/filterSortHandler.js"
 import { setupPriorityStatusHandler } from "./ui/dom/priorityStatusHanler.js"
+import { clear } from "./services/storageServices.js"
 import App from "./app.js"
+import { initSidebar } from "./ui/bar/SideBar.js"
+
 
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -17,6 +20,7 @@ document.addEventListener('DOMContentLoaded', () => {
   setupPriorityStatusHandler()
   setupEventDelegation();
   initDropdowns ()
+  initSidebar ()
 
   
   const modal = document.querySelector('.theMiddleOfTheScreen')
@@ -52,3 +56,4 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   initKeyboardShortcuts();
 });
+

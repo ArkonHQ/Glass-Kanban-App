@@ -16,12 +16,14 @@ export async function createTaskFromModal () {
   const dueDate = modal.querySelector('.date').value
   let status = modal.querySelector('input[name="status"]:checked')?.value
   let priority = modal.querySelector('input[name="priority"]:checked')?.value
-
+const description = modal.querySelector('#description')?.value || '';
+console.log('Description captured:', description);
+  
   const statusMap = {'InProgress': 'doing', 'Done': 'done', 'Hold': 'hold'}
   status = statusMap[status] || 'doing  '
 
   try {
-    await App.addTask({title, dueDate, priority, status})
+    await App.addTask({title, dueDate, priority, status, description})
     renderBoard ()
     return true
   }catch (error) {

@@ -25,5 +25,4 @@ export function showAddTaskForm (defaultStatus = 'doing') {
 
   modal.style.display = 'flex'
 
-
 }
