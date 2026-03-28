@@ -11,6 +11,7 @@ import { setupPriorityStatusHandler } from "./ui/dom/priorityStatusHanler.js"
 import { clear } from "./services/storageServices.js"
 import App from "./app.js"
 import { initSidebar } from "./ui/bar/SideBar.js"
+import { initNavigation } from "./ui/navigation/navigation.js"
 
 
 
@@ -54,6 +55,7 @@ document.addEventListener('DOMContentLoaded', () => {
       showModal ()
     });
   }
+  initNavigation ()
   initKeyboardShortcuts();
 });
 

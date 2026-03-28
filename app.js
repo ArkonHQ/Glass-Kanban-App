@@ -11,6 +11,7 @@ const App = {
   filters: FilterState,
   sorts: SortState,
   store: TasksStore,
+  _view: 'board',
 
  addTask (taskData) {
     const now = new Date ().toISOString () 
@@ -25,6 +26,13 @@ const App = {
     })
     this.saveToStorage()
     return newTask
+  },
+
+  getCurrentView () {
+    return this._view
+  },
+  setView () {
+    this._view = view
   },
 
   updateTask (id, updates) {
@@ -67,23 +75,31 @@ const App = {
     
   },
 
-  setFilter (filterString) {
-    const [type, value] = filterString.split(':')
-    const cleanValue = value !== undefined ? value : ''
-    
-    const filterActions = {
-      priority: this.filters.setPriority.bind(this.filters),
-      status: this.filters.setStatus.bind(this.filters),
-      search: this.filters.setSearch.bind(this.filters),
-    }
+// app.js (inside App object)
+setFilter (filterString) {
+  const [type, value] = filterString.split(':')
+  const cleanValue = value !== undefined ? value : ''
+  
+  // Clear the opposite filter type so only one is active
+  if (type === 'priority') {
+    this.filters.setStatus(null);
+  } else if (type === 'status') {
+    this.filters.setPriority(null);
+  }
+  
+  const filterActions = {
+    priority: this.filters.setPriority.bind(this.filters),
+    status: this.filters.setStatus.bind(this.filters),
+    search: this.filters.setSearch.bind(this.filters),
+  }
 
-    if (filterActions[type]){
-      filterActions[type] (cleanValue)
-    }else{
-      console.warn(`Unkown filter type: ${type}`)
-    }
-    return filterActions
-  },
+  if (filterActions[type]){
+    filterActions[type](cleanValue)
+  } else {
+    console.warn(`Unknown filter type: ${type}`)
+  }
+  return filterActions
+},
 
   setSort (sortString) {
    this.sorts.setSort(sortString)
@@ -99,12 +115,69 @@ const App = {
   }
 
   return true;
-},
+  },
+
+  setView (view) {
+    this._view = view
+  },
+  _archiveSelected: new Set (),
+
+  selectedTask(id) {
+    this._archiveSelected.add(id)
+  },
+  deselecteedTask(id) {
+    this._archiveSelected.delete(id)
+  },
+  get selectedArchive () {
+    return this._archiveSelected
+  },
+  clearSelectedArchive () {
+    this._archiveSelected.clear()
+  },
+
+  getArchivedTask () {
+    return this.rawTasks.filter(t => t.status === 'archive')
+  },
+
+  restoreTask (id) {
+    const task = this.rawTasks.find(t => t.id === id)
+    if (task && task.statu === 'archive') {
+      task.status = 'doing'
+      task.lastUpdated = new Date().toISOString()
+    }
+  },
+
+  restoreSelectedArchive () {
+    const ids = Array.from (this._archiveSelected)
+    ids.forEach (id => {
+      const task = this.rawTasks.find (f => f.id === id)
+      if (task && task.status === 'archive') {
+        task.status = 'doing'
+        task.lastUpdated = new Date ().toISOString ()
+      }
+    })
+    this._archiveSelected.clear()
+    this.saveToStorage ()
+  },
+
+  deleteSelectedArchive () {
+    const ids = Array.from(this._archiveSelected)
+      ids.forEach (id =>{
+        this.tasks.deleteTask(id)
+      })
+      this._archiveSelected.clear ()
+      this.saveToStorage ()
+  },
+
+  deleteTask (id) {
+    this._archiveSelected.delete(id)
+    return this.tasks.deleteTask(id)
+  },
 
 
-// ================= //
-  // Derived DATA //
-// ================= //
+  // ================= //
+    // Derived DATA //
+  // ================= //
 
   get columns (){
     return this.tasks.columns
@@ -129,7 +202,9 @@ const App = {
         draggedItem: this.dragDrop.draggedItem,
         dropTarget: this.dragDrop.dropTarget 
       },
+      view: this._view
     };
   },
+
 }
 export default App

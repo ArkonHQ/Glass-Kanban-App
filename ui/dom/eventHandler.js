@@ -29,6 +29,7 @@ const actions = {
   'details': (taskId) =>{
   openSidePanel(taskId)
   }
+
 }
 
 export function setupEventDelegation() {
