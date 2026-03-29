@@ -136,12 +136,11 @@ function archiveItem(task) {
 export function initArchiveEvents() {
   if (!container) return
 
-  // Use event delegation for all interactive elements
   container.addEventListener('click', (e) => {
     // Restore single task
     const restoreBtn = e.target.closest('.restore')
     if (restoreBtn) {
-      const id = restoreBtn.dataset.id
+      const id = parseInt(restoreBtn.dataset.id,10)
       App.restoreTask(id)
       App.saveToStorage()
       archiveRender()
@@ -151,7 +150,7 @@ export function initArchiveEvents() {
     // Delete single task
     const deleteBtn = e.target.closest('.delete')
     if (deleteBtn) {
-      const id = deleteBtn.dataset.id
+      const id = parseInt(deleteBtn.dataset.id,10)
       App.deleteTask(id)
       App.saveToStorage()
       archiveRender()
@@ -177,17 +176,16 @@ export function initArchiveEvents() {
     // Checkbox selection
     const checkbox = e.target.closest('.archive-checkbox')
     if (checkbox) {
-      const id = checkbox.dataset.id
+      const id = parseInt(checkbox.dataset.id, 10);
       if (checkbox.checked) {
         App.selectedTask(id)
       } else {
         App.deselectTask(id)
       }
-      // No need to re‑render for checkboxes; they'll keep state
       return
     }
 
-    // Priority dropdown trigger (delegation)
+    // Priority dropdown trigger
     const trigger = e.target.closest('#archivePriorityDropdown .dropdown-trigger')
     if (trigger) {
       e.stopPropagation()
@@ -209,7 +207,7 @@ export function initArchiveEvents() {
       } else {
         archivePriority = priority
       }
-      // Cancel any pending search timeout to avoid race condition
+
       if (searchTimeout) clearTimeout(searchTimeout)
       archiveRender()
       // Close dropdown after selection
@@ -220,7 +218,7 @@ export function initArchiveEvents() {
     }
   })
 
-  // Debounced search input
+  // Search input
   container.addEventListener('input', (e) => {
     if (e.target.id === 'archiveSearchInput') {
       const newValue = e.target.value

@@ -1,4 +1,4 @@
-  import {loadSidebarState, saveSidebarStatee} from '../../services/storageServices.js'
+  import {loadSidebarState, saveSidebarState} from '../../services/storageServices.js'
 
 
 
@@ -10,14 +10,16 @@ const toggleBtn = document.querySelector('#sidebarToggle')
   if (!sideBar && !toggleBtn) return 
 
   const saved = loadSidebarState ()
-  if (saved === true) sideBar.classList.add('expanded')
-  else sideBar.classList.remove('expanded')
+  if (saved === true) {
+    sideBar.classList.add('expanded')
+  } else {
+    sideBar.classList.remove('expanded')
+  }
 
 
   toggleBtn.addEventListener ('click', () => {
   sideBar.classList.toggle('expanded')
-  const isCollapsed = sideBar.classList.contains('expanded')
-  saveSidebarStatee(isCollapsed)
+  const isExpended = sideBar.classList.contains('expanded')
+  saveSidebarState(isExpended)
   })
 }
-

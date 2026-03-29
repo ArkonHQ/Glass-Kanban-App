@@ -37,6 +37,10 @@ export function renderTaskCardHtml(task) {
       <i class="fa-regular fa-copy"></i>
       <span>Duplicate</span>
     </div>
+    <div class="dropdown-item" data-action="archive">
+      <i class="fas fa-archive"></i>
+      <span>Archive</span>
+    </div>
     <div class="dropdown-item" data-action="details">
       <i class="fa-regular fa-eye"></i>
       <span>Open Details</span>

@@ -5,6 +5,8 @@ export function getModal () {
 
 export function showModal () {
   const modal = getModal ()
+   if (!modal) return
+
   if (modal) modal.style.display = 'flex'
 }
 
@@ -40,9 +42,10 @@ export function getFormData () {
   const dueDate = modal.querySelector ('.date').value
   let status = modal.querySelector('input[name="status"]:checked')?.value
   let priority = modal.querySelector ('input[name="priority"]:checked')?.value
+  const description = modal.querySelector('.description')?.value || ''
 
   const statusMap = {'InProgress': 'doing', 'Done': 'done', 'Hold': 'hold'}
   status = statusMap[status]
 
-  return {title, dueDate, status, priority};
+  return {title, dueDate, status, priority, description};
 }

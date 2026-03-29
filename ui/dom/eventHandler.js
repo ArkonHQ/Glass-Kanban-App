@@ -4,10 +4,13 @@ import { renderBoard } from '../../ui/components/Board/render.js';
 import { openSidePanel } from '../panel/sidePanel.js';
 import { openEditPanel } from '../edit/EditPanel.js';
 import App from '../../app.js';
+import { setFormValues, showModal } from '../components/Board/modalUI.js';
+import { archiveRender } from '../pages/ArchivePage.js';
 
 const actions = {
   'add-task': (status) => {
-    showAddTaskForm(status);
+    setFormValues(status, 'low')
+    showModal();
   },
   delete: (id) => {
     App.deleteTask(id)
@@ -28,6 +31,15 @@ const actions = {
   },
   'details': (taskId) =>{
   openSidePanel(taskId)
+  },
+  'archive': (id) => {
+    App.archiveTask (id)
+    renderBoard ()
+    if (App.getCurrentView === 'archive') {
+      import ('../pages/ArchivePage.js').then (({ archiveRender }) => {
+        archiveRender ()
+      })
+    }
   }
 
 }

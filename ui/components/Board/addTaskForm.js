@@ -108,17 +108,17 @@ export function showAddTaskForm () {
   <div class="priority-selector">
     <input type="radio" name="priority" id="priority-low" value="low" checked>
     <label for="priority-low" class="priority-option">
-      <i class="fa-solid fa-circle" style="color: rgb(99, 230, 190);"></i>
+      <i class="fas fa-leaf" style="color: rgb(99, 230, 190);"></i>
       <span class="priority-label">Low</span>
     </label>
     <input type="radio" name="priority" id="priority-medium" value="medium">
     <label for="priority-medium" class="priority-option">
-      <i class="fa-solid fa-circle" style="color: rgb(255, 217, 102);"></i>
+      <i class="fas fa-chart-line" style="color: rgb(255, 217, 102);"></i>
       <span class="priority-label">Medium</span>
     </label>
     <input type="radio" name="priority" id="priority-high" value="high">
     <label for="priority-high" class="priority-option">
-      <i class="fa-solid fa-circle" style="color: rgb(255, 138, 138);"></i>
+      <i class="fas fa-bolt" style="color: rgb(255, 138, 138);"></i>
       <span class="priority-label">High</span>
     </label>
     <div class="priority-glider"></div>

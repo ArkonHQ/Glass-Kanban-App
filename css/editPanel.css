@@ -410,6 +410,8 @@
   box-shadow: 0 0 18px rgba(255, 138, 138, 0.3);
 }
 
+
+
 /* Status glider colors */
 #edit-status-done:checked ~ .editpanel-status-glider {
   transform: translateX(0);

@@ -30,6 +30,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initDatePicker(modal)
     setupModalHandler ()
     initFilterSort()
+    
     const tx = document.querySelector('.input-glass');
     tx.addEventListener('input', function () {
       this.style.height = 'auto';

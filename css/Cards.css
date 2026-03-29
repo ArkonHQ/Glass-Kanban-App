@@ -360,6 +360,7 @@ body {
 .options-dropdown .dropdown-item[data-action="edit"]:hover i { color: var(--low-color); }
 .options-dropdown .dropdown-item[data-action="duplicate"]:hover i { color: var(--medium-color); }
 .options-dropdown .dropdown-item[data-action="details"]:hover i { color: var(--high-color); }
+.options-dropdown .dropdown-item[data-action="archive"]:hover i { color: var(--status-doing) }
 
 
 /* ========== ANIMATIONS ========== */

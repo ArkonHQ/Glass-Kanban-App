@@ -43,7 +43,7 @@ export function clear () {
   }
 }
 
-export function saveSidebarStatee (isCollapased) {
+export function saveSidebarState (isCollapased) {
   try {
     localStorage.setItem('sidebarCollapased', JSON.stringify(isCollapased))
     return true
@@ -55,9 +55,18 @@ export function saveSidebarStatee (isCollapased) {
 
 export function loadSidebarState () {
   try {
-    const raw = localStorage.getItem('sidebarCollapased')
-    return raw ? JSON.parse(raw) : null
-  }catch (error) {
+    const raw = localStorage.getItem('sidebarCollpased')
+    if (!raw) return null
+    
+    try {
+      return JSON.parse (raw)
+    }catch (parseError) {
+      console.war ('Invalid sidebar state in storage, removing it.')
+      localStorage.removeItem('sidebarCollpased')
+      return null
+    }
+  }
+  catch (error) {
     console.error ('Failed to load sidebar:', error)
     return null
   }

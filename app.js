@@ -75,12 +75,10 @@ const App = {
     
   },
 
-// app.js (inside App object)
 setFilter (filterString) {
   const [type, value] = filterString.split(':')
   const cleanValue = value !== undefined ? value : ''
-  
-  // Clear the opposite filter type so only one is active
+
   if (type === 'priority') {
     this.filters.setStatus(null);
   } else if (type === 'status') {
@@ -120,60 +118,80 @@ setFilter (filterString) {
   setView (view) {
     this._view = view
   },
-  _archiveSelected: new Set (),
+_archiveSelected: new Set(),
 
-  selectedTask(id) {
-    this._archiveSelected.add(id)
-  },
-  deselectTask(id) {           // renamed from deselecteedTask
-    this._archiveSelected.delete(id)
-  },
-  get selectedArchive () {
-    return this._archiveSelected
-  },
-  clearSelectedArchive () {
-    this._archiveSelected.clear()
-  },
+selectedTask(id) {
+  this._archiveSelected.add(id)
+},
+deselectTask(id) {
+  this._archiveSelected.delete(id)
+},
+get selectedArchive() {
+  return this._archiveSelected
+},
+clearSelectedArchive() {
+  this._archiveSelected.clear()
+},
 
-  getArchivedTask () {
-    return this.rawTasks.filter(t => t.status === 'archive')
-  },
+getArchivedTask() {
+  return this.rawTasks.filter(t => t.status === 'archive')
+},
 
-  restoreTask (id) {
-    const task = this.rawTasks.find(t => t.id === id)
-    if (task && task.statu === 'archive') {
-      task.status = 'doing'
-      task.lastUpdated = new Date().toISOString()
-    }
-  },
-
-  restoreSelectedArchive () {
-    const ids = Array.from (this._archiveSelected)
-    ids.forEach (id => {
-      const task = this.rawTasks.find (f => f.id === id)
-      if (task && task.status === 'archive') {
-        task.status = 'doing'
-        task.lastUpdated = new Date ().toISOString ()
-      }
+archiveTask(id) {
+  const task = this.rawTasks.find(t => t.id === id)
+  if (task && task.status !== 'archive') {
+    const updated = this.tasks.updateTask(id, {
+      status: 'archive',
+      lastUpdated: new Date().toISOString()
     })
-    this._archiveSelected.clear()
-    this.saveToStorage ()
-  },
+    this.saveToStorage()
+    return updated
+  }
+  return null
+},
 
-  deleteSelectedArchive () {
-    const ids = Array.from(this._archiveSelected)
-      ids.forEach (id =>{
-        this.tasks.deleteTask(id)
-      })
-      this._archiveSelected.clear ()
-      this.saveToStorage ()
-  },
-
-  deleteTask (id) {
+restoreTask(id) {
+  const task = this.rawTasks.find(t => t.id === id)
+  if (task && task.status === 'archive') {
+    const updated = this.tasks.updateTask(id, {
+      status: 'doing',
+      lastUpdated: new Date().toISOString()
+    })
     this._archiveSelected.delete(id)
-    return this.tasks.deleteTask(id)
-  },
+    this.saveToStorage()
+    return updated
+  }
+  return null
+},
 
+restoreSelectedArchive() {
+  const ids = Array.from(this._archiveSelected)
+  ids.forEach(id => {
+    const task = this.rawTasks.find(t => t.id === id)
+    if (task && task.status === 'archive') {
+      this.tasks.updateTask(id, {
+        status: 'doing',
+        lastUpdated: new Date().toISOString()
+      })
+    }
+  })
+  this._archiveSelected.clear()
+  this.saveToStorage()
+},
+
+deleteSelectedArchive() {
+  const ids = Array.from(this._archiveSelected)
+  ids.forEach(id => {
+    this.tasks.deleteTask(id)
+  })
+  this._archiveSelected.clear()
+  this.saveToStorage()
+},
+
+deleteTask(id) {
+  this._archiveSelected.delete(id)   
+  return this.tasks.deleteTask(id)
+},
 
   // ================= //
     // Derived DATA //
