@@ -33,18 +33,6 @@
   --transition-smooth: cubic-bezier(0.2, 0.9, 0.4, 1.1);
 }
 
-[data-theme="light"] {
-  --glass-bg: rgba(245, 245, 250, 0.65);
-  --glass-bg-strong: rgba(235, 235, 245, 0.8);
-  --glass-border: rgba(0, 0, 0, 0.12);
-  --glass-border-light: rgba(0, 0, 0, 0.2);
-  --text-primary: #1c1c1e;
-  --text-secondary: rgba(28, 28, 30, 0.78);
-  --text-dim: rgba(28, 28, 30, 0.55);
-  --body-radial: radial-gradient(ellipse at 20% 30%, #f0f4fc, #e6edf5);
-  --shadow-sm: 0 8px 20px rgba(0, 0, 0, 0.05);
-  --shadow-lg: 0 20px 40px -12px rgba(0, 0, 0, 0.12);
-}
 
 
 @keyframes driftMac {
@@ -144,14 +132,7 @@ main {
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
-[data-theme="light"] .segmented-control {
-  background: rgba(0, 0, 0, 0.05);
-  border-color: rgba(0, 0, 0, 0.1);
-}
 
-[data-theme="light"] .segment.active {
-  background: rgba(0, 0, 0, 0.1);
-}
 
 /* ========== ANALYTICS GRID ========== */
 .analytics-grid {
@@ -367,11 +348,7 @@ canvas {
   opacity: 1;
 }
 
-[data-theme="light"] .toast {
-  background: rgba(245, 245, 250, 0.95);
-  color: #1c1c1e;
-  border-color: rgba(0, 0, 0, 0.15);
-}
+
 
 .page-content {
   width: 100%;

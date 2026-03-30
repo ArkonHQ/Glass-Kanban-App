@@ -41,12 +41,13 @@ export function renderProfile(app) {
   const greeting = getGreeting();
   const firstName = profile.name.split(' ')[0]; // ✅ fixed
 
-  return `  // ✅ added return
+  return `
     <!-- Avatar & Clock Card -->
     <div class="glass-card">
       <div class="avatar-section">
         <div class="avatar">${escapeHtml(avatarInitial)}</div>
         <div class="profile-name" id="profileNameDisplay">${escapeHtml(profile.name)}</div>
+         <div class="profile-bio" id="profileBioDisplay">${escapeHtml(profile.bio)}</div>
         <div class="greeting">${greeting}, ${escapeHtml(firstName)}</div>
       </div>
       <div class="clock" id="liveClock"></div>
@@ -104,5 +105,5 @@ export function renderProfile(app) {
       <textarea id="profileBioInput" class="edit-field" rows="2" placeholder="Short bio">${escapeHtml(profile.bio)}</textarea>
       <button id="saveProfileBtn" class="save-btn"><i class="fas fa-save"></i> Save changes</button>
     </div>
-  `; // ✅ added closing backtick
+  `
 }

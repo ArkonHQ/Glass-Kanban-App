@@ -109,6 +109,134 @@
   color: transparent;
   margin-bottom: 0.5rem;
 }
+/* Premium Bio Styling */
+.profile-bio {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  margin: 0.5rem auto 0.8rem;
+  max-width: 90%;
+  line-height: 1.5;
+  letter-spacing: 0.3px;
+  position: relative;
+  display: inline-block;
+  background: linear-gradient(135deg, var(--text-secondary), var(--text-dim));
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  font-weight: 500;
+  padding: 0 1rem;
+  color:rgba(110, 158, 158, 0.644);
+  transition: all 0.3s ease;
+}
+
+.profile-bio::before,
+.profile-bio::after {
+  content: '"';
+  font-size: 1.2rem;
+  font-family: serif;
+  color: var(--low-color);
+  opacity: 0.6;
+  position: relative;
+  display: inline-block;
+  transition: all 0.3s ease;
+}
+
+.profile-bio::before {
+  margin-right: 0.3rem;
+}
+
+.profile-bio::after {
+  margin-left: 0.3rem;
+  transform: rotate(180deg);
+}
+
+.profile-bio:hover::before,
+.profile-bio:hover::after {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+.profile-bio:hover::after {
+  transform: rotate(180deg) scale(1.1);
+}
+
+/* Premium Bio with Icon Variation */
+.profile-bio i {
+  font-size: 0.9rem;
+  margin: 0 0.3rem;
+  color: var(--low-color);
+  opacity: 0.7;
+  transition: all 0.3s ease;
+}
+
+.profile-bio:hover i {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+/* Empty Bio State */
+.profile-bio:empty::before {
+  content: '"No bio yet"';
+  font-style: italic;
+  opacity: 0.6;
+  font-size: 0.9rem;
+}
+
+.profile-bio:empty::after {
+  content: '';
+  display: none;
+}
+
+.profile-bio:empty::before {
+  margin-right: 0;
+}
+
+/* Animated Bio Gradient */
+@keyframes bioGradient {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.profile-bio {
+  background: linear-gradient(135deg, var(--text-secondary), var(--low-color), var(--text-secondary));
+  background-size: 200% 200%;
+  animation: bioGradient 3s ease infinite;
+  background-clip: text;
+  -webkit-background-clip: text;
+}
+
+/* Optional: Bio Card Style */
+.profile-bio {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 60px;
+  padding: 0.5rem 1.2rem;
+  backdrop-filter: blur(5px);
+  border: 0.5px solid var(--glass-border);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.profile-bio::before,
+.profile-bio::after {
+  display: none;
+}
+
+
+
+/* Responsive Bio */
+@media (max-width: 768px) {
+  .profile-bio {
+    font-size: 0.85rem;
+    padding: 0.4rem 1rem;
+    max-width: 95%;
+  }
+} 
 
 .greeting {
   font-size: 1rem;
@@ -445,32 +573,7 @@ textarea.edit-field {
   }
 }
 
-/* Light Theme Adjustments */
-[data-theme="light"] .glass-card {
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
-}
-
-[data-theme="light"] .stat-row {
-  background: rgba(0, 0, 0, 0.02);
-}
-
-[data-theme="light"] .stat-row:hover {
-  background: rgba(0, 0, 0, 0.05);
-}
-
-[data-theme="light"] .edit-field {
-  background: rgba(0, 0, 0, 0.03);
-}
-
-[data-theme="light"] .edit-field:focus {
-  background: rgba(0, 0, 0, 0.05);
-}
-
-[data-theme="light"] .mac-toast {
-  background: rgba(255, 255, 255, 0.9);
-  color: #1c1c1e;
-  border-color: rgba(0, 0, 0, 0.1);
-}
+  
 
 /* Loading Animation */
 @keyframes shimmerLoading {

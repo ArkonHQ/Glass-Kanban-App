@@ -7,6 +7,7 @@ import App from '../../app.js';
 import { setFormValues, showModal } from '../components/Board/modalUI.js';
 import { archiveRender } from '../pages/ArchivePage.js';
 import { render } from '../render.js';
+import { showToast } from '../pages/Analytics.js';
 
 const actions = {
   'add-task': (status) => {
@@ -16,12 +17,15 @@ const actions = {
   delete: (id) => {
     App.deleteTask(id)
     renderBoard ()
+    showToast(`You deleted the task`)
   },
   status: (id, newStatus) => {
     TaskFeatures.updateTask(id, {status :newStatus})
+    showToast(`You change the status to: ${newStatus}`)
   },
   priority: (id, newPriority) => {
     TaskFeatures.updateTask(id, {priority: newPriority})
+    showToast(`You change the priority to: ${newPriority}`)
   },
   'edit': (taskId) => {
     openEditPanel(taskId)
@@ -30,6 +34,7 @@ const actions = {
   'duplicate': (taskId) => {
     App.duplicate(taskId)
     renderBoard ()
+    showToast(`You duplicated the task`)
   },
   'details': (taskId) =>{
   openSidePanel(taskId)
@@ -41,6 +46,7 @@ const actions = {
       import ('../pages/ArchivePage.js').then (({ archiveRender }) => {
         archiveRender ()
       })
+      showToast(`You archived a task`)
     }
   }
 

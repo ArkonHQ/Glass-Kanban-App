@@ -30,14 +30,16 @@ document.addEventListener('DOMContentLoaded', () => {
     initDatePicker(modal);
     setupModalHandler();
 
-    const tx = document.querySelector('.input-glass');
-    if (tx) {
-      tx.addEventListener('input', function () {
-        this.style.height = 'auto';
-        this.style.height = this.scrollHeight + 'px';
-      });
-    }
-  }
+    document.querySelectorAll('.input-glass').forEach(textarea => {
+    const autoResize = () => {
+      textarea.style.height = 'auto';
+      textarea.style.height = textarea.scrollHeight + 'px';
+    };
+    
+    textarea.addEventListener('input', autoResize);
+    autoResize(); // Initial resize
+  });
+}
   initFilterSort()
   attachGlobalListeners()
   initNavigation()

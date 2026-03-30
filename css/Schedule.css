@@ -26,16 +26,7 @@
   --body-radial: radial-gradient(ellipse at 30% 40%, #10141f, #03050b);
 }
 
-[data-theme="light"] {
-  --glass-bg: rgba(245, 245, 250, 0.65);
-  --glass-bg-strong: rgba(235, 235, 245, 0.8);
-  --glass-border: rgba(0, 0, 0, 0.12);
-  --glass-border-light: rgba(0, 0, 0, 0.2);
-  --text-primary: #1c1c1e;
-  --text-secondary: rgba(28, 28, 30, 0.78);
-  --text-dim: rgba(28, 28, 30, 0.55);
-  --body-radial: radial-gradient(ellipse at 20% 30%, #f0f4fc, #e6edf5);
-}
+
 
 * {
   margin: 0;
@@ -481,28 +472,7 @@ body {
   }
 }
 
-/* Light theme adjustments */
-[data-theme="light"] .month-day-cell {
-  border-color: rgba(0, 0, 0, 0.05);
-}
 
-[data-theme="light"] .month-day-cell:hover {
-  background: rgba(0, 0, 0, 0.03);
-}
-
-[data-theme="light"] .month-day-header {
-  border-bottom-color: rgba(0, 0, 0, 0.08);
-}
-
-[data-theme="light"] .month-day-cell .schedule-card {
-  background: rgba(0, 0, 0, 0.06);
-}
-
-[data-theme="light"] .month-day-cell .task-list:empty::before {
-  color: rgba(0, 0, 0, 0.3);
-}
-
-/* Fix for too tall cells - limit height */
 .month-view .month-grid .month-day-cell {
   max-height: 105px;
 }
@@ -513,24 +483,6 @@ body {
   }
 }
 
-/* Light theme adjustments */
-[data-theme="light"] .month-day-cell {
-  border-color: rgba(0, 0, 0, 0.05);
-}
-
-[data-theme="light"] .month-day-cell:hover {
-  background: rgba(0, 0, 0, 0.03);
-}
-
-[data-theme="light"] .month-day-header {
-  border-bottom-color: rgba(0, 0, 0, 0.08);
-}
-
-[data-theme="light"] .month-day-cell .schedule-card {
-  background: rgba(0, 0, 0, 0.06);
-}
-/* MODAL WITH STATUS AND PRIORITY DROPDOWNS */
-/* Complete modal styling with colored status and priority selects */
 
 .modal {
   position: fixed;
@@ -633,9 +585,6 @@ body {
   background-position: right 1rem center;
 }
 
-[data-theme="light"] .modal-select {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%231c1c1e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
-}
 
 .modal-select:focus {
   outline: none;
@@ -800,37 +749,6 @@ body {
   background: linear-gradient(135deg, rgba(99, 230, 190, 0.5), rgba(64, 224, 208, 0.4));
 }
 
-/* Date input styling */
-input[type="date"].modal-input {
-  color-scheme: dark;
-}
-
-[data-theme="light"] input[type="date"].modal-input {
-  color-scheme: light;
-}
-
-/* Light theme adjustments */
-[data-theme="light"] .modal-select {
-  background-color: rgba(0, 0, 0, 0.05);
-  border-color: rgba(0, 0, 0, 0.15);
-  color: var(--text-primary);
-}
-
-[data-theme="light"] .modal-select option {
-  background: white;
-  color: #1c1c1e;
-}
-
-[data-theme="light"] .modal-select.status-select option[value="todo"] { color: #666; }
-[data-theme="light"] .modal-select.status-select option[value="doing"] { color: #3a7ca5; }
-[data-theme="light"] .modal-select.status-select option[value="done"] { color: #2e8b7a; }
-[data-theme="light"] .modal-select.status-select option[value="hold"] { color: #b8860b; }
-
-[data-theme="light"] .modal-select.priority-select option[value="low"] { color: #2e8b57; }
-[data-theme="light"] .modal-select.priority-select option[value="medium"] { color: #daa520; }
-[data-theme="light"] .modal-select.priority-select option[value="high"] { color: #cd5c5c; }
-
-/* Responsive */
 @media (max-width: 768px) {
   .modal-content {
     margin: 1rem;

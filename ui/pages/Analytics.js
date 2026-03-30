@@ -554,7 +554,7 @@ function animateNumbers() {
   });
 }
 
-function showToast(message) {
+ export function showToast(message) {
   const toast = document.getElementById('toast');
   if (!toast) return;
   

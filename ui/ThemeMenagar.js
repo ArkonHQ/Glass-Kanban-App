@@ -4,7 +4,7 @@ const DEFAULT_THEME = 'dark'
 let currentTheme = DEFAULT_THEME
 let toastTimeOut = null
 
-function showToast (message, duration = 1800) {
+export function showToast (message, duration = 1800) {
   const existingToast = document.querySelector ('#themeToast')
   if (existingToast) existingToast.remove ()
 

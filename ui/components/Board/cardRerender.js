@@ -22,9 +22,6 @@ export function renderTaskCardHtml(task) {
   const escapedPriorityLower = escapeHtml((task.priority || 'medium').toLowerCase());
 
   return ` <div class="card" data-id="${(task.id)}" data-status="${escapedStatus}" data-priority="${escapedPriorityLower}">
-  <div class="drag-handle" title="drag to reorder">
-    <i class="fa-solid fa-grip-lines"></i>
-  </div>
   <div class="options-btn" title="options">
     <i class="fa-solid fa-ellipsis-vertical"></i>
   </div>
