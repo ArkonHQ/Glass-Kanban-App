@@ -1,6 +1,3 @@
-
-
-
 import App from "../../app.js";
 import { renderBoard } from "../components/Board/render.js";
 
@@ -105,7 +102,7 @@ export function initFilterSort() {
         shouldFocusSearch = true; 
         renderBoard();
         searchTimeout = null;
-      }, 30);
+      }, 300);
     }
   });
 }

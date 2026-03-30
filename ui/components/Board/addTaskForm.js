@@ -1,5 +1,3 @@
-
-
 export function showAddTaskForm () {
   return `
   <div class="card form-card">

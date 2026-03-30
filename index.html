@@ -21,6 +21,8 @@
   <link rel="stylesheet" href="css/inputcard.css">
   <link rel="stylesheet" href="css/sideBar.css">
   <link rel="stylesheet" href="css/archive.css">
+  <link rel="stylesheet" href="css/Analytics.css">
+  <link rel="stylesheet" href="css/Schedule.css">
   
   <title>Glass Task Manager</title>
 </head>
@@ -39,47 +41,107 @@
   </div>
   <div class="sidebar-settings">
     <div class="setting-item" id="themeToggleSidebar"><i class="fas fa-moon"></i><span>Appearance</span></div>
-    <div class="setting-item"><i class="fas fa-user"></i><span>Profile</span></div>
+    <div class="sidebar-item"><i class="fas fa-user" data-page="profile"></i><span>Profile</span></div>
   </div>
   <div class="theme-toggle-item" id="themeToggleCompact"><span>Theme</span><div class="theme-switch"></div></div>
 </aside>
 
-  <main>
-
-
-  <!-- Columns Container -->
-  <div class="columns" id="board-container">
-
-  </div>
-<div id="taskDetailPanel" class="sidepanel-detail-panel">
-  <div class="sidepanel-panel-header">
-    <h3><i class="fas fa-memo"></i> Task Details</h3>
-    <div class="sidepanel-panel-close"><i class="fas fa-xmark"></i></div>
-  </div>
-  <div id="panelDynamicContent" class="sidepanel-panel-dynamic"></div>
-</div>
-<div id="overlay" class="sidepanel-overlay-blur"></div>
-         <!--EDIT PANEL-->
-<div id="editTaskPanel" class="editpanel-panel">
-  <div class="editpanel-panel-header">
-    <h3><i class="fas fa-pencil-alt"></i> Edit Task</h3>
-    <div class="editpanel-panel-close"><i class="fas fa-xmark"></i></div>
-  </div>
-  <div id="editDynamicContent" class="editpanel-panel-dynamic-content"></div>
-</div>
-<div id="overlay" class="editpanel-overlay-blur"></div>
-
+<main>
+  <!-- Board Container -->
+  <div class="columns" id="board-container"></div>
   
-  <div class="page-content" id="page-content"></div>
+  <!-- Archive Container -->
+  <div class="page-content" id="archive-container" style="display: none;"></div>
+  <main id="page-content" class="page-content"></main>
+  <!-- Analytics Container -->
+  <div id="analytics-container" style="display: none;">
+    <div class="container">
+      <div class="analytics-header">
+        <h2 style="font-weight: 700; font-size: 1.8rem; background: linear-gradient(135deg, var(--text-primary), var(--low-color)); -webkit-background-clip: text; background-clip: text; color: transparent;">
+          <i class="fas fa-chart-pie"></i> Analytics Hub
+        </h2>
+        <div class="segmented-control" id="modeToggle">
+          <button class="segment active" data-mode="basic">
+            <i class="fas fa-chart-simple"></i> Basic
+          </button>
+          <button class="segment" data-mode="advanced">
+            <i class="fas fa-crown"></i> Advanced Pro
+          </button>
+        </div>
+      </div>
+      <div id="analyticsGrid" class="analytics-grid"></div>
+    </div>
+  </div>
+
+  <!-- ========== DETAIL PANEL (Task Details) ========== -->
+  <div id="taskDetailPanel" class="sidepanel-detail-panel">
+    <div class="sidepanel-panel-header">
+      <h3><i class="fas fa-memo"></i> Task Details</h3>
+      <div class="sidepanel-panel-close">
+        <i class="fas fa-xmark"></i>
+      </div>
+    </div>
+    <div id="panelDynamicContent" class="sidepanel-panel-dynamic"></div>
+  </div>
+
+  <!-- ========== EDIT PANEL (Edit Task) ========== -->
+  <div id="editTaskPanel" class="editpanel-panel">
+    <div class="editpanel-panel-header">
+      <h3><i class="fas fa-pencil-alt"></i> Edit Task</h3>
+      <div class="editpanel-panel-close">
+        <i class="fas fa-xmark"></i>
+      </div>
+    </div>
+    <div id="editDynamicContent" class="editpanel-panel-dynamic-content"></div>
+  </div>
+
+  <!-- ========== OVERLAY (Shared for both panels) ========== -->
+<div id="schedule-container"></div>
+
 </main>
 
-  <!-- Modal -->
-  <div class="theMiddleOfTheScreen">
-    <div class="cardCenter"></div>
-    <button class="done-btn"></button>
+<!-- Toast Notification -->
+<div class="toast" id="toast"></div>
+
+<!-- Modal (Add Task Form) -->
+<div class="theMiddleOfTheScreen">
+  <div class="cardCenter"></div>
+</div>
+
+  
+<!-- Modal for Schedule Page -->
+<!-- Modal for Schedule Page -->
+<div id="eventModal" class="modal">
+  <div class="modal-content">
+    <h3><i class="fas fa-calendar-plus"></i> Event Details</h3>
+    <input type="text" id="eventTitle" class="modal-input" placeholder="Task title">
+    <div style="display: flex; gap: 1rem; margin-bottom: 1rem;">
+      <input type="date" id="eventDate" class="modal-input" style="flex: 2">
+      <select id="eventPriority" class="modal-select" style="flex: 1">
+        <option value="low">Low</option>
+        <option value="medium" selected>Medium</option>
+        <option value="high">High</option>
+      </select>
+    </div>
+    <!-- NEW: Status Selector -->
+    <div style="margin-bottom: 1rem;">
+      <select id="eventStatus" class="modal-select">
+        <option value="doing">Doing</option>
+        <option value="done">Done</option>
+        <option value="hold">Hold</option>
+      </select>
+    </div>
+    <div class="modal-buttons">
+      <button class="modal-btn" id="cancelModal">Cancel</button>
+      <button class="modal-btn primary" id="saveEvent">Save</button>
+    </div>
   </div>
+</div>
 
   <script type="module" src="main.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sortablejs@latest/Sortable.min.js"></script>
+
 </body>
 
 </html>

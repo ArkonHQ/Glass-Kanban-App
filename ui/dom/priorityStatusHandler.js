@@ -45,11 +45,5 @@ export function setupPriorityStatusHandler () {
     App.updateTask(taskId, {priority: newPriority})
     renderBoard()
     return
-  })
-
-
-
-
-  
+  }) 
 }
-

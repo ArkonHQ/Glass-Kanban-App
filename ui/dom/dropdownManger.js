@@ -1,5 +1,4 @@
 
-
 export function initDropdowns () {
   const buttonToDropdown = {
     '.options-btn': '.options-dropdown',

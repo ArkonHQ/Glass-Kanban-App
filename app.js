@@ -13,20 +13,40 @@ const App = {
   store: TasksStore,
   _view: 'board',
 
- addTask (taskData) {
-    const now = new Date ().toISOString () 
-    const newTask = TasksStore.add({
-      ...taskData,
-      id: Date.now(),
-      status: taskData.status || 'doing',
-      priority: taskData.priority || 'low',
-      description: taskData.description || '',
-      createdAt: now,
-      lastUpdated: now,
-    })
-    this.saveToStorage()
-    return newTask
+  _profile: {
+    name: 'Alex Morgan',
+    bio: 'Productivity enthusiast · Glass lover',
+    glassPercentage: 40
   },
+  get profile() {
+    return {...this._profile}
+  },
+
+  updateProfile (updates) {
+    this._profile = {...this._profile, ...updates}
+    document.documentElement.style.setProperty('--glass-blur', this._profile.glassPercentage + 'px')
+    this.saveToStorage()
+    return this._profile
+  },
+
+
+
+addTask(taskData) {
+  const now = new Date().toISOString();
+  const newTask = TasksStore.add({
+    ...taskData,
+    id: Date.now(),
+    status: taskData.status || 'doing',
+    priority: taskData.priority || 'low',
+    description: taskData.description || '',
+    dueDate: taskData.dueDate || null,  // Keep as YYYY-MM-DD, don't convert
+    createdAt: now,
+    lastUpdated: now,
+    type: taskData.type || 'task',
+  });
+  this.saveToStorage();
+  return newTask;
+},
 
   getCurrentView () {
     return this._view
@@ -41,11 +61,13 @@ const App = {
     return result
   },
 
-  deleteTask (id) {
-    const result = this.tasks.deleteTask(id)
-    this.saveToStorage()
-    return result
-  },
+ // Keep this one (around line 48)
+deleteTask (id) {
+  const result = this.tasks.deleteTask(id)
+  this.saveToStorage()
+  return result
+},
+
 
   moveTask(taskId, targetIndex, targetStatus){
     const result = this.tasks.moveTask(taskId, targetIndex, targetStatus)
@@ -110,6 +132,10 @@ setFilter (filterString) {
 
   if (savedState.tasks) {
     this.tasks.replaceAll(savedState.tasks);
+  } 
+  if (savedState.profile) {
+    this._profile = savedState.profile
+    document.documentElement.style.setProperty('--glass-blur', this.glassPercentage + 'px')
   }
 
   return true;
@@ -188,23 +214,27 @@ deleteSelectedArchive() {
   this.saveToStorage()
 },
 
-deleteTask(id) {
-  this._archiveSelected.delete(id)   
-  return this.tasks.deleteTask(id)
-},
-
   // ================= //
     // Derived DATA //
   // ================= //
 
-  get columns (){
-    return this.tasks.columns
-  },
+get filteredTasks() {
+  const filtered = this.filters.apply(this.rawTasks.filter(t => t.status !== 'scheduled'));
+  return this.sorts.apply(filtered);
+},
 
-  get filteredTasks() {
-    const filtered = this.filters.apply(this.rawTasks);
-    return this.sorts.apply(filtered);
-  },
+get columns() {
+  
+  const filtered = this.rawTasks.filter(t => t.status !== 'scheduled');
+  const statusFiltered = this.filters.apply(filtered);
+  const sorted = this.sorts.apply(statusFiltered);
+  
+  return {
+    doing: sorted.filter(t => t.status === 'doing'),
+    done: sorted.filter(t => t.status === 'done'),
+    hold: sorted.filter(t => t.status === 'hold')
+  };
+},
   
   get rawTasks() {
     return this.tasks.raw
@@ -220,7 +250,8 @@ deleteTask(id) {
         draggedItem: this.dragDrop.draggedItem,
         dropTarget: this.dragDrop.dropTarget 
       },
-      view: this._view
+      view: this._view,
+      profile: this._profile,
     };
   },
 

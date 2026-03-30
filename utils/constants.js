@@ -1,5 +1,4 @@
 
-
 export const COLORS = {
   priority: {
     low: 'rgb(99, 230, 190)',
@@ -22,7 +21,8 @@ export const STATUS_MAP = {
   done: 'done',
   doing: 'doing',
   hold: 'hold',
-  inprogress: 'doing'
+  inprogress: 'doing',
+  scheduled : 'scheduled'
 }
 
 export const COLUMNS_CONFIG = [

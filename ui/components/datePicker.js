@@ -1,8 +1,4 @@
 
-
-
-
-
 export function initDatePicker(container) {
 
   const dateInput = container.querySelector('.date');
