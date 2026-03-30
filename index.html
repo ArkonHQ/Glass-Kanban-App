@@ -23,6 +23,8 @@
   <link rel="stylesheet" href="css/archive.css">
   <link rel="stylesheet" href="css/Analytics.css">
   <link rel="stylesheet" href="css/Schedule.css">
+  <link rel="stylesheet" href="css/LightTheme.css">
+
   
   <title>Glass Task Manager</title>
 </head>
@@ -38,21 +40,26 @@
     <div class="sidebar-item" data-page="analytics"><i class="fas fa-chart-line"></i><span>Analytics</span></div>
     <div class="sidebar-item" data-page="schedule"><i class="fas fa-calendar-alt"></i><span>Schedule</span></div>
     <div class="sidebar-item" data-page="archive"><i class="fas fa-archive"></i><span>Archive</span></div>
+    <div class="sidebar-item" data-page="profile"><i class="fas fa-user"></i><span>Profile</span></div>
   </div>
   <div class="sidebar-settings">
     <div class="setting-item" id="themeToggleSidebar"><i class="fas fa-moon"></i><span>Appearance</span></div>
-    <div class="sidebar-item"><i class="fas fa-user" data-page="profile"></i><span>Profile</span></div>
   </div>
   <div class="theme-toggle-item" id="themeToggleCompact"><span>Theme</span><div class="theme-switch"></div></div>
 </aside>
 
 <main>
+
   <!-- Board Container -->
   <div class="columns" id="board-container"></div>
-  
+
+   <div id="profileView" class="profile-view">
+      <div class="profile-grid" id="profileGrid"></div>
+    </div>
+  </div>
   <!-- Archive Container -->
   <div class="page-content" id="archive-container" style="display: none;"></div>
-  <main id="page-content" class="page-content"></main>
+  <div id="page-content" class="page-content"></div>
   <!-- Analytics Container -->
   <div id="analytics-container" style="display: none;">
     <div class="container">
@@ -72,7 +79,7 @@
       <div id="analyticsGrid" class="analytics-grid"></div>
     </div>
   </div>
-
+  <div id="overlay" class="overlay"></div>
   <!-- ========== DETAIL PANEL (Task Details) ========== -->
   <div id="taskDetailPanel" class="sidepanel-detail-panel">
     <div class="sidepanel-panel-header">
@@ -83,7 +90,7 @@
     </div>
     <div id="panelDynamicContent" class="sidepanel-panel-dynamic"></div>
   </div>
-
+ 
   <!-- ========== EDIT PANEL (Edit Task) ========== -->
   <div id="editTaskPanel" class="editpanel-panel">
     <div class="editpanel-panel-header">
@@ -98,7 +105,7 @@
   <!-- ========== OVERLAY (Shared for both panels) ========== -->
 <div id="schedule-container"></div>
 
-</main>
+</div>
 
 <!-- Toast Notification -->
 <div class="toast" id="toast"></div>
@@ -137,6 +144,7 @@
     </div>
   </div>
 </div>
+
 
   <script type="module" src="main.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>

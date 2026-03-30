@@ -11,32 +11,25 @@ import { setupPriorityStatusHandler } from "./ui/dom/priorityStatusHandler.js";
 import App from "./app.js";
 import { initSidebar } from "./ui/bar/SideBar.js";
 import { initNavigation } from "./ui/navigation/navigation.js";
-import { initThemeMenagar, themeToggle, getCurrentTheme } from "./ui/ThemeMenagar.js"; // fixed spelling
+import { initThemeMenagar, getCurrentTheme, themeToggle } from "./ui/ThemeMenagar.js"
 
 document.addEventListener('DOMContentLoaded', () => {
-  // 1. Load saved state
+ 
+ 
   App.loadFromStorage();
-
-  // 2. Initialize theme manager (fixed spelling)
+  renderBoard ()
+  setupPriorityStatusHandler()
   initThemeMenagar();
-
-  // 3. Initialize global UI components
   initSidebar();
   initDropdowns();
   initKeyboardShortcuts();
-
-  // 4. Initialize global event handlers (delete, status, priority, etc.)
   setupEventDelegation();
-  setupPriorityStatusHandler();
-
-  // 5. Initialize modal (shared across pages)
   const modal = document.querySelector('.theMiddleOfTheScreen');
   if (modal) {
     modal.innerHTML = formHtml();
     initDatePicker(modal);
     setupModalHandler();
 
-    // Auto-resize textarea
     const tx = document.querySelector('.input-glass');
     if (tx) {
       tx.addEventListener('input', function () {
@@ -45,45 +38,36 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
   }
+  initFilterSort()
+  attachGlobalListeners()
+  initNavigation()
 
-  // 6. Initialize filter/sort (global, not modal-specific)
-  initFilterSort();
-
-  // 7. Attach global listeners using event delegation (safer for dynamic views)
-  attachGlobalListeners();
-
-  // 8. Initialize navigation LAST – this will render the correct view
-  initNavigation();
-  const themeToggleSidebar = document.getElementById('themeToggleSidebar');
+const themeToggleSidebar = document.getElementById('themeToggleSidebar');
 const themeToggleCompact = document.getElementById('themeToggleCompact');
-if (themeToggleSidebar) themeToggleSidebar.addEventListener('click', () => toggleTheme());
-if (themeToggleCompact) themeToggleCompact.addEventListener('click', () => toggleTheme());
+
+if (themeToggleSidebar) {
+  themeToggleSidebar.addEventListener('click', () => themeToggle());
+}
+if (themeToggleCompact) {
+  themeToggleCompact.addEventListener('click', () => themeToggle());
+}
 });
 
-/**
- * Attach global listeners that work across all pages using event delegation.
- * These listeners check the current view before acting to avoid interfering with other pages.
- */
 function attachGlobalListeners() {
-  // Search input – only apply to board view (schedule has its own search)
   document.addEventListener('input', (e) => {
     const searchInput = e.target.closest('.search-box input');
     if (!searchInput) return;
-
-    // Determine current view (you may need to expose currentView from navigation)
-    // For now, check if board container is visible or use App.state.view if you store it
     const boardContainer = document.querySelector('#board-container');
     const isBoardVisible = boardContainer && boardContainer.style.display !== 'none';
     
     if (isBoardVisible) {
       const query = searchInput.value || '';
       App.setFilter('search:' + query);
-      renderBoard(); // re-render board with filter
+      renderBoard()
     }
-    // Schedule page handles its own search via its manager
   });
 
-  // Add task button – only works on board view
+
   document.addEventListener('click', (e) => {
     const addBtn = e.target.closest('.plus-button');
     if (!addBtn) return;

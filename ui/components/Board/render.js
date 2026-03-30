@@ -4,7 +4,7 @@ import { escapeHtml } from '../../../utils/helper.js';
 import { renderTaskCardHtml } from './cardRerender.js';
 import { initFilterSort } from "../../dom/filterSortHandler.js";
 import { syncFilterSortUI } from "../../dom/filterSortHandler.js";
-import { render } from "../../render.js";
+
 
 function renderColumn(config, tasks) {
   const cardsHtml = tasks.map(renderTaskCardHtml).join('');
@@ -120,10 +120,11 @@ export function renderHeader() {
 }
 
 export function renderBoard() {
+
   const container = document.querySelector('#board-container');
   if (!container) return;
 
-  const allTasks = (App.filteredTasks|| App.rawTasks). filter(t => t.status !== 'scheduled')
+  const allTasks = (App.filteredTasks || App.rawTasks).filter(t => t.status !== 'scheduled');
 
   const grouped = {};
   for (const task of allTasks) {
@@ -141,20 +142,3 @@ export function renderBoard() {
   syncFilterSortUI ()
 }
 
-function toggelTheme () {
-  const theme = document.documentElement.getAttribute('data-theme') || 'dark'
-  const newTheme  = theme === 'dark' ? 'ligh' : 'dark'
-  document.documentElement.setAttribute('data-them', newTheme)
-  localStorage.setItem ('glass-theme', newTheme)
-  showToast (theme === 'dark' ? '☀️ Light mode' : '🌙 Dark mode')
-}
-
-function showToast (msg, duration = 1800) {
-  let toast = document.querySelector('#toastMsg')
-  if (!toast) {
-    toast = document.querySelector('div')
-    toast.id = 'toastMsg'
-    toast.className = 'mac-toast'
-    document.body.appendChild (toast)
-  }
-}

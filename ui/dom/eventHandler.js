@@ -6,6 +6,7 @@ import { openEditPanel } from '../edit/EditPanel.js';
 import App from '../../app.js';
 import { setFormValues, showModal } from '../components/Board/modalUI.js';
 import { archiveRender } from '../pages/ArchivePage.js';
+import { render } from '../render.js';
 
 const actions = {
   'add-task': (status) => {
@@ -17,13 +18,14 @@ const actions = {
     renderBoard ()
   },
   status: (id, newStatus) => {
-    TaskFeatures.updateTask(id, { status :newStatus})
+    TaskFeatures.updateTask(id, {status :newStatus})
   },
   priority: (id, newPriority) => {
     TaskFeatures.updateTask(id, {priority: newPriority})
   },
   'edit': (taskId) => {
     openEditPanel(taskId)
+    renderBoard ()
   },
   'duplicate': (taskId) => {
     App.duplicate(taskId)

@@ -4,7 +4,7 @@ const DEFAULT_THEME = 'dark'
 let currentTheme = DEFAULT_THEME
 let toastTimeOut = null
 
-function showToast (msg, duratoin = 1800) {
+function showToast (message, duration = 1800) {
   const existingToast = document.querySelector ('#themeToast')
   if (existingToast) existingToast.remove ()
 
@@ -18,13 +18,13 @@ function showToast (msg, duratoin = 1800) {
     setTimeout (() => {
       toast.classList.remove ('show')
       setTimeout (() => toast.remove(), 300)
-    },duratoin)
+    },duration)
 }
 
 function applyTheme (theme) {
   document.documentElement.setAttribute ('data-theme', theme)
 
-  window.dispatchEvent(new CustomeEvent('themeChanged'), {detail: {theme}})
+  window.dispatchEvent(new CustomEvent('themeChanged' ,{detail: {theme}}))
 }
 
 function saveTheme (theme) {
@@ -37,26 +37,29 @@ function saveTheme (theme) {
 
 function loadTheme () {
   try {
-    const saved = localStorage.getItem (STORAGE_KEY)
-    if (saved && (saved === 'dark' || saved === 'light' )) {
-      currentTheme = saved 
-    }else {
+    const saved = localStorage.getItem(STORAGE_KEY)
+    if (saved === 'dark' || saved === 'light') {
+      currentTheme = saved
+    } else {
       currentTheme = DEFAULT_THEME
     }
-  }catch (error) {
-    console.warn ('Failed to load theme:', error)
-    return currentTheme
+  } catch (error) {
+    console.warn('Failed to load theme:', error)
   }
+  return currentTheme
 }
 
 export function themeToggle () {
-  const newTheme = currentTheme ='dark' ? 'light' : 'dark'
+  const newTheme = currentTheme === 'dark' ? 'light' : 'dark'
   currentTheme = newTheme
 
-  applyTheme (currentTheme)
-  saveTheme (currentTheme)
-  
-  const message = currentTheme === 'dark' ? '🌙 Dark mode activated' : '☀️ Light mode activated';
+  applyTheme(currentTheme)
+  saveTheme(currentTheme)
+
+  const message = currentTheme === 'dark'
+    ? '🌙 Dark mode activated'
+    : '☀️ Light mode activated'
+
   showToast(message)
   return currentTheme
 }
@@ -89,26 +92,29 @@ export function initThemeMenagar () {
 }
 
 export function createThemeSwitcher (containerId) {
-  const container = document.querySelector (containerId)
+  const container = document.querySelector(containerId)
   if (!container) return
 
-  const current = getCurrentTheme ()
-  container.innerHTML = 
-   container.innerHTML = `
+  const current = getCurrentTheme()
+
+  container.innerHTML = `
     <button class="theme-switcher-btn" id="themeSwitcherBtn">
       <i class="fas ${current === 'dark' ? 'fa-moon' : 'fa-sun'}"></i>
       <span>${current === 'dark' ? 'Dark' : 'Light'}</span>
     </button>
-  `;
+  `
 
-  const btn = document.querySelector('#themeSwitchBtn')
+  const btn = document.querySelector('#themeSwitcherBtn')
+
   if (btn) {
-    btn.addEventListener ('click', () => {
-      toggleTheme ()
-      
-      const newTheme = getCurrentTheme ()
-      btn.innerHTML= ` <i class="fas ${newTheme === 'dark' ? 'fa-moon' : 'fa-sun'}"></i>
-        <span>${newTheme === 'dar k' ? 'Dark' : 'Light'}</span>` 
+    btn.addEventListener('click', () => {
+      themeToggle()
+
+      const newTheme = getCurrentTheme()
+      btn.innerHTML = `
+        <i class="fas ${newTheme === 'dark' ? 'fa-moon' : 'fa-sun'}"></i>
+        <span>${newTheme === 'dark' ? 'Dark' : 'Light'}</span>
+      `
     })
   }
 }

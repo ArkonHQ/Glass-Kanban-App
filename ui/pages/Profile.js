@@ -43,7 +43,6 @@ const greeting = getGreeting ()
 const firstName = profile.name.splt(' ')[0]
 
  return `
- <div class="profile-view">
       <div class="profile-grid">
         <!-- Avatar & Clock Card -->
         <div class="glass-card">
@@ -107,6 +106,5 @@ const firstName = profile.name.splt(' ')[0]
           <textarea id="profileBioInput" class="edit-field" rows="2" placeholder="Short bio">${escapeHtml(profile.bio)}</textarea>
           <button id="saveProfileBtn" class="save-btn"><i class="fas fa-save"></i> Save changes</button>
         </div>
-      </div>
-    </div>`
+      </div>`
 }

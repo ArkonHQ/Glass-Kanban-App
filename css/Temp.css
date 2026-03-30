@@ -761,6 +761,20 @@ body::after {
     bottom: calc(100% + 8px);
   }
 }
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  
+  z-index: 1000; 
+  pointer-events: none;
+}
+
+.overlay.active {
+  pointer-events: all
+}
 
 /* ========== DETAIL PANEL ========== */
 .sidepanel-overlay-blur,
@@ -1083,10 +1097,4 @@ main {
 .theme-toast.show {
   opacity: 1;
   transform: translateX(-50%) translateY(0);
-}
-
-[data-theme="light"] .theme-toast {
-  background: rgba(245, 245, 250, 0.95);
-  color: #1c1c1e;
-  border-color: rgba(0, 0, 0, 0.15);
 }

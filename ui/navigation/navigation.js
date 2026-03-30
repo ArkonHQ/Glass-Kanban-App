@@ -23,7 +23,7 @@ export function initNavigation() {
   const archiveContainer = document.querySelector('#archive-container');
   const analyticsContainer = document.querySelector('#analytics-container');
   const scheduleContainer = document.querySelector('#schedule-container');
-  const profileContainer = document.querySelector('#page-content');
+  const profileContainer = document.querySelector('.profile-view');
 
   if (!boardContainer && !archiveContainer && !analyticsContainer && !scheduleContainer) {
     console.warn('Containers not found for navigation');
@@ -35,7 +35,7 @@ export function initNavigation() {
   const archiveDisplay = 'block';
   const analyticsDisplay = 'block';
   const scheduleDisplay = 'block';
-  const profileDisply = 'block'
+  const profileDisplay = 'block'
   /**
    * Switches the visible view and updates the active sidebar item.
    * @param {string} view - 'board', 'archive', 'analytics', or 'schedule'
@@ -90,17 +90,16 @@ export function initNavigation() {
       }
     } else if (view === 'profile') {
   if (profileContainer) {
-    profileContainer.style.display = 'block';
-    // Import and call renderProfile
-    import('../views/profileView.js').then(({ renderProfile }) => {
-      profileContainer.innerHTML = renderProfile(App);
-      // Re-attach profile-specific events (slider, save, etc.)
-      import('../ui/profileManager.js').then(({ initProfileManager }) => {
+    profileContainer.style.display = profileDisplay
+    if (typeof renderProfile === 'function'){
+        renderProfile(App);
         initProfileManager();
-      });
-    });
-  }
-}
+        console.log ()
+    }
+      }
+    }
+  
+
 
     // Save the current view state (unless it's initial load and we're restoring)
     if (!skipSave) {

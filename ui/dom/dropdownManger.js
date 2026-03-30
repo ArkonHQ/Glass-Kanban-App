@@ -43,6 +43,7 @@ export function initDropdowns () {
 
       if (dropdown) {
         closeAllDropdowns();
+        
         dropdown.classList.toggle('show');
         dropdown.classList.toggle('active');
         dropdown.classList.toggle('open');

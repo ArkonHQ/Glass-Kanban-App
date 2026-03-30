@@ -244,10 +244,11 @@ function attachEvents() {
     });
   }
 
-  const overlay = document.getElementById('overlay');
-  if (overlay) {
-    overlay.addEventListener('click', closeEditPanel);
-  }
+const overlay = document.querySelector('#overlay');
+
+overlay?.addEventListener('click', () => {
+  closeEditPanel ()
+});
 
   const closeBtn = editPanel.querySelector('.editpanel-panel-close');
   if (closeBtn) {

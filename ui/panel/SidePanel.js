@@ -175,5 +175,4 @@ function initStaticEvents() {
   }
 }
 
-// Call once when module loads
 initStaticEvents();
