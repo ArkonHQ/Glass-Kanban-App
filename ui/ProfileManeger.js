@@ -1,7 +1,6 @@
 import App from "../app.js";
 import { renderProfile } from "./pages/Profile.js";
-
-
+import { themeToggle } from "./ThemeMenagar.js"; 
 let clockInterval = null;
 
 export function initProfileManager() {
@@ -22,8 +21,12 @@ function updateClock() {
 }
 
 function attachProfileEvents() {
-  const container = document.querySelector('#page-content');
-  if (!container) return;
+  // ✅ FIX: Use #profileView instead of #page-content
+  const container = document.querySelector('#profileView');
+  if (!container) {
+    console.warn('Profile container not found');
+    return;
+  }
 
   const slider = document.querySelector('#glassSlider');
   const glassValue = document.querySelector('#glassValue');
@@ -49,14 +52,13 @@ function attachProfileEvents() {
     });
   }
 
-  const switchTheme = document.querySelector('#themeSwitchInProfile');
-  if (switchTheme) {
-    switchTheme.addEventListener('click', themeToggle);
-  }
+  const themeBtn = document.querySelector('#themeSwitchInProfile')
+  if (!themeBtn) return
+  themeBtn?.addEventListener('click', themeToggle)
 }
 
 export function refreshProfile() {
-  const container = document.querySelector('#page-content');
+  const container = document.querySelector('#profileView');
   if (container) {
     container.innerHTML = renderProfile(App);
     attachProfileEvents();
@@ -76,3 +78,4 @@ function showToast(msg) {
   toast.classList.add('show');
   setTimeout(() => toast.classList.remove('show'), 2000);
 }
+

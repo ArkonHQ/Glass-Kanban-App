@@ -23,9 +23,10 @@ export function initNavigation() {
   const archiveContainer = document.querySelector('#archive-container');
   const analyticsContainer = document.querySelector('#analytics-container');
   const scheduleContainer = document.querySelector('#schedule-container');
-  const profileContainer = document.querySelector('.profile-view');
+  const profileContainer = document.querySelector('#profileView');
+  const pageContent = document.querySelector('#page-content');
 
-  if (!boardContainer && !archiveContainer && !analyticsContainer && !scheduleContainer) {
+  if (!boardContainer && !archiveContainer && !analyticsContainer && !scheduleContainer && !profileContainer) {
     console.warn('Containers not found for navigation');
     return;
   }
@@ -89,15 +90,22 @@ export function initNavigation() {
         }
       }
     } else if (view === 'profile') {
+  console.log('✅ Profile case entered');
+  
+  // Hide all other containers
+  if (pageContent) pageContent.style.display = 'none';
+  if (boardContainer) boardContainer.style.display = 'none';
+  if (archiveContainer) archiveContainer.style.display = 'none';
+  if (analyticsContainer) analyticsContainer.style.display = 'none';
+  if (scheduleContainer) scheduleContainer.style.display = 'none';
+  
+  // Show profile container
   if (profileContainer) {
-    profileContainer.style.display = profileDisplay
-    if (typeof renderProfile === 'function'){
-        renderProfile(App);
-        initProfileManager();
-        console.log ()
-    }
-      }
-    }
+    profileContainer.style.display = 'block';
+    profileContainer.innerHTML = renderProfile(App);
+    initProfileManager(); // This will attach events
+  }
+}
   
 
 
@@ -112,7 +120,7 @@ export function initNavigation() {
     item.addEventListener('click', (e) => {
       e.preventDefault();
       const view = item.dataset.page;
-      if (view && (view === 'board' || view === 'archive' || view === 'analytics' || view === 'schedule')) {
+      if (view && (view === 'board' || view === 'archive' || view === 'analytics' || view === 'schedule'|| view === 'profile')) {
         switchView(view, item);
       }
     });
