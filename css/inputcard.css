@@ -32,7 +32,7 @@
 }
 
 .card.form-card:hover {
-  transform: translateY(-6px) scale(1.01);
+  transform: translateY(-10px);
   background: var(--glass-bg-strong);
   border-color: var(--glass-border-light);
   box-shadow: 0 40px 70px -20px rgba(0, 0, 0, 0.6),

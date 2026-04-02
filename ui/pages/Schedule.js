@@ -191,11 +191,7 @@ function initDragAndDrop() {
   }
 }
 
-const style = document.createElement('style') 
-style.textContent = `
 
-` 
-document.head.appendChild(style) 
 function openTaskModal(date, taskId = null) {
   const modal = document.getElementById('eventModal') 
   const titleInput = document.getElementById('eventTitle') 
