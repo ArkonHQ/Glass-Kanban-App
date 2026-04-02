@@ -1,4 +1,3 @@
-/* ========== GLOBAL RESET & VARIABLES ========== */
 * {
   margin: 0;
   padding: 0;
@@ -13,19 +12,16 @@
   --glass-border-light: rgba(255, 255, 255, 0.35);
   --card-radius: 28px;
   --panel-radius: 32px;
-  
   --low-color: #63e6be;
   --medium-color: #ffd966;
   --high-color: #ff8a8a;
   --status-done: #40e0d0;
   --status-doing: #a0d8ff;
   --status-hold: #ffd700;
-  
   --text-primary: #ffffff;
   --text-secondary: rgba(255, 255, 255, 0.78);
   --text-dim: rgba(255, 255, 255, 0.55);
   --body-radial: radial-gradient(ellipse at 30% 40%, #10141f, #03050b);
-  
   --transition-smooth: cubic-bezier(0.2, 0.9, 0.4, 1.1);
   --shadow-lg: 0 25px 50px -12px rgba(0, 0, 0, 0.3);
 }
@@ -42,7 +38,6 @@ body {
   padding: 1.5rem;
 }
 
-/* animated orbs */
 body::before,
 body::after {
   content: '';

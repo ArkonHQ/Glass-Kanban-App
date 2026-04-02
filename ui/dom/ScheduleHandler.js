@@ -1,4 +1,3 @@
-// ScheduleController.js
 import { renderSchedule } from "./pages/Schedule.js";
 import { addWeeks, subWeeks, addMonths, subMonths } from 'https://cdn.skypack.dev/date-fns';
 

@@ -45,7 +45,6 @@
   100% { transform: translate(-2%, -3%) scale(1.05); }
 }
 
-/* Mobile Sidebar */
 @media (max-width: 768px) {
 
 }
@@ -62,7 +61,6 @@ main {
 }
 
 
-/* Responsive Main Content */
 @media (max-width: 768px) {
   main {
     margin-left: 0;

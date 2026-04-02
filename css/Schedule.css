@@ -26,13 +26,9 @@
   --body-radial: radial-gradient(ellipse at 30% 40%, #10141f, #03050b);
 }
 
-
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+/* ======================================== */
+/* BASE STYLES */
+/* ======================================== */
 
 body {
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
@@ -47,7 +43,10 @@ body {
   margin: 0 auto;
 }
 
-/* Schedule View */
+/* ======================================== */
+/* SCHEDULE VIEW */
+/* ======================================== */
+
 .schedule-view {
   animation: fadeInUp 0.5s ease-out;
 }
@@ -66,25 +65,9 @@ body {
   gap: 1rem;
 }
 
-/* Highlight drop target during drag */
-.day-col.drag-over {
-  background: rgba(99, 230, 190, 0.25);
-  border: 2px dashed var(--low-color);
-  transition: all 0.2s ease;
-  transform: scale(1.01);
-}
-
-.month-day-cell.drag-over {
-  background: rgba(99, 230, 190, 0.25);
-  border: 2px dashed var(--low-color);
-}
-
-.ghost {
-  opacity: 0.5;
-  background: rgba(99, 230, 190, 0.3);
-  border: 2px solid var(--low-color);
-  transform: rotate(2deg);
-}
+/* ======================================== */
+/* VIEW TOGGLE & NAVIGATION */
+/* ======================================== */
 
 .view-toggle {
   background: rgba(255,255,255,0.08);
@@ -141,7 +124,10 @@ body {
   text-align: center;
 }
 
-/* Week View */
+/* ======================================== */
+/* WEEK VIEW */
+/* ======================================== */
+
 .week-view {
   display: flex;
   gap: 1rem;
@@ -195,7 +181,10 @@ body {
   gap: 0.8rem;
 }
 
-/* Task Cards */
+/* ======================================== */
+/* TASK CARDS */
+/* ======================================== */
+
 .schedule-card {
   background: rgba(0,0,0,0.25);
   border-radius: 28px;
@@ -268,8 +257,9 @@ body {
   transform: translateY(-2px);
 }
 
-/* MONTH GRID - COMPACT & FIXED SIZE */
-/* Makes the month calendar columns smaller and properly sized */
+/* ======================================== */
+/* MONTH VIEW */
+/* ======================================== */
 
 .month-view {
   background: var(--glass-bg);
@@ -300,7 +290,7 @@ body {
 }
 
 .month-day-cell {
-  min-height: 90px;
+  min-height: 105px;
   height: auto;
   padding: 0.4rem;
   border: 1px solid rgba(255, 255, 255, 0.05);
@@ -308,7 +298,7 @@ body {
   background: transparent;
   display: flex;
   flex-direction: column;
-  overflow: hidden;
+  overflow: visible;
 }
 
 .month-day-cell:hover {
@@ -324,7 +314,7 @@ body {
   padding-right: 0.2rem;
 }
 
-/* Task list inside month cell - compact */
+/* Task list inside month cell */
 .month-day-cell .task-list {
   display: flex;
   flex-direction: column;
@@ -365,56 +355,33 @@ body {
   background: rgba(255, 255, 255, 0.15);
 }
 
-/* Add month button - small */
+/* Add month button */
 .add-month-btn {
   font-size: 0.6rem;
-  margin-top: 0.2rem;
+  margin-top: auto;
   cursor: pointer;
   opacity: 0.5;
   text-align: center;
   transition: 0.2s;
   color: var(--text-secondary);
-  padding: 0.1rem;
+  padding: 0.2rem;
+  display: block;
+  pointer-events: auto;
 }
 
 .add-month-btn:hover {
   opacity: 1;
   transform: scale(1.02);
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
 }
 
 .add-month-btn i {
   font-size: 0.55rem;
+  pointer-events: none;
 }
 
-/* Priority color coding for month events */
-.month-day-cell .schedule-card[data-priority="high"],
-.schedule-card.priority-high {
-  border-left-color: var(--high-color);
-}
-
-.month-day-cell .schedule-card[data-priority="medium"],
-.schedule-card.priority-medium {
-  border-left-color: var(--medium-color);
-}
-
-.month-day-cell .schedule-card[data-priority="low"],
-.schedule-card.priority-low {
-  border-left-color: var(--low-color);
-}
-
-/* Status colors */
-.schedule-card.status-done {
-  opacity: 0.6;
-  text-decoration: line-through;
-}
-
-/* Drag over effect for month cells */
-.month-day-cell.drag-over {
-  background: rgba(99, 230, 190, 0.25);
-  border: 2px dashed var(--low-color);
-}
-
-/* Scroll inside month cells - tiny scrollbar */
+/* Scroll inside month cells */
 .month-day-cell .task-list::-webkit-scrollbar {
   width: 3px;
   height: 3px;
@@ -431,6 +398,10 @@ body {
 }
 
 /* Empty state */
+.month-day-cell .task-list:empty {
+  min-height: 30px;
+}
+
 .month-day-cell .task-list:empty::before {
   content: "—";
   font-size: 0.6rem;
@@ -439,50 +410,73 @@ body {
   display: block;
 }
 
-/* Responsive month grid - makes it scroll horizontally on small screens */
-@media (max-width: 768px) {
-  .month-view {
-    overflow-x: auto;
-  }
-  
-  .month-grid {
-    min-width: 700px;
-  }
-  
-  .month-day-cell {
-    min-height: 80px;
-    padding: 0.3rem;
-  }
-  
-  .month-day-header {
-    padding: 0.5rem 0.3rem;
-    font-size: 0.75rem;
-  }
-  
-  .month-day-number {
-    font-size: 0.7rem;
-  }
-  
-  .month-day-cell .schedule-card .card-title {
-    font-size: 0.6rem;
-  }
-  
-  .add-month-btn {
-    font-size: 0.55rem;
-  }
+/* ======================================== */
+/* PRIORITY & STATUS COLORS */
+/* ======================================== */
+
+.schedule-card[data-priority="high"],
+.schedule-card.priority-high {
+  border-left-color: var(--high-color);
 }
 
-
-.month-view .month-grid .month-day-cell {
-  max-height: 105px;
+.schedule-card[data-priority="medium"],
+.schedule-card.priority-medium {
+  border-left-color: var(--medium-color);
 }
 
-@media (max-width: 768px) {
-  .month-view .month-grid .month-day-cell {
-    max-height: 90px;
-  }
+.schedule-card[data-priority="low"],
+.schedule-card.priority-low {
+  border-left-color: var(--low-color);
 }
 
+.schedule-card.status-done {
+  opacity: 0.6;
+  text-decoration: line-through;
+}
+
+/* ======================================== */
+/* DRAG & DROP */
+/* ======================================== */
+
+.day-col.drag-over,
+.month-day-cell.drag-over {
+  background: rgba(99, 230, 190, 0.25);
+  border: 2px dashed var(--low-color);
+}
+
+.sortable-ghost {
+  opacity: 0.5;
+  background: rgba(99, 230, 190, 0.3);
+  border: 2px solid var(--low-color);
+  transform: rotate(2deg);
+}
+
+.sortable-drag {
+  opacity: 0.8;
+  cursor: grabbing !important;
+}
+
+.drag-target-active {
+  background: rgba(99, 230, 190, 0.15) !important;
+  transition: background 0.15s ease;
+  position: relative;
+}
+
+.drag-target-active::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border: 2px solid rgba(99, 230, 190, 0.5);
+  border-radius: 8px;
+  pointer-events: none;
+}
+
+/* ======================================== */
+/* MODAL */
+/* ======================================== */
 
 .modal {
   position: fixed;
@@ -553,7 +547,7 @@ body {
   color: var(--text-dim);
 }
 
-/* Dropdown groups container */
+/* Dropdown groups */
 .modal-dropdown-group {
   margin-bottom: 1rem;
   display: flex;
@@ -568,7 +562,7 @@ body {
   margin-left: 0.5rem;
 }
 
-/* Status Dropdown */
+/* Select dropdowns */
 .modal-select {
   width: 100%;
   background: rgba(255, 255, 255, 0.1);
@@ -585,50 +579,19 @@ body {
   background-position: right 1rem center;
 }
 
-
 .modal-select:focus {
   outline: none;
   border-color: var(--low-color);
   background-color: rgba(255, 255, 255, 0.15);
 }
 
-/* Status option colors */
 .modal-select option {
   background: var(--glass-bg-strong);
   color: var(--text-primary);
   padding: 0.5rem;
 }
 
-/* Priority Dropdown - same styling as status */
-.modal-select.priority-select option {
-  background: var(--glass-bg-strong);
-}
-
-/* Colored dropdown items using data attributes - these will be styled via JS or CSS variables */
-.modal-select.status-select {
-  border-left: 4px solid transparent;
-}
-
-.modal-select.status-select option[value="todo"] { color: var(--text-secondary); }
-.modal-select.status-select option[value="doing"] { color: var(--status-doing); }
-.modal-select.status-select option[value="done"] { color: var(--status-done); }
-.modal-select.status-select option[value="hold"] { color: var(--status-hold); }
-
-.modal-select.priority-select option[value="low"] { color: var(--low-color); }
-.modal-select.priority-select option[value="medium"] { color: var(--medium-color); }
-.modal-select.priority-select option[value="high"] { color: var(--high-color); }
-
-/* Visual feedback for selected values */
-.modal-select.status-select[data-selected="todo"] { border-left-color: var(--text-dim); }
-.modal-select.status-select[data-selected="doing"] { border-left-color: var(--status-doing); }
-.modal-select.status-select[data-selected="done"] { border-left-color: var(--status-done); }
-.modal-select.status-select[data-selected="hold"] { border-left-color: var(--status-hold); }
-
-.modal-select.priority-select[data-selected="low"] { border-left-color: var(--low-color); }
-.modal-select.priority-select[data-selected="medium"] { border-left-color: var(--medium-color); }
-.modal-select.priority-select[data-selected="high"] { border-left-color: var(--high-color); }
-
-/* Two column layout for dropdowns (optional) */
+/* Modal row layout */
 .modal-row {
   display: flex;
   gap: 1rem;
@@ -638,82 +601,6 @@ body {
 .modal-row .modal-dropdown-group {
   flex: 1;
   margin-bottom: 0;
-}
-
-/* Alternative: Priority group with colored buttons (if you prefer buttons over dropdown) */
-.priority-group {
-  display: flex;
-  gap: 0.5rem;
-  margin-bottom: 1.5rem;
-}
-
-.priority-option {
-  flex: 1;
-  text-align: center;
-  padding: 0.5rem;
-  border-radius: 40px;
-  background: rgba(255, 255, 255, 0.05);
-  cursor: pointer;
-  transition: 0.2s;
-  color: var(--text-secondary);
-}
-
-.priority-option.selected {
-  background: rgba(255, 255, 255, 0.2);
-  transform: scale(1.02);
-  color: var(--text-primary);
-}
-
-.priority-option.low.selected { 
-  background: rgba(99, 230, 190, 0.3); 
-  color: var(--low-color);
-}
-
-.priority-option.medium.selected { 
-  background: rgba(255, 217, 102, 0.3); 
-  color: var(--medium-color);
-}
-
-.priority-option.high.selected { 
-  background: rgba(255, 138, 138, 0.3); 
-  color: var(--high-color);
-}
-
-.priority-option:hover {
-  background: rgba(255, 255, 255, 0.1);
-}
-
-/* Status button group alternative */
-.status-group {
-  display: flex;
-  gap: 0.5rem;
-  margin-bottom: 1.5rem;
-}
-
-.status-option {
-  flex: 1;
-  text-align: center;
-  padding: 0.5rem;
-  border-radius: 40px;
-  background: rgba(255, 255, 255, 0.05);
-  cursor: pointer;
-  transition: 0.2s;
-  color: var(--text-secondary);
-  font-size: 0.85rem;
-}
-
-.status-option.selected {
-  background: rgba(255, 255, 255, 0.2);
-  transform: scale(1.02);
-}
-
-.status-option.todo.selected { background: rgba(255, 255, 255, 0.2); }
-.status-option.doing.selected { background: rgba(160, 216, 255, 0.3); color: var(--status-doing); }
-.status-option.done.selected { background: rgba(64, 224, 208, 0.3); color: var(--status-done); }
-.status-option.hold.selected { background: rgba(255, 215, 0, 0.3); color: var(--status-hold); }
-
-.status-option:hover {
-  background: rgba(255, 255, 255, 0.1);
 }
 
 /* Modal buttons */
@@ -749,30 +636,10 @@ body {
   background: linear-gradient(135deg, rgba(99, 230, 190, 0.5), rgba(64, 224, 208, 0.4));
 }
 
-@media (max-width: 768px) {
-  .modal-content {
-    margin: 1rem;
-    padding: 1.5rem;
-  }
-  
-  .modal-row {
-    flex-direction: column;
-    gap: 0.5rem;
-  }
-  
-  .priority-group,
-  .status-group {
-    flex-wrap: wrap;
-  }
-  
-  .priority-option,
-  .status-option {
-    font-size: 0.75rem;
-    padding: 0.4rem;
-  }
-}
+/* ======================================== */
+/* TOAST NOTIFICATIONS */
+/* ======================================== */
 
-/* Toast */
 .mac-toast {
   position: fixed;
   bottom: 28px;
@@ -797,7 +664,10 @@ body {
   transform: translateX(-50%) scale(1); 
 }
 
-/* Scrollbar Styling */
+/* ======================================== */
+/* SCROLLBAR STYLING */
+/* ======================================== */
+
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
@@ -817,7 +687,10 @@ body {
   background: rgba(255,255,255,0.3);
 }
 
-/* Responsive */
+/* ======================================== */
+/* RESPONSIVE DESIGN */
+/* ======================================== */
+
 @media (max-width: 768px) {
   body {
     padding: 1rem;
@@ -836,16 +709,54 @@ body {
     min-width: 100%;
   }
   
+  .month-view {
+    overflow-x: auto;
+  }
+  
   .month-grid {
-    font-size: 0.8rem;
+    min-width: 700px;
   }
   
   .month-day-cell {
-    min-height: 80px;
+    min-height: 90px;
+    padding: 0.3rem;
+  }
+  
+  .month-day-header {
+    padding: 0.5rem 0.3rem;
+    font-size: 0.75rem;
+  }
+  
+  .month-day-number {
+    font-size: 0.7rem;
+  }
+  
+  .month-day-cell .schedule-card .card-title {
+    font-size: 0.6rem;
+  }
+  
+  .add-month-btn {
+    font-size: 0.55rem;
   }
   
   .modal-content {
     margin: 1rem;
     padding: 1.5rem;
+  }
+  
+  .modal-row {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .modal-content {
+    padding: 1rem;
+  }
+  
+  .modal-btn {
+    padding: 0.5rem 1rem;
+    font-size: 0.8rem;
   }
 }

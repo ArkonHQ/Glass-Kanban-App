@@ -2,7 +2,7 @@ import App from "../../app.js";
 import { escapeHtml, formatDueInfo } from "../../utils/helper.js";
 import { initDatePicker } from "../components/datePicker.js";
 import { renderBoard } from "../components/Board/render.js";
-
+import { showToast } from "../pages/Analytics.js";
 let currentTaskId = null;
 let isOpen = false;
 
@@ -224,7 +224,7 @@ function attachEvents() {
         dueDate,
         lastUpdated: new Date()
       });
-
+      showToast (`You have edited the task`)
       closeEditPanel();
       renderBoard();
     });

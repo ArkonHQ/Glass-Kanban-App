@@ -6,7 +6,6 @@ import { initScheduleManager } from "../pages/Schedule.js";
 import { renderProfile } from "../pages/Profile.js";
 import { initProfileManager } from "../ProfileManeger.js";
 
-// Key for localStorage
 const CURRENT_VIEW_KEY = 'kanban_current_view';
 
 function saveCurrentView(view) {
@@ -31,33 +30,24 @@ export function initNavigation() {
     return;
   }
 
-  // Store original display values
   const boardDisplay = 'flex';
   const archiveDisplay = 'block';
   const analyticsDisplay = 'block';
   const scheduleDisplay = 'block';
   const profileDisplay = 'block'
-  /**
-   * Switches the visible view and updates the active sidebar item.
-   * @param {string} view - 'board', 'archive', 'analytics', or 'schedule'
-   * @param {Element} activeItem - The clicked sidebar item to mark as active
-   * @param {boolean} skipSave - Skip saving to localStorage (for initial load)
-   */
+
   function switchView(view, activeItem, skipSave = false) {
-    // Update active class on sidebar items
     if (activeItem) {
       sidebarItems.forEach(item => item.classList.remove('active'));
       activeItem.classList.add('active');
     }
 
-    // Hide all containers
     if (boardContainer) boardContainer.style.display = 'none';
     if (archiveContainer) archiveContainer.style.display = 'none';
     if (analyticsContainer) analyticsContainer.style.display = 'none';
     if (scheduleContainer) scheduleContainer.style.display = 'none';
-    if (profileContainer) profileContainer.style.display ='none'
+    if (profileContainer) profileContainer.style.display = 'none'
 
-    // Show selected view
     if (view === 'board') {
       if (boardContainer) {
         boardContainer.style.display = boardDisplay;
@@ -90,42 +80,38 @@ export function initNavigation() {
         }
       }
     } else if (view === 'profile') {
-  console.log('✅ Profile case entered');
-  
-  // Hide all other containers
-  if (pageContent) pageContent.style.display = 'none';
-  if (boardContainer) boardContainer.style.display = 'none';
-  if (archiveContainer) archiveContainer.style.display = 'none';
-  if (analyticsContainer) analyticsContainer.style.display = 'none';
-  if (scheduleContainer) scheduleContainer.style.display = 'none';
-  
-  // Show profile container
-  if (profileContainer) {
-    profileContainer.style.display = 'block';
-    profileContainer.innerHTML = renderProfile(App);
-    initProfileManager(); // This will attach events
-  }
-}
-  
+      console.log('✅ Profile case entered');
+
+      if (pageContent) pageContent.style.display = 'none';
+      if (boardContainer) boardContainer.style.display = 'none';
+      if (archiveContainer) archiveContainer.style.display = 'none';
+      if (analyticsContainer) analyticsContainer.style.display = 'none';
+      if (scheduleContainer) scheduleContainer.style.display = 'none';
+
+      if (profileContainer) {
+        profileContainer.style.display = 'block';
+        profileContainer.innerHTML = renderProfile(App);
+        initProfileManager()
+      }
+    }
 
 
-    // Save the current view state (unless it's initial load and we're restoring)
     if (!skipSave) {
       saveCurrentView(view);
     }
   }
-  
+
   // Attach click handlers to sidebar items
   sidebarItems.forEach(item => {
     item.addEventListener('click', (e) => {
       e.preventDefault();
       const view = item.dataset.page;
-      if (view && (view === 'board' || view === 'archive' || view === 'analytics' || view === 'schedule'|| view === 'profile')) {
+      if (view && (view === 'board' || view === 'archive' || view === 'analytics' || view === 'schedule' || view === 'profile')) {
         switchView(view, item);
       }
     });
   });
-  
+
   // Load saved view on page load
   const savedView = loadCurrentView();
   if (savedView) {

@@ -1,4 +1,3 @@
-/* ========== SIDEBAR – Enhanced Responsive ========== */
 
 .sidebar {
   position: sticky;
@@ -186,8 +185,62 @@
   transform: translateX(24px);
   color: #2c3e66;
 }
+@media (max-width: 1024px) {
+  .sidebar:not(.expanded) .theme-toggle-item {
+    justify-content: center;
+    padding: 0.7rem;
+  }
+  
+  .sidebar:not(.expanded) .theme-toggle-item span {
+    display: none;
+  }
+}
 
-/* ========== TABLET (1024px and below) ========== */
+@media (max-width: 1024px) and (min-width: 769px) {
+  .sidebar:not(.expanded) .theme-toggle-item {
+    justify-content: center;
+    padding: 0.7rem;
+  }
+  
+  .sidebar:not(.expanded) .theme-toggle-item span {
+    display: none;
+  }
+}
+
+@media (min-width: 1025px) {
+  .sidebar:not(.expanded) .theme-toggle-item {
+    justify-content: center;
+    padding: 0.7rem;
+  }
+  
+  .sidebar:not(.expanded) .theme-toggle-item span {
+    display: none;
+  }
+}
+
+.sidebar:not(.expanded) .theme-switch {
+  margin: 0;
+}
+.sidebar:not(.expanded) .theme-toggle-item {
+  position: relative;
+}
+
+.sidebar:not(.expanded) .theme-toggle-item:hover::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  right: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0, 0, 0, 0.8);
+  color: white;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  white-space: nowrap;
+  margin-right: 8px;
+  pointer-events: none;
+  z-index: 100;
+}
 @media (max-width: 1024px) {
   .sidebar {
     width: 72px;
@@ -204,7 +257,6 @@
   }
 }
 
-/* ========== MOBILE (768px and below) ========== */
 @media (max-width: 768px) {
   .sidebar {
     position: fixed;
@@ -269,7 +321,6 @@
   }
 }
 
-/* ========== SMALL MOBILE (480px and below) ========== */
 @media (max-width: 480px) {
   .sidebar {
     bottom: 12px;

@@ -1,4 +1,3 @@
-import DragDropState from './features/dragDropState/dragDropState.js'
 import TaskFeatures from './features/tasks/tasks.js'
 import * as storage from './services/storageServices.js'
 import FilterState from './features/filters/filterState.js'
@@ -7,7 +6,6 @@ import TasksStore from './core/store/taskStore.js'
 
 const App = {
   tasks: TaskFeatures,
-  dragDrop:DragDropState,
   filters: FilterState,
   sorts: SortState,
   store: TasksStore,
@@ -61,7 +59,6 @@ addTask(taskData) {
     return result
   },
 
- // Keep this one (around line 48)
 deleteTask (id) {
   const result = this.tasks.deleteTask(id)
   this.saveToStorage()
@@ -245,11 +242,6 @@ get columns() {
       tasks: this.tasks.raw,
       filters:this.filters.active,
       sorts: this.sorts.current,
-      dragDrop: {
-        isDragging: this.dragDrop.isDragging,
-        draggedItem: this.dragDrop.draggedItem,
-        dropTarget: this.dragDrop.dropTarget 
-      },
       view: this._view,
       profile: this._profile,
     };

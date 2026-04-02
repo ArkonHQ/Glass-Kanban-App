@@ -1,13 +1,13 @@
-import App from "../../../app.js";
-import { COLUMNS_CONFIG } from "../../../utils/constants.js";
-import { escapeHtml } from '../../../utils/helper.js';
-import { renderTaskCardHtml } from './cardRerender.js';
-import { initFilterSort } from "../../dom/filterSortHandler.js";
-import { syncFilterSortUI } from "../../dom/filterSortHandler.js";
+import App from "../../../app.js" 
+import { COLUMNS_CONFIG } from "../../../utils/constants.js" 
+import { escapeHtml } from '../../../utils/helper.js' 
+import { renderTaskCardHtml } from './cardRerender.js' 
+import { initFilterSort } from "../../dom/filterSortHandler.js" 
+import { syncFilterSortUI } from "../../dom/filterSortHandler.js" 
 
 
 function renderColumn(config, tasks) {
-  const cardsHtml = tasks.map(renderTaskCardHtml).join('');
+  const cardsHtml = tasks.map(renderTaskCardHtml).join('') 
   return `
   
     <div class="column ${config.cssClass}" data-status="${config.status}">
@@ -24,7 +24,7 @@ function renderColumn(config, tasks) {
         ${cardsHtml}
       </div>
     </div>
-  `;
+  ` 
 }
 
 export function renderHeader() {
@@ -116,29 +116,29 @@ export function renderHeader() {
         </button>
       </div>
     </div>
-  `;
+  ` 
 }
 
 export function renderBoard() {
 
-  const container = document.querySelector('#board-container');
-  if (!container) return;
+  const container = document.querySelector('#board-container') 
+  if (!container) return 
 
-  const allTasks = (App.filteredTasks || App.rawTasks).filter(t => t.status !== 'scheduled');
+  const allTasks = (App.filteredTasks || App.rawTasks).filter(t => t.status !== 'scheduled') 
 
-  const grouped = {};
+  const grouped = {} 
   for (const task of allTasks) {
-    const status = task.status;
-    if (!grouped[status]) grouped[status] = [];
-    grouped[status].push(task);
+    const status = task.status 
+    if (!grouped[status]) grouped[status] = [] 
+    grouped[status].push(task) 
   }
 
   const columnsHtml = COLUMNS_CONFIG.map(config => {
-    const tasksForColumn = grouped[config.status] || [];
-    return renderColumn(config, tasksForColumn);
-  }).join('');
+    const tasksForColumn = grouped[config.status] || [] 
+    return renderColumn(config, tasksForColumn) 
+  }).join('') 
 
-  container.innerHTML = renderHeader() + columnsHtml;
+  container.innerHTML = renderHeader() + columnsHtml 
   syncFilterSortUI ()
 }
 

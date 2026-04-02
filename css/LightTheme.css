@@ -1,25 +1,16 @@
-/* ========================================
-   PREMIUM MACOS LIGHT MODE - COMPLETE FIX
-   ======================================== */
-/* ========================================
-   INPUT CARD (MODAL) - LIGHT MODE
-   ONLY COLORS & ANIMATIONS - NO SIZE CHANGES
-   ======================================== */
 
-/* Modal Overlay */
 [data-theme="light"] .theMiddleOfTheScreen {
   background: rgba(0, 0, 0, 0.5);
   backdrop-filter: blur(16px);
 }
 
-/* Main Card Container - Only Colors Changed */
 [data-theme="light"] .card.form-card {
   background: #ffffff;
   border: 1px solid #e5e5ea;
   box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.15);
 }
 
-/* Title Textarea - Only Colors Changed */
+
 [data-theme="light"] .card.form-card .title .input-glass {
   background: #f5f5f7;
   border: 1px solid #e5e5ea;
@@ -36,7 +27,6 @@
   color: #8e8e93;
 }
 
-/* Description Textarea - Only Colors Changed */
 [data-theme="light"] .card.form-card .description .input-glass {
   background: #f5f5f7;
   border: 1px solid #e5e5ea;
@@ -53,7 +43,6 @@
   color: #8e8e93;
 }
 
-/* Date Picker Container - Only Colors Changed */
 [data-theme="light"] .card.form-card .date-picker-combo {
   background: #f5f5f7;
   border: 1px solid #e5e5ea;
@@ -67,7 +56,7 @@
   color: #2e8b57;
 }
 
-/* Quick Presets - Only Colors Changed */
+/* Quick Presets */
 [data-theme="light"] .card.form-card .preset-chip {
   background: #e8e8ed;
   border: 1px solid #e5e5ea;
@@ -80,7 +69,7 @@
   color: white;
 }
 
-/* Date Selectors - Only Colors Changed */
+/* Date Selectors*/
 [data-theme="light"] .card.form-card .month-select,
 [data-theme="light"] .card.form-card .day-select,
 [data-theme="light"] .card.form-card .year-select {
@@ -103,7 +92,7 @@
   box-shadow: 0 0 0 2px rgba(46, 139, 87, 0.1);
 }
 
-/* Priority Selector Container - Only Colors Changed */
+/* Priority Selector Container    */
 [data-theme="light"] .card.form-card .priority-selector {
   background: #f5f5f7;
   border: 1px solid #e5e5ea;
@@ -113,7 +102,7 @@
   color: #8e8e93;
 }
 
-/* Priority Glider - Only Colors Changed */
+/* Priority Glider    */
 [data-theme="light"] .card.form-card .priority-glider {
   background: white;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
@@ -148,7 +137,7 @@
   color: #cd5c5c;
 }
 
-/* Status Radio Group Container - Only Colors Changed */
+/* Status Radio Group Container    */
 [data-theme="light"] .card.form-card .status-radio-group {
   background: #f5f5f7;
   border: 1px solid #e5e5ea;
@@ -158,7 +147,7 @@
   color: #8e8e93;
 }
 
-/* Status Glider - Only Colors Changed */
+/* Status Glider    */
 [data-theme="light"] .card.form-card .glass-glider {
   background: white;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
@@ -193,7 +182,7 @@
   color: #b8860b;
 }
 
-/* Buttons - Only Colors Changed */
+/* Buttons    */
 [data-theme="light"] .card.form-card .done-btn {
   background: linear-gradient(135deg, rgba(46, 139, 87, 0.15), rgba(46, 139, 87, 0.08));
   border: 1px solid rgba(46, 139, 87, 0.3);
@@ -217,7 +206,7 @@
   color: #1c1c1e;
 }
 
-/* Icon Colors - Only Colors Changed */
+/* Icon Colors    */
 [data-theme="light"] .card.form-card .priority i {
   filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
 }
@@ -235,49 +224,34 @@
   transform: rotate(90deg);
 }
 [data-theme="light"] {
-  /* Glass Effects - Enhanced */
   --glass-bg: rgba(245, 245, 250, 0.85);
   --glass-bg-strong: rgba(255, 255, 255, 0.95);
   --glass-bg-hover: rgba(250, 250, 255, 0.92);
   --glass-border: rgba(0, 0, 0, 0.12);
   --glass-border-light: rgba(0, 0, 0, 0.2);
   --glass-border-focus: rgba(46, 139, 87, 0.4);
-  
-  /* Blur */
   --glass-blur: 24px;
   --glass-blur-strong: 32px;
-  
-  /* Text Colors - Dark & Readable */
   --text-primary: #1c1c1e;
   --text-secondary: rgba(28, 28, 30, 0.75);
   --text-dim: rgba(28, 28, 30, 0.55);
   --text-inverse: #ffffff;
   --text-placeholder: rgba(28, 28, 30, 0.4);
-  
-  /* Status Colors - Vibrant */
   --low-color: #2e8b57;
   --medium-color: #daa520;
   --high-color: #cd5c5c;
   --status-done: #2e8b7a;
   --status-doing: #3a7ca5;
   --status-hold: #b8860b;
-  
-  /* Background */
   --body-radial: radial-gradient(ellipse at 30% 30%, #f5f7fc, #eef2f8);
   --body-solid: #f5f7fc;
-  
-  /* Shadows */
   --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.03);
   --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.08), 0 2px 4px rgba(0, 0, 0, 0.02);
   --shadow-lg: 0 20px 40px -12px rgba(0, 0, 0, 0.12);
   --shadow-xl: 0 30px 60px -15px rgba(0, 0, 0, 0.15);
   --shadow-inset: inset 0 1px 2px rgba(0, 0, 0, 0.02);
-  
-  /* Card Radius */
   --card-radius: 28px;
   --panel-radius: 36px;
-  
-  /* Transition */
   --transition-smooth: cubic-bezier(0.2, 0.9, 0.4, 1.1);
 }
 
@@ -287,7 +261,7 @@
   color: var(--text-primary);
 }
 
-/* ========== INPUT CARD (MODAL) - COMPLETE FIX ========== */
+/* ========== INPUT CARD ========== */
 [data-theme="light"] .theMiddleOfTheScreen {
   background: rgba(0, 0, 0, 0.5);
   backdrop-filter: blur(16px);
@@ -324,7 +298,7 @@
   color: var(--text-placeholder);
 }
 
-/* ========== DATE PICKER - LIGHT MODE ========== */
+/* ========== DATE PICKER ========== */
 [data-theme="light"] .date-picker-combo {
   background: rgba(0, 0, 0, 0.03);
   border: 1px solid var(--glass-border);
@@ -379,7 +353,7 @@
   box-shadow: 0 0 0 2px rgba(46, 139, 87, 0.1);
 }
 
-/* ========== PRIORITY SELECTOR (GLIDER) - LIGHT MODE ========== */
+/* ========== PRIORITY SELECTOR ========== */
 [data-theme="light"] .priority-selector {
   background: rgba(0, 0, 0, 0.05);
   border: 1px solid var(--glass-border);
@@ -433,7 +407,7 @@
   border: 1px solid rgba(205, 92, 92, 0.3);
 }
 
-/* ========== STATUS SELECTOR (GLIDER) - LIGHT MODE ========== */
+/* ========== STATUS SELECTOR ========== */
 [data-theme="light"] .status-radio-group {
   background: rgba(0, 0, 0, 0.05);
   border: 1px solid var(--glass-border);
@@ -520,7 +494,7 @@
   transform: translateY(-2px);
 }
 
-/* ========== EDIT PANEL - COMPLETE FIX ========== */
+/* ========== EDIT PANEL ========== */
 [data-theme="light"] .editpanel-panel {
   background: var(--glass-bg-strong);
   backdrop-filter: blur(var(--glass-blur-strong));
@@ -729,7 +703,7 @@
   transform: translateY(-2px);
 }
 
-/* ========== DETAIL PANEL - COMPLETE FIX ========== */
+/* ========== DETAIL PANEL ========== */
 [data-theme="light"] .sidepanel-detail-panel {
   background: var(--glass-bg-strong);
   backdrop-filter: blur(var(--glass-blur-strong));
@@ -759,6 +733,18 @@
    background: rgba(205, 92, 92, 0.733);
   border-color: var(--high-color);
   color: #3a3a3c;
+}
+
+[data-theme="light"] .stat-number {
+   background: linear-gradient(135deg, #1c1c1e, #2e8b57);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  font-weight: 700;
+}
+
+[data-theme="light"] .trend-labels {
+  color: black;
 }
 
 [data-theme="light"] .panel-title {
@@ -822,7 +808,7 @@
   background: rgba(205, 92, 92, 0.15);
 }
 
-/* ========== DROPDOWNS - COMPLETE FIX ========== */
+/* ========== DROPDOWNS ========== */
 [data-theme="light"] .glass-dropdown {
   background: var(--glass-bg-strong);
   backdrop-filter: blur(var(--glass-blur-strong));
@@ -919,10 +905,9 @@
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%231c1c1e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
 }
  /* ========================================
-   CARD DROPDOWNS & TITLE - LIGHT MODE FIX
+   CARD DROPDOWNS & TITLE 
    ======================================== */
 
-/* Title Display - Make it visible */
 [data-theme="light"] .title-display {
   background: linear-gradient(135deg, #1c1c1e, #2e8b57);
   background-clip: text;
@@ -936,7 +921,7 @@
   color: #3a3a3c;
 }
 
-/* Dropdown Menus - Clean & Visible */
+/* Dropdown Menus */
 [data-theme="light"] .status-dropdown,
 [data-theme="light"] .priority-dropdown,
 [data-theme="light"] .options-dropdown {
@@ -1014,7 +999,7 @@
   color: #2e8b7a;
 }
 
-/* Action Buttons (Status & Priority) */
+/* Action Buttons */
 [data-theme="light"] .action-btn {
   background: #f5f5f7;
   border: 1px solid #e5e5ea;

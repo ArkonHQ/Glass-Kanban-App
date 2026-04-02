@@ -1,11 +1,7 @@
-/* ========== CARDS – Enhanced Responsive ========== */
-
 :root {
-  /* Text */
+
   --text-dim: rgba(255, 255, 255, 0.6);
-  /* Spacing */
   --icon-gap: 12px;
-  /* Color */
   --low-color: #7ef0c0;
   --medium-color: #ffdd88;
   --high-color: #ffaa9a;

@@ -1,13 +1,9 @@
-/* ===== ARCHIVE SECTION – REFINED GLASS STYLES ===== */
-/* (Uses your existing CSS variables, only adds/overrides for polish) */
-
-/* Ensure body background and glass context are consistent */
 :root {
   --glass-blur: 24px;
   --card-transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1);
 }
 
-/* ----- HEADER & TITLE (keep gradient but enhance) ----- */
+/* ----- HEADER & TITLE ----- */
 .archive-title h1 {
   background: linear-gradient(135deg, #fff, rgba(255, 255, 255, 0.8));
   -webkit-background-clip: text;
@@ -23,7 +19,7 @@
   margin-right: 0.5rem;
 }
 
-/* ----- SEARCH BOX (if not already styled) ----- */
+/* ----- SEARCH BOX ----- */
 .search-box {
   background: rgba(255, 255, 255, 0.08);
   backdrop-filter: blur(12px);
@@ -47,7 +43,7 @@
   color: var(--text-dim);
 }
 
-/* ----- DROPDOWN (Priority Filter) – enhanced ----- */
+/* ----- DROPDOWN ----- */
 .custom-dropdown {
   position: relative;
   display: inline-block;
@@ -125,14 +121,12 @@
   width: 24px;
   font-size: 1rem;
 }
-/* color coding stays as before – keep existing rules */
 .dropdown-item[data-priority="high"] i { color: var(--high-color); }
 .dropdown-item[data-priority="medium"] i { color: var(--medium-color); }
 .dropdown-item[data-priority="low"] i { color: var(--low-color); }
 .dropdown-item[data-priority="all"] i { color: var(--text-dim); }
 
-/* ----- BATCH ACTIONS BUTTONS (already fine, but ensure centering) ----- */
-/* ===== BATCH ACTIONS – equal width & polished animations ===== */
+/* ===== BATCH ACTIONS ===== */
 .batch-actions {
   display: flex;
   gap: 1.2rem;
@@ -141,11 +135,10 @@
   margin: 1.5rem 0;
 }
 
-/* Buttons share equal width inside the container */
 .batch-actions .action-btn {
   flex: 1;
-  min-width: 180px;          /* prevents them from becoming too narrow on mobile */
-  max-width: 240px;          /* optional: keeps them from growing too large */
+  min-width: 180px;          
+  max-width: 240px;       
   width: auto;
   display: inline-flex;
   align-items: center;
@@ -162,7 +155,7 @@
   cursor: pointer;
   transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
   position: relative;
-  overflow: hidden;          /* needed for ripple effect */
+  overflow: hidden;        
 }
 .delete-btn {
   margin: 4px 0px;
@@ -211,7 +204,6 @@
   transition: transform 0.1s;
 }
 
-/* Ripple effect (on click) */
 .batch-actions .action-btn::after {
   content: '';
   position: absolute;
@@ -235,7 +227,7 @@
 
 
 
-/* ----- CARD STYLES (archive-card) – refined animations & glass ----- */
+/* ----- CARD STYLES ----- */
 .archive-list {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
@@ -368,7 +360,7 @@
   transform: scale(1.1);
 }
 
-/* ----- EMPTY STATE – refined ----- */
+/* ----- EMPTY STATE  ----- */
 .empty-archive-tasks {
   text-align: center;
   padding: 4rem 2rem;

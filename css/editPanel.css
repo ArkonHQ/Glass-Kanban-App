@@ -1,8 +1,4 @@
-/* ========== EDIT TASK PANEL – PREMIUM GLASS + SMOOTH ANIMATIONS ========== */
 
-/* ------------------------------------------------------------
-   BASE PANEL TRANSITION (sliding from right)
-   ------------------------------------------------------------ */
 .editpanel-panel {
   position: fixed;
   top: 0;
@@ -182,7 +178,7 @@
 }
 
 /* ------------------------------------------------------------
-   INPUTS & TEXTAREAS – glass with focus/hover micro‑lift
+   INPUTS & TEXTAREAS 
    ------------------------------------------------------------ */
 .editpanel-glass-input,
 .editpanel-glass-textarea {
@@ -215,7 +211,6 @@
   background: rgba(0, 0, 0, 0.5);
 }
 
-/* Auto-resize textarea */
 .editpanel-glass-textarea {
   resize: vertical;
   min-height: 100px;
@@ -226,7 +221,6 @@
   box-sizing: border-box; 
 }
 
-/* Fallback for browsers that don't support field-sizing */
 @supports not (field-sizing: content) {
   .editpanel-glass-textarea {
     resize: none;
@@ -234,7 +228,7 @@
 }
 
 /* ------------------------------------------------------------
-   DATE PICKER – modern glass card
+   DATE PICKER 
    ------------------------------------------------------------ */
 .editpanel-date-picker-combo {
   background: rgba(0, 0, 0, 0.3);
@@ -333,7 +327,7 @@
 }
 
 /* ------------------------------------------------------------
-   PRIORITY & STATUS – glass segmented controls with springy glider
+   PRIORITY & STATUS
    ------------------------------------------------------------ */
 .editpanel-priority-selector,
 .editpanel-status-selector {
@@ -393,7 +387,6 @@
   border: 1px solid rgba(255, 255, 255, 0.25);
 }
 
-/* Priority glider colors */
 #edit-priority-low:checked ~ .editpanel-priority-glider {
   transform: translateX(0);
   background: linear-gradient(135deg, rgba(99, 230, 190, 0.4), rgba(99, 230, 190, 0.2));
@@ -412,7 +405,6 @@
 
 
 
-/* Status glider colors */
 #edit-status-done:checked ~ .editpanel-status-glider {
   transform: translateX(0);
   background: linear-gradient(135deg, rgba(64, 224, 208, 0.4), rgba(64, 224, 208, 0.2));
@@ -436,7 +428,7 @@
 }
 
 /* ------------------------------------------------------------
-   BUTTONS – glass with playful hover lifts
+   BUTTONS
    ------------------------------------------------------------ */
 .editpanel-actions {
   display: flex;
@@ -545,7 +537,7 @@
 }
 
 /* ------------------------------------------------------------
-   STAGGERED ENTRANCE – each block flows in
+   STAGGERED ENTRANCE
    ------------------------------------------------------------ */
 .editpanel-detail-item,
 .editpanel-actions,
@@ -573,7 +565,7 @@
 }
 
 /* ------------------------------------------------------------
-   OVERLAY – glass blur background
+   OVERLAY 
    ------------------------------------------------------------ */
 .editpanel-overlay-blur {
   position: fixed;
@@ -638,7 +630,7 @@
 }
 
 /* ------------------------------------------------------------
-   UTILITY – smooth scrolling & performance hints
+   UTILITY
    ------------------------------------------------------------ */
 .editpanel-content {
   scroll-behavior: smooth;

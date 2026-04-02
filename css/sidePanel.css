@@ -1,15 +1,9 @@
-/* =========================
-   SIDE PANEL – Premium Glass + Fluid Animations (macOS/iOS style)
-   =========================
-*/
-
 :root {
-  --panel-easing: cubic-bezier(0.2, 0.9, 0.4, 1.1);   /* spring-like */
+  --panel-easing: cubic-bezier(0.2, 0.9, 0.4, 1.1);
   --content-easing: cubic-bezier(0.2, 0.9, 0.4, 1.1);
   --overlay-easing: cubic-bezier(0.2, 0.9, 0.4, 1.1);
 }
 
-/* Panel container */
 .sidepanel-detail-panel {
   position: fixed;
   top: 0;
@@ -41,7 +35,6 @@
   right: 0;
 }
 
-/* Header */
 .sidepanel-panel-header {
   display: flex;
   justify-content: space-between;
@@ -100,7 +93,6 @@
   transition: transform 0.2s ease;
 }
 
-/* Dynamic content container */
 .sidepanel-panel-dynamic {
   flex: 1;
   display: flex;
@@ -109,7 +101,6 @@
   will-change: transform, opacity;
 }
 
-/* Each child will fade in with a slight upward movement */
 .sidepanel-panel-dynamic > * {
   opacity: 0;
   transform: translateY(15px);
@@ -122,7 +113,6 @@
   transform: translateY(0);
 }
 
-/* Staggered delays for each block */
 .sidepanel-detail-panel.open .sidepanel-panel-title {
   transition-delay: 0.1s;
 }
@@ -136,7 +126,7 @@
   transition-delay: 0.3s;
 }
 
-/* Panel Title – glass card style */
+/* Panel Title */
 .sidepanel-panel-title {
   width: 100%;
   background: rgba(255, 255, 255, 0.08);
@@ -188,7 +178,7 @@
   box-shadow: 0 10px 25px -8px rgba(0, 0, 0, 0.5);
 }
 
-/* Status badge colors (matching original) */
+/* Status badge colors*/
 .sidepanel-ps-badge.status-done {
   background: linear-gradient(135deg, rgba(64, 224, 208, 0.2), rgba(64, 224, 208, 0.05));
   border-left: 4px solid var(--status-done, #40e0d0);
@@ -217,7 +207,7 @@
   border-left: 4px solid var(--low-color, #63e6be);
 }
 
-/* Detail items – glass cards inside */
+/* Detail items  */
 .sidepanel-detail-grid {
   display: flex;
   flex-direction: column;
@@ -265,7 +255,7 @@
   line-height: 1.4;
 }
 
-/* Meta chips – similar to due-info from original card */
+/* Meta chips */
 .sidepanel-meta-row {
   display: flex;
   gap: 1rem;
@@ -308,7 +298,7 @@
   white-space: nowrap;
 }
 
-/* Delete button – glass style with gentle shake on hover */
+/* Delete button */
 .sidepanel-delete-container {
   margin-top: 1rem;
 }
@@ -352,7 +342,7 @@
   transform: translateY(-1px);
 }
 
-/* Overlay – glass blur background with smooth fade */
+/* Overlay */
 .sidepanel-overlay-blur {
   position: fixed;
   top: 0;
@@ -375,7 +365,6 @@
   visibility: visible;
 }
 
-/* Responsive */
 @media (max-width: 768px) {
   .sidepanel-detail-panel {
     width: 100%;

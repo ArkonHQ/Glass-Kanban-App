@@ -1,4 +1,3 @@
-/* Profile View Container */
 .profile-view {
   max-width: 1400px;
   margin: 0 auto;
@@ -17,7 +16,6 @@
   }
 }
 
-/* Grid Layout */
 .profile-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
@@ -25,7 +23,6 @@
   margin-top: 1rem;
 }
 
-/* Enhanced Glass Cards */
 .glass-card {
   background: var(--glass-bg);
   backdrop-filter: blur(calc(var(--glass-blur) * 0.8));
@@ -109,7 +106,7 @@
   color: transparent;
   margin-bottom: 0.5rem;
 }
-/* Premium Bio Styling */
+/* Bio Styling */
 .profile-bio {
   font-size: 0.95rem;
   color: var(--text-secondary);
@@ -160,7 +157,6 @@
   transform: rotate(180deg) scale(1.1);
 }
 
-/* Premium Bio with Icon Variation */
 .profile-bio i {
   font-size: 0.9rem;
   margin: 0 0.3rem;
@@ -191,7 +187,6 @@
   margin-right: 0;
 }
 
-/* Animated Bio Gradient */
 @keyframes bioGradient {
   0% {
     background-position: 0% 50%;
@@ -212,7 +207,7 @@
   -webkit-background-clip: text;
 }
 
-/* Optional: Bio Card Style */
+/* Bio Card Style */
 .profile-bio {
   background: rgba(255, 255, 255, 0.05);
   border-radius: 60px;
@@ -229,7 +224,6 @@
 
 
 
-/* Responsive Bio */
 @media (max-width: 768px) {
   .profile-bio {
     font-size: 0.85rem;
@@ -280,7 +274,6 @@
   color: var(--text-secondary);
 }
 
-/* Custom Range Slider */
 input[type="range"] {
   width: 100%;
   height: 5px;

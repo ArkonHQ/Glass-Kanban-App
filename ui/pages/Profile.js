@@ -1,45 +1,45 @@
-import { escapeHtml } from "../../utils/helper.js"; 
-import App from "../../app.js";
+import { escapeHtml } from "../../utils/helper.js"  
+import App from "../../app.js" 
 
 function formatDate(isoString) {
-  if (!isoString) return 'N/A';
-  const date = new Date(isoString);
-  return date.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+  if (!isoString) return 'N/A' 
+  const date = new Date(isoString) 
+  return date.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' }) 
 }
 
 function getGreeting() {
-  const hour = new Date().getHours();
-  if (hour < 12) return 'Good morning';
-  if (hour < 18) return 'Good afternoon';
-  return 'Good evening';
+  const hour = new Date().getHours() 
+  if (hour < 12) return 'Good morning' 
+  if (hour < 18) return 'Good afternoon' 
+  return 'Good evening' 
 }
 
 export function renderProfile(app) {
-  const profile = app.profile;
-  const tasks = app.rawTasks || []; // ✅ fixed
+  const profile = app.profile 
+  const tasks = app.rawTasks || []
 
-  const total = tasks.length;
-  const completed = tasks.filter(t => t.status === 'done').length;
-  const pending = tasks.filter(t => t.status !== 'done' && t.status !== 'archived' && t.status !== 'scheduled').length;
-  const completion = total ? Math.round((completed / total) * 100) : 0;
+  const total = tasks.length 
+  const completed = tasks.filter(t => t.status === 'done').length 
+  const pending = tasks.filter(t => t.status !== 'done' && t.status !== 'archived' && t.status !== 'scheduled').length 
+  const completion = total ? Math.round((completed / total) * 100) : 0 
 
-  const createdTasks = tasks.filter(t => t.createdAt); // ✅ fixed
-  let joinDate = 'Today';
+  const createdTasks = tasks.filter(t => t.createdAt)
+  let joinDate = 'Today' 
   if (createdTasks.length) {
-    const earliest = createdTasks.reduce((a, b) => new Date(a.createdAt) < new Date(b.createdAt) ? a : b);
-    joinDate = formatDate(earliest.createdAt);
+    const earliest = createdTasks.reduce((a, b) => new Date(a.createdAt) < new Date(b.createdAt) ? a : b) 
+    joinDate = formatDate(earliest.createdAt) 
   }
 
-  const activeTasks = tasks.filter(t => t.updatedAt);
-  let lastActive = 'Never'; // ✅ fixed (let instead of const)
+  const activeTasks = tasks.filter(t => t.updatedAt) 
+  let lastActive = 'Never'
   if (activeTasks.length) {
-    const latest = activeTasks.reduce((a, b) => new Date(a.updatedAt) > new Date(b.updatedAt) ? a : b);
-    lastActive = formatDate(latest.updatedAt);
+    const latest = activeTasks.reduce((a, b) => new Date(a.updatedAt) > new Date(b.updatedAt) ? a : b) 
+    lastActive = formatDate(latest.updatedAt) 
   }
 
-  const avatarInitial = profile.name.charAt(0).toUpperCase();
-  const greeting = getGreeting();
-  const firstName = profile.name.split(' ')[0]; // ✅ fixed
+  const avatarInitial = profile.name.charAt(0).toUpperCase() 
+  const greeting = getGreeting() 
+  const firstName = profile.name.split(' ')[0] 
 
   return `
     <!-- Avatar & Clock Card -->
@@ -64,7 +64,7 @@ export function renderProfile(app) {
         </div>
         <input type="range" id="glassSlider" min="10" max="80" step="1" value="${profile.glassPercentage}">
       </div>
-      <div class="theme-toggle-item" style="background: rgba(255,255,255,0.05); margin: 1rem 0; justify-content: space-between;">
+      <div class="theme-toggle-item" style="background: rgba(255,255,255,0.05)  margin: 1rem 0  justify-content: space-between ">
         <span>Theme</span>
         <div class="theme-switch" id="themeSwitchInProfile"></div>
       </div>
@@ -78,15 +78,15 @@ export function renderProfile(app) {
         <span class="stat-value">${total}</span>
       </div>
       <div class="stat-row">
-        <span class="stat-label"><i class="fas fa-check-circle" style="color: var(--status-done);"></i> Completed</span>
+        <span class="stat-label"><i class="fas fa-check-circle" style="color: var(--status-done) "></i> Completed</span>
         <span class="stat-value">${completed}</span>
       </div>
       <div class="stat-row">
-        <span class="stat-label"><i class="fas fa-hourglass-half" style="color: var(--medium-color);"></i> Pending</span>
+        <span class="stat-label"><i class="fas fa-hourglass-half" style="color: var(--medium-color) "></i> Pending</span>
         <span class="stat-value">${pending}</span>
       </div>
       <div class="progress-bar">
-        <div class="progress-fill" style="width: ${completion}%;"></div>
+        <div class="progress-fill" style="width: ${completion}% "></div>
       </div>
       <div class="stat-row">
         <span class="stat-label"><i class="fas fa-calendar-alt"></i> Join date</span>

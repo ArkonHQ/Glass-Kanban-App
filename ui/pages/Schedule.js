@@ -1,10 +1,10 @@
 import { format, startOfWeek, endOfWeek, eachDayOfInterval, isSameMonth, getDate, getMonth, addWeeks, subWeeks, addMonths, subMonths } from 'https://cdn.skypack.dev/date-fns'
 import { escapeHtml } from '../../utils/helper.js'
 
-let currentMode = 'weekly';
-let currentDate = new Date();
-let appInstance = null;
-let searchTerm = '';
+let currentMode = 'weekly' 
+let currentDate = new Date() 
+let appInstance = null 
+let searchTerm = '' 
 
 function formatYMD(date) {
   return format(date, 'yyyy-MM-dd')
@@ -20,7 +20,7 @@ function renderTaskCard(task) {
   const statusIcon = task.status === 'done' ? 'fa-check-circle' : 
                      (task.status === 'doing' ? 'fa-sync-alt' : 'fa-pause-circle')
   const borderColor = task.priority === 'high' ? '#ff8a8a' : 
-                     (task.priority === 'medium' ? '#ffd966' : '#63e6be');
+                     (task.priority === 'medium' ? '#ffd966' : '#63e6be') 
 
   return `<div class="schedule-card" data-id="${task.id}" style="border-left-color: ${borderColor}">
       <div class="card-title">${escapeHtml(task.title)}</div>
@@ -36,16 +36,16 @@ function renderTaskCard(task) {
 }
 
 function renderWeekly(tasks) {
-  const start = startOfWeek(currentDate, { weekStartsOn: 1 });
-  const end = endOfWeek(currentDate, { weekStartsOn: 1 });
-  const days = eachDayOfInterval({ start, end });
-  const todayStr = formatYMD(new Date());
+  const start = startOfWeek(currentDate, { weekStartsOn: 1 }) 
+  const end = endOfWeek(currentDate, { weekStartsOn: 1 }) 
+  const days = eachDayOfInterval({ start, end }) 
+  const todayStr = formatYMD(new Date()) 
 
   return `<div class="week-view">
     ${days.map(day => {
-      const dayStr = formatYMD(day);
-      const isToday = dayStr === todayStr;
-      const dayTasks = tasks.filter(t => t.dueDate === dayStr);
+      const dayStr = formatYMD(day) 
+      const isToday = dayStr === todayStr 
+      const dayTasks = tasks.filter(t => t.dueDate === dayStr) 
       
       return `
         <div class="day-col ${isToday ? 'day-today' : ''}" data-date="${dayStr}">
@@ -60,29 +60,29 @@ function renderWeekly(tasks) {
             <i class="fas fa-plus"></i> Add task
           </div>
         </div>
-      `;
+      ` 
     }).join('')}
-  </div>`;
+  </div>` 
 }
 
 function renderMonthly(tasks) {
-  const year = currentDate.getFullYear();
-  const month = currentDate.getMonth();
+  const year = currentDate.getFullYear() 
+  const month = currentDate.getMonth() 
   
-  const firstDayOfMonth = new Date(year, month, 1);
-  const start = startOfWeek(firstDayOfMonth, { weekStartsOn: 1 });
-  const lastDayOfMonth = new Date(year, month + 1, 0);
-  const end = endOfWeek(lastDayOfMonth, { weekStartsOn: 1 });
-  const calendarDays = eachDayOfInterval({ start, end });
-  const weekdays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+  const firstDayOfMonth = new Date(year, month, 1) 
+  const start = startOfWeek(firstDayOfMonth, { weekStartsOn: 1 }) 
+  const lastDayOfMonth = new Date(year, month + 1, 0) 
+  const end = endOfWeek(lastDayOfMonth, { weekStartsOn: 1 }) 
+  const calendarDays = eachDayOfInterval({ start, end }) 
+  const weekdays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'] 
 
   return `<div class="month-view">
       <div class="month-grid">
         ${weekdays.map(day => `<div class="month-day-header">${day}</div>`).join('')}
         ${calendarDays.map(day => {
-          const dateStr = formatYMD(day);
-          const dayTasks = tasks.filter(t => t.dueDate === dateStr);
-          const isCurrentMonth = getMonth(day) === month;
+          const dateStr = formatYMD(day) 
+          const dayTasks = tasks.filter(t => t.dueDate === dateStr) 
+          const isCurrentMonth = getMonth(day) === month 
   
           return `
             <div class="month-day-cell" data-date="${dateStr}">
@@ -96,82 +96,123 @@ function renderMonthly(tasks) {
                 <i class="fas fa-plus"></i>
               </div>
             </div>
-          `;
+          ` 
         }).join('')}
       </div>
-    </div>`;
+    </div>` 
 }
 
 function initDragAndDrop() {
   if (typeof Sortable === 'undefined') {
-    console.warn('SortableJS not loaded');
-    return;
+    console.warn('SortableJS not loaded') 
+    return 
   }
 
-  const taskLists = document.querySelectorAll('#schedule-container .task-list');
-  
-  taskLists.forEach(list => {
+  const existingLists = document.querySelectorAll('#schedule-container .task-list') 
+  existingLists.forEach(list => {
     if (list.sortable) {
-      list.sortable.destroy();
+      list.sortable.destroy() 
+      delete list.sortable 
     }
+  }) 
 
-    list.sortable = new Sortable(list, {
-      group: {
-        name: 'scheduleTasks',
-        pull: true,
-        revertClone: false
-      },
-      animation: 250,
-      ghostClass: 'ghost',
-      draggable: '.schedule-card',
-      onEnd: (evt) => {
-        document.querySelectorAll('.drag-over').forEach(el => {
-          el.classList.remove('drag-over');
-        });
+  setTimeout(() => {
+    const taskLists = document.querySelectorAll('#schedule-container .task-list') 
+    
+    taskLists.forEach(list => {
+      // Create new Sortable instance
+      const sortable = new Sortable(list, {
+        group: {
+          name: 'scheduleTasks',
+          pull: true,
+          revertClone: false,
+          put: true
+        },
+        animation: 150,
+        ghostClass: 'sortable-ghost',
+        dragClass: 'sortable-drag',
+        draggable: '.schedule-card',
+        forceFallback: false,
+        fallbackOnBody: false,
+        preventOnFilter: false,
         
-        const taskId = parseInt(evt.item.dataset.id);
-        const newDate = evt.to.dataset.date;
+        onStart: function() {
+
+          clearDragHighlights() 
+        },
         
-        if (taskId && newDate) {
-          const task = appInstance.rawTasks.find(t => t.id === taskId);
-          if (task && task.dueDate !== newDate) {
-            appInstance.updateTask(taskId, { dueDate: newDate });
-            updateScheduleView();
+        onMove: function(evt) {
+
+          clearDragHighlights() 
+          
+          const targetCol = evt.to.closest('.day-col, .month-day-cell') 
+          if (targetCol) {
+            targetCol.classList.add('drag-target-active') 
+          }
+          
+          return true 
+        },
+        
+        onEnd: function(evt) {
+
+          clearDragHighlights() 
+          
+          if (evt.from !== evt.to) {
+            const taskId = parseInt(evt.item.getAttribute('data-id')) 
+            const newDate = evt.to.getAttribute('data-date') 
+            
+            if (taskId && newDate && !isNaN(taskId)) {
+
+              const task = appInstance.rawTasks.find(t => t.id === taskId) 
+              
+              if (task && task.dueDate !== newDate) {
+
+                appInstance.updateTask(taskId, { dueDate: newDate }) 
+                
+                setTimeout(() => {
+                  if (typeof updateScheduleView === 'function') {
+                    updateScheduleView() 
+                  }
+                }, 50) 
+              }
+            }
           }
         }
-      },
-      onMove: (evt) => {
-        document.querySelectorAll('.drag-over').forEach(el => {
-          el.classList.remove('drag-over');
-        });
-        
-        const targetContainer = evt.to.closest('.day-col') || evt.to.closest('.month-day-cell');
-        if (targetContainer) {
-          targetContainer.classList.add('drag-over');
-        }
-        return true;
-      }
-    });
-  });
+      }) 
+      
+      list.sortable = sortable 
+    }) 
+  }, 10) 
+
+  function clearDragHighlights() {
+    document.querySelectorAll('.drag-target-active, .drag-over').forEach(el => {
+      el.classList.remove('drag-target-active', 'drag-over') 
+    }) 
+  }
 }
 
+const style = document.createElement('style') 
+style.textContent = `
+
+` 
+document.head.appendChild(style) 
 function openTaskModal(date, taskId = null) {
-  const modal = document.getElementById('eventModal');
-  const titleInput = document.getElementById('eventTitle');
-  const dateInput = document.getElementById('eventDate');
-  const prioritySelect = document.getElementById('eventPriority');
-  const statusSelect = document.getElementById('eventStatus');
+  const modal = document.getElementById('eventModal') 
+  const titleInput = document.getElementById('eventTitle') 
+  const dateInput = document.getElementById('eventDate') 
+  const prioritySelect = document.getElementById('eventPriority') 
+  const statusSelect = document.getElementById('eventStatus') 
 
-  if (!modal) return;
+  if (!modal) return 
 
-  const saveBtn = document.getElementById('saveEvent');
-  const cancelBtn = document.getElementById('cancelModal');
+  const saveBtn = document.getElementById('saveEvent') 
+  const cancelBtn = document.getElementById('cancelModal') 
   
   const newSaveHandler = () => {
-    const newTitle = titleInput.value.trim();
-    const newDate = dateInput.value;
-    const newPriority = prioritySelect.value;
-    const newStatus = statusSelect ? statusSelect.value : 'doing';
+    const newTitle = titleInput.value.trim() 
+    const newDate = dateInput.value 
+    const newPriority = prioritySelect.value 
+    const newStatus = statusSelect ? statusSelect.value : 'doing' 
 
     if (newTitle) {
       if (taskId) {
@@ -181,7 +222,7 @@ function openTaskModal(date, taskId = null) {
           priority: newPriority,
           status: newStatus,
           lastUpdated: new Date().toISOString()
-        });
+        }) 
       } else {
         appInstance.addTask({
           title: newTitle,
@@ -189,172 +230,171 @@ function openTaskModal(date, taskId = null) {
           priority: newPriority,
           status: newStatus,
           description: ''
-        });
+        }) 
       }
-      updateScheduleView();
+      updateScheduleView() 
       import('../components/Board/render.js').then(({ renderBoard }) => {
-        if (typeof renderBoard === 'function') renderBoard();
-      });
+        if (typeof renderBoard === 'function') renderBoard() 
+      }) 
     }
-    modal.classList.remove('active');
-  };
+    modal.classList.remove('active') 
+  } 
 
   const cancelHandler = () => {
-    modal.classList.remove('active');
-  };
+    modal.classList.remove('active') 
+  } 
 
-  const oldSave = saveBtn._handler;
-  const oldCancel = cancelBtn._handler;
-  if (oldSave) saveBtn.removeEventListener('click', oldSave);
-  if (oldCancel) cancelBtn.removeEventListener('click', oldCancel);
+  const oldSave = saveBtn._handler 
+  const oldCancel = cancelBtn._handler 
+  if (oldSave) saveBtn.removeEventListener('click', oldSave) 
+  if (oldCancel) cancelBtn.removeEventListener('click', oldCancel) 
   
-  saveBtn._handler = newSaveHandler;
-  cancelBtn._handler = cancelHandler;
+  saveBtn._handler = newSaveHandler 
+  cancelBtn._handler = cancelHandler 
   
-  saveBtn.addEventListener('click', newSaveHandler);
-  cancelBtn.addEventListener('click', cancelHandler);
+  saveBtn.addEventListener('click', newSaveHandler) 
+  cancelBtn.addEventListener('click', cancelHandler) 
 
   if (taskId) {
-    const task = appInstance.rawTasks.find(t => t.id === taskId);
+    const task = appInstance.rawTasks.find(t => t.id === taskId) 
     if (task) {
-      titleInput.value = task.title;
-      dateInput.value = task.dueDate || '';
-      prioritySelect.value = task.priority || 'medium';
-      if (statusSelect) statusSelect.value = task.status || 'doing';
+      titleInput.value = task.title 
+      dateInput.value = task.dueDate || '' 
+      prioritySelect.value = task.priority || 'medium' 
+      if (statusSelect) statusSelect.value = task.status || 'doing' 
     }
   } else {
-    titleInput.value = '';
-    dateInput.value = date;
-    prioritySelect.value = 'medium';
-    if (statusSelect) statusSelect.value = 'doing';
+    titleInput.value = '' 
+    dateInput.value = date 
+    prioritySelect.value = 'medium' 
+    if (statusSelect) statusSelect.value = 'doing' 
   }
 
-  modal.classList.add('active');
+  modal.classList.add('active') 
   
   modal.onclick = (e) => {
-    if (e.target === modal) modal.classList.remove('active');
-  };
+    if (e.target === modal) modal.classList.remove('active') 
+  } 
 }
 
 function attachSearchListener() {
-  const searchInput = document.querySelector('#scheduleSearchInput');
-  if (!searchInput) return;
+  const searchInput = document.querySelector('#scheduleSearchInput') 
+  if (!searchInput) return 
 
   if (searchInput._searchHandler) {
-    searchInput.removeEventListener('input', searchInput._searchHandler);
+    searchInput.removeEventListener('input', searchInput._searchHandler) 
   }
 
-  let searchTimeout = null;
+  let searchTimeout = null 
   
   searchInput._searchHandler = (e) => {
-    if (searchTimeout) clearTimeout(searchTimeout);
+    if (searchTimeout) clearTimeout(searchTimeout) 
     searchTimeout = setTimeout(() => {
-      searchTerm = e.target.value;
-      updateScheduleView();
-    }, 300);
-  };
+      searchTerm = e.target.value 
+      updateScheduleView() 
+    }, 300) 
+  } 
   
-  searchInput.addEventListener('input', searchInput._searchHandler);
+  searchInput.addEventListener('input', searchInput._searchHandler) 
 }
 
 function attachScheduleEvents() {
-  const container = document.querySelector('#schedule-container');
-  if (!container) return;
+  const container = document.querySelector('#schedule-container') 
+  if (!container) return 
 
   if (container._scheduleHandler) {
-    container.removeEventListener('click', container._scheduleHandler);
+    container.removeEventListener('click', container._scheduleHandler) 
   }
 
   container._scheduleHandler = (e) => {
-    const globalAddBtn = e.target.closest('#addGlobalBtn');
+    const globalAddBtn = e.target.closest('#addGlobalBtn') 
     if (globalAddBtn) {
-      const todayStr = formatYMD(new Date());
-      openTaskModal(todayStr);
-      return;
+      const todayStr = formatYMD(new Date()) 
+      openTaskModal(todayStr) 
+      return 
     }
 
-    const viewBtn = e.target.closest('.view-btn');
+    const viewBtn = e.target.closest('.view-btn') 
     if (viewBtn && viewBtn.dataset.view) {
-      currentMode = viewBtn.dataset.view === 'week' ? 'weekly' : 'monthly';
-      updateScheduleView();
-      return;
+      currentMode = viewBtn.dataset.view === 'week' ? 'weekly' : 'monthly' 
+      updateScheduleView() 
+      return 
     }
 
-    const addBtn = e.target.closest('.add-task-btn');
+    const addBtn = e.target.closest('.add-task-btn') 
     if (addBtn && addBtn.dataset.date) {
-      openTaskModal(addBtn.dataset.date);
-      return;
+      openTaskModal(addBtn.dataset.date) 
+      return 
     }
 
-    const addMonthBtn = e.target.closest('.add-month-btn');
+    const addMonthBtn = e.target.closest('.add-month-btn') 
     if (addMonthBtn && addMonthBtn.dataset.date) {
-      openTaskModal(addMonthBtn.dataset.date);
-      return;
+      openTaskModal(addMonthBtn.dataset.date) 
+      return 
     }
 
-    const editIcon = e.target.closest('[data-action="edit"]');
+    const editIcon = e.target.closest('[data-action="edit"]') 
     if (editIcon && editIcon.dataset.id) {
-      openTaskModal(null, parseInt(editIcon.dataset.id));
-      return;
+      openTaskModal(null, parseInt(editIcon.dataset.id)) 
+      return 
     }
 
-    const deleteIcon = e.target.closest('[data-action="delete"]');
+    const deleteIcon = e.target.closest('[data-action="delete"]') 
     if (deleteIcon && deleteIcon.dataset.id) {
       if (confirm('Delete this task?')) {
-        appInstance.deleteTask(parseInt(deleteIcon.dataset.id));
-        updateScheduleView();
+        appInstance.deleteTask(parseInt(deleteIcon.dataset.id)) 
+        updateScheduleView() 
         import('../components/Board/render.js').then(({ renderBoard }) => {
-          if (typeof renderBoard === 'function') renderBoard();
-        });
+          if (typeof renderBoard === 'function') renderBoard() 
+        }) 
       }
-      return;
+      return 
     }
 
-    const prevBtn = e.target.closest('#prevBtn');
-    const nextBtn = e.target.closest('#nextBtn');
-    const todayBtn = e.target.closest('#todayBtn');
+    const prevBtn = e.target.closest('#prevBtn') 
+    const nextBtn = e.target.closest('#nextBtn') 
+    const todayBtn = e.target.closest('#todayBtn') 
 
     if (prevBtn) {
-      currentDate = currentMode === 'weekly' ? subWeeks(currentDate, 1) : subMonths(currentDate, 1);
-      updateScheduleView();
+      currentDate = currentMode === 'weekly' ? subWeeks(currentDate, 1) : subMonths(currentDate, 1) 
+      updateScheduleView() 
     }
     if (nextBtn) {
-      currentDate = currentMode === 'weekly' ? addWeeks(currentDate, 1) : addMonths(currentDate, 1);
-      updateScheduleView();
+      currentDate = currentMode === 'weekly' ? addWeeks(currentDate, 1) : addMonths(currentDate, 1) 
+      updateScheduleView() 
     }
     if (todayBtn) {
-      currentDate = new Date();
-      updateScheduleView();
+      currentDate = new Date() 
+      updateScheduleView() 
     }
-  };
+  } 
 
-  container.addEventListener('click', container._scheduleHandler);
+  container.addEventListener('click', container._scheduleHandler) 
 }
 
 function updateScheduleView() {
-  const container = document.querySelector('#schedule-container');
-  if (!container || !appInstance) return;
+  const container = document.querySelector('#schedule-container') 
+  if (!container || !appInstance) return 
 
-  let tasks = appInstance.rawTasks || [];
+  let tasks = appInstance.rawTasks || [] 
   
-  // Apply search filter
   if (searchTerm) {
     tasks = tasks.filter(t => 
       t.title?.toLowerCase().includes(searchTerm.toLowerCase()) ||
       t.description?.toLowerCase().includes(searchTerm.toLowerCase())
-    );
+    ) 
   }
   
-  const weekHtml = renderWeekly(tasks);
-  const monthHtml = renderMonthly(tasks);
+  const weekHtml = renderWeekly(tasks) 
+  const monthHtml = renderMonthly(tasks) 
   
-  let dateRangeText = '';
+  let dateRangeText = '' 
   if (currentMode === 'weekly') {
-    const start = startOfWeek(currentDate, { weekStartsOn: 1 });
-    const end = endOfWeek(currentDate, { weekStartsOn: 1 });
-    dateRangeText = `${formatDisplay(start)} - ${formatDisplay(end)}`;
+    const start = startOfWeek(currentDate, { weekStartsOn: 1 }) 
+    const end = endOfWeek(currentDate, { weekStartsOn: 1 }) 
+    dateRangeText = `${formatDisplay(start)} - ${formatDisplay(end)}` 
   } else {
-    dateRangeText = format(currentDate, 'MMMM yyyy');
+    dateRangeText = format(currentDate, 'MMMM yyyy') 
   }
 
   container.innerHTML = `
@@ -389,22 +429,22 @@ function updateScheduleView() {
         ${monthHtml}
       </div>
     </div>
-  `;
+  ` 
   
-  attachScheduleEvents();
-  attachSearchListener();
-  initDragAndDrop();
+  attachScheduleEvents() 
+  attachSearchListener() 
+  initDragAndDrop() 
 }
 
 export function renderSchedule(app, mode, date) {
-  appInstance = app;
-  if (mode) currentMode = mode;
-  if (date) currentDate = date;
-  updateScheduleView();
-  return '';
+  appInstance = app 
+  if (mode) currentMode = mode 
+  if (date) currentDate = date 
+  updateScheduleView() 
+  return '' 
 }
 
 export function initScheduleManager(app) {
-  appInstance = app;
-  updateScheduleView();
+  appInstance = app 
+  updateScheduleView() 
 }

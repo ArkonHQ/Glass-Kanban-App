@@ -6,7 +6,6 @@ import { openEditPanel } from '../edit/EditPanel.js';
 import App from '../../app.js';
 import { setFormValues, showModal } from '../components/Board/modalUI.js';
 import { archiveRender } from '../pages/ArchivePage.js';
-import { render } from '../render.js';
 import { showToast } from '../pages/Analytics.js';
 
 const actions = {

@@ -1,29 +1,13 @@
-/* =========================
-   MODERN GLASS INPUT CARD
-   =========================
-   Includes title, description, date picker, priority,
-   status radio, and action buttons (Done + Cancel).
-   No center icon.
-   =========================
-*/
-
 :root {
-  /* Glass theme variables */
   --glass-bg: rgba(30, 32, 38, 0.65);
   --glass-bg-strong: rgba(22, 24, 30, 0.85);
   --glass-border: rgba(255, 255, 255, 0.2);
   --glass-border-light: rgba(255, 255, 255, 0.35);
   --card-radius: 32px;
-
-  /* Text colors */
   --text-primary: #ffffff;
   --text-secondary: rgba(255, 255, 255, 0.8);
   --text-dim: rgba(255, 255, 255, 0.6);
-
-  /* Spacing */
   --card-padding: 28px;
-
-  /* Priority & status colors */
   --low-color: #7ef0c0;
   --medium-color: #ffdd88;
   --high-color: #ffaa9a;
@@ -32,7 +16,6 @@
   --status-hold: #ffd966;
 }
 
-/* Base card container */
 .card.form-card {
   background: var(--glass-bg);
   backdrop-filter: blur(24px) saturate(180%);
@@ -56,18 +39,15 @@
               0 0 0 1px rgba(255, 255, 255, 0.12) inset;
 }
 
-/* Remove the top-center priority icon */
 .card.form-card .priority {
   display: none;
 }
 
-/* Title and description containers */
 .card.form-card .title,
 .card.form-card .description {
   width: 100%;
 }
 
-/* Shared input styling */
 .card.form-card .input-glass {
   width: 100%;
   padding: 18px 22px;
@@ -85,14 +65,12 @@
   font-weight: 500;
 }
 
-/* Title specific sizing */
 .card.form-card .title .input-glass {
   font-size: 20px;
   font-weight: 600;
   min-height: 70px;
 }
 
-/* Description specific sizing */
 .card.form-card .description .input-glass {
   min-height: 100px;
   font-size: 15px;
@@ -189,7 +167,7 @@
   appearance: none;
 }
 
-/* Priority selector (modern slider) */
+/* Priority selector*/
 .card.form-card .priority-selector {
   position: relative;
   width: 100%;
@@ -318,7 +296,7 @@
   box-shadow: 0 0 30px rgba(255, 217, 102, 0.5);
 }
 
-/* Action buttons (Done + Cancel) */
+/* Action buttons */
 .card.form-card .form-actions {
   display: flex;
   justify-content: center;
