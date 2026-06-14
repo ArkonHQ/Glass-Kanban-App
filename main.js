@@ -15,7 +15,7 @@ import { initThemeManager, getCurrentTheme, themeToggle } from "./ui/ThemeMenaga
 
 document.addEventListener('DOMContentLoaded', () => {
  
- 
+
   App.loadFromStorage() 
   renderBoard ()
   setupPriorityStatusHandler()
